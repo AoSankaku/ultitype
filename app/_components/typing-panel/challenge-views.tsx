@@ -275,7 +275,7 @@ export function DirectChallengeView({
           showRomajiMarker={showRomajiMarker}
           romajiMarkerMode={romajiMarkerMode}
           targetDisplayOrder={targetDisplayOrder}
-          startsAtLeft={completedPrompts === 0}
+          startsAtLeft
           strictMistakeDisplayMode={strictMistakeDisplayMode}
           strictMistakeInput={strictMistakeInput}
           enSpaceDisplay={enSpaceDisplay}
@@ -454,7 +454,7 @@ export function ProductionDirectChallengeView({
             showRomajiMarker={showRomajiMarker}
             romajiMarkerMode={romajiMarkerMode}
             targetDisplayOrder={targetDisplayOrder}
-            startsAtLeft={completedPrompts === 0}
+            startsAtLeft
             strictMistakeDisplayMode={strictMistakeDisplayMode}
             strictMistakeInput={strictMistakeInput}
             enSpaceDisplay={enSpaceDisplay}

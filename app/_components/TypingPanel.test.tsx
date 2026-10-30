@@ -722,7 +722,7 @@ describe("TypingPanel", () => {
     );
   });
 
-  test("centers production direct hiragana and romaji from the start after the first challenge", () => {
+  test("keeps production direct text at the left until accumulated input reaches the center", () => {
     const currentRomajiTarget = createTestRomajiTarget("tsugi.");
     const nextRomajiTarget = createTestRomajiTarget("sonoato.");
     const markup = renderTypingPanel({
@@ -749,11 +749,11 @@ describe("TypingPanel", () => {
     expect(markup).toContain("--center-marker-position:0ch");
     expect(
       markup.match(
-        /--center-marker-translate:calc\(8ch - var\(--center-marker-position\)\)/g,
+        /--center-marker-translate:calc\(-1 \* max\(0ch, var\(--center-marker-position\) - 8ch\)\)/g,
       )?.length,
     ).toBe(2);
     expect(markup).not.toContain(
-      "--center-marker-translate:calc(-1 * max(0ch, var(--center-marker-position) - 8ch))",
+      "--center-marker-translate:calc(8ch - var(--center-marker-position))",
     );
     expect(markup).toContain(
       'class="center-scroll-previous-text"><span class="char correct">まえ。</span></span>',
@@ -1283,7 +1283,7 @@ describe("TypingPanel", () => {
     );
   });
 
-  test("centers the center scroll marker from the start after the first challenge", () => {
+  test("does not force the marker to the center when advancing to another challenge", () => {
     const currentRomajiTarget = createTestRomajiTarget("abcdefghijklmnop");
     const markup = renderTypingPanel({
       challengeLanguage: "ja",
@@ -1307,7 +1307,7 @@ describe("TypingPanel", () => {
     expect(markup).toContain("--center-marker-position:0ch");
     expect(
       markup.match(
-        /--center-marker-translate:calc\(8ch - var\(--center-marker-position\)\)/g,
+        /--center-marker-translate:calc\(-1 \* max\(0ch, var\(--center-marker-position\) - 8ch\)\)/g,
       )?.length,
     ).toBe(3);
   });
@@ -1368,6 +1368,31 @@ describe("TypingPanel", () => {
         viewportCenter: 400,
       }),
     ).toBe(-400);
+  });
+
+  test.each([1, 2, 5])("keeps short practice text left-aligned after %i completed challenges", (completedPrompts) => {
+    const markup = renderTypingPanel({
+      challengeLanguage: "ja",
+      currentDisplay: "次。", currentGuide: "tsugi.", currentReading: "つぎ。",
+      currentRomajiTarget: createTestRomajiTarget("tsugi."),
+      previousChallengeDisplay: "前。", previousChallengeGuide: "mae.", previousChallengeReading: "まえ。",
+      nextChallengeDisplay: "後。", nextChallengeGuide: "ato.", nextChallengeReading: "あと。",
+      nextChallengePreview: "後。", nextChallengePreviewMode: "center-scroll",
+      stats: { ...initialStats, completedPrompts },
+    });
+    expect(markup).toContain("--center-marker-translate:calc(-1 * max(0ch, var(--center-marker-position) - 8ch))");
+    expect(markup).not.toContain("--center-marker-translate:calc(8ch - var(--center-marker-position))");
+  });
+
+  test("starts scrolling only when the accumulated text passes the viewport center", () => {
+    const translate = (targetCenter: number) => calculateScaledCenterScrollTranslate({
+      scaleX: 0.5, startsAtLeft: true, targetCenter, viewportCenter: 400,
+    });
+    expect(translate(120)).toBe(0);
+    expect(translate(399)).toBe(0);
+    expect(translate(400)).toBe(0);
+    expect(translate(401)).toBe(-2);
+    expect(translate(600)).toBe(-400);
   });
 
   test("does not animate center scroll text on each typed key", () => {

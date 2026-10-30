@@ -16,7 +16,7 @@ import { writeLocalStorageItem } from "../../_lib/browser-storage";
 import styles from "../TypingPanel.module.css";
 
 import { productionImeInputWidthStorageKey } from "./common";
-import { calculateCenteredProductionImeInputWidth, clampProductionImeInputWidth, getDirectInputFocusRetryDelays, shouldStickProductionImeInputToBottom } from "./ime-input";
+import { calculateCenteredProductionImeInputWidth, clampProductionImeInputWidth, shouldStickProductionImeInputToBottom } from "./ime-input";
 import { createCompletedInputProgress, createInputProgress } from "./input-progress";
 import { ResultShareCard } from "./result-share-card";
 import { ChallengeAnalysis, ChallengeTip, CorrectionDebtIndicator, createTopDisplayMetrics, getSessionModeIcon } from "./session-summary";
@@ -25,6 +25,7 @@ import { TypingTargetView } from "./typing-target-view";
 import { ProductionImeInputResizeSession, TypingPanelProps } from "./types";
 import { TypingInputField } from "./typing-input-field";
 import { useProductionImeInputWidth } from "./use-production-ime-input-width";
+import { useDirectInputFocus } from "./use-direct-input-focus";
 
 export function TypingPanel({
   acceptsTextInput,
@@ -145,6 +146,15 @@ export function TypingPanel({
   const [productionImeInputWidth, setProductionImeInputWidth] = useProductionImeInputWidth(
     isProductionImeOn, productionImeInputShellRef,
   );
+  useDirectInputFocus({
+    acceptsTextInput,
+    autoFocusDirectInput,
+    inputRef,
+    isFinished,
+    isPreview,
+    isProductionBlocked,
+    modeId: mode.id,
+  });
   const scorePrefix =
     rankCalculationMode === "projected" && !isFinished && remainingSeconds > 0 ? "\u2248 " : "";
   const scoreLabel = `${scorePrefix}${Math.round(metrics.score).toLocaleString()} pts`;

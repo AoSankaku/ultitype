@@ -123,6 +123,16 @@ type LifecycleResult = {
       currentReadingMatches: boolean;
     };
   } | null;
+  directKeyRecovery?: {
+    activeElementRestored: boolean;
+    blurCount: number;
+    defaultPrevented: boolean;
+    focusCount: number;
+    input: string;
+    physicalKeystrokes: number;
+    tabDefaultPrevented: boolean;
+    tabDidNotStealFocus: boolean;
+  };
 };
 
 function runFixture(
@@ -146,6 +156,20 @@ function runFixture(
 }
 
 describe("useTypingSession timeout lifecycle", () => {
+  test("recovers direct keyboard capture from Mozc composition and scores the physical key once", () => {
+    const result = runFixture("direct-ime-recovery");
+    const recovery = result.directKeyRecovery!;
+
+    expect(recovery.activeElementRestored).toBe(true);
+    expect(recovery.tabDidNotStealFocus).toBe(true);
+    expect(recovery.tabDefaultPrevented).toBe(false);
+    expect(recovery.blurCount).toBe(1);
+    expect(recovery.focusCount).toBe(1);
+    expect(recovery.defaultPrevented).toBe(true);
+    expect(recovery.input).toBe(result.target[0]);
+    expect(recovery.physicalKeystrokes).toBe(1);
+  });
+
   test("keeps center-scroll context in challenge order through a shuffle and clears it on reset", () => {
     const lifecycle = runFixture("center-scroll-context").centerScrollLifecycle!;
 

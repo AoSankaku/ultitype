@@ -86,6 +86,7 @@ import { useChallengeTheme } from "./use-challenge-theme";
 import { getFinishSoundKind, useTypingSounds } from "./typing-sounds";
 import { getBrowserLocalStorage, removeLocalStorageItems, writeLocalStorageItem } from "./browser-storage";
 import { clearPracticeLanguagePreference, readPracticeLanguage, rememberPracticeLanguage } from "./practice-language";
+import { isDirectInputCompositionActive, restoreDirectInputFocus } from "./direct-input-focus";
 import {
   centerScrollContextCharacterBudget,
   centerScrollContextMaximumChallenges,
@@ -1539,12 +1540,19 @@ export function useTypingSession({
       return;
     }
 
+    const isComposing = isDirectInputCompositionActive(event);
     const key = getDirectInputKey(event);
+    if (isComposing) {
+      event.preventDefault();
+      restoreDirectInputFocus(inputRef.current, document.activeElement, true);
+    } else if (key !== null) {
+      event.preventDefault();
+      restoreDirectInputFocus(inputRef.current, document.activeElement);
+    }
+
     if (!key) {
       return;
     }
-
-    event.preventDefault();
 
     const directState = {
       input,

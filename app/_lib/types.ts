@@ -61,7 +61,12 @@ export type MistakeFlash = {
 export type DirectKeyEvent = Pick<
   globalThis.KeyboardEvent,
   "code" | "key" | "preventDefault" | "repeat" | "shiftKey"
-> & Partial<Pick<globalThis.KeyboardEvent, "ctrlKey" | "metaKey" | "getModifierState">>;
+> & Partial<
+  Pick<
+    globalThis.KeyboardEvent,
+    "ctrlKey" | "isComposing" | "keyCode" | "metaKey" | "getModifierState"
+  >
+>;
 
 export type AppSettings = {
   appLanguage: AppLanguage;

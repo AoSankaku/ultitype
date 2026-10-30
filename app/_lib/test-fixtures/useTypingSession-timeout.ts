@@ -122,6 +122,7 @@ Object.defineProperty(globalThis, "window", { configurable: true, value: windowM
 const documentMock = {
   documentElement: { dataset: {} },
   visibilityState: "visible",
+  activeElement: null as unknown,
   addEventListener: (type: string, listener: (event: any) => void) => {
     const listeners = documentListeners.get(type) ?? new Set();
     listeners.add(listener);
@@ -149,7 +150,7 @@ const [
 ]);
 const isCompositionScenario = scenario === "composition-japanese" || scenario === "composition-empty";
 const isImeRetireScenario = scenario === "retire-ime";
-const isDirectScenario = scenario.startsWith("retire-direct") || scenario === "timeout-race";
+const isDirectScenario = scenario.startsWith("retire-direct") || scenario === "timeout-race" || scenario === "direct-ime-recovery";
 const isCenterScrollScenario = scenario === "center-scroll-context";
 const challengeLanguage = scenario === "plain" || isDirectScenario || scenario === "language-settings" || isCenterScrollScenario ? "en" : "ja";
 const initialModeId = isCenterScrollScenario ? "practice-accuracy" : isDirectScenario ? "production-ime-off" : "production-ime-on";
@@ -313,17 +314,20 @@ function getThemePromptMatches(themeId: "typing-tips" | "english-learning" | "ra
   };
 }
 
-function dispatchKey(key: string) {
+function dispatchKey(key: string, overrides: Record<string, unknown> = {}) {
   const event = {
     key,
     code: "",
     repeat: false,
     shiftKey: key.length === 1 && key.toUpperCase() === key,
-    preventDefault: () => undefined,
+    defaultPrevented: false,
+    preventDefault() { this.defaultPrevented = true; },
+    ...overrides,
   };
   for (const listener of eventListeners.get("keydown") ?? []) {
     listener(event);
   }
+  return event;
 }
 
 function tickIntervals() {
@@ -461,7 +465,54 @@ if (scenario === "theme-rollover") {
   }
   committedInput = directTarget;
   input = Array.from(directTarget)[0] ?? "";
-  dispatchKey(input);
+  let directKeyRecovery: Record<string, unknown> | null = null;
+  if (scenario === "direct-ime-recovery") {
+    const keyCharacter = input;
+    if (!/^[a-z]$/i.test(keyCharacter)) {
+      throw new Error(`Expected a Latin character at the start of the direct target: ${keyCharacter}`);
+    }
+    let focusCount = 0;
+    let blurCount = 0;
+    const guard = {
+      selectionEnd: 0,
+      selectionStart: 0,
+      scrollHeight: 0,
+      scrollTop: 0,
+      value: "",
+      blur() {
+        blurCount += 1;
+        documentMock.activeElement = null;
+      },
+      focus() {
+        focusCount += 1;
+        documentMock.activeElement = guard;
+      },
+    } as unknown as HTMLTextAreaElement;
+    (session.typingPanelProps.inputRef as { current: HTMLTextAreaElement | null }).current = guard;
+    const otherElement = {};
+    documentMock.activeElement = otherElement;
+    const tabEvent = dispatchKey("Tab");
+    const tabDidNotStealFocus = documentMock.activeElement === otherElement && focusCount === 0;
+    const event = dispatchKey("Process", {
+      code: `Key${keyCharacter.toUpperCase()}`,
+      isComposing: true,
+      keyCode: 229,
+      shiftKey: keyCharacter.toUpperCase() === keyCharacter,
+    });
+    session = renderSession();
+    directKeyRecovery = {
+      activeElementRestored: documentMock.activeElement === guard,
+      blurCount,
+      defaultPrevented: event.defaultPrevented,
+      focusCount,
+      input: session.typingPanelProps.input,
+      physicalKeystrokes: session.stats.physicalKeystrokes,
+      tabDefaultPrevented: tabEvent.defaultPrevented,
+      tabDidNotStealFocus,
+    };
+  } else {
+    dispatchKey(input);
+  }
   session = renderSession();
 
   if (scenario === "retire-direct") {
@@ -506,6 +557,10 @@ if (scenario === "theme-rollover") {
     clock += 10_000;
     tickIntervals();
     session = renderSession();
+  }
+  if (scenario === "direct-ime-recovery") {
+    process.stdout.write(JSON.stringify({ directKeyRecovery, target }));
+    process.exit(0);
   }
 } else if (isImeRetireScenario) {
   committedInput = targetCharacters.slice(0, 10).join("");

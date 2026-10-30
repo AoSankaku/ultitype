@@ -158,7 +158,7 @@ messages:
   投稿テンプレートをコピーしました。: Modèle de publication copié.
   投稿テンプレートをコピーできませんでした。: Impossible de copier le modèle de publication.
   SNS用リザルト画像: Image de résultat pour les réseaux sociaux
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": Image de résultat de {mode}. Rang {rank}, {score} points
+  share.imageDescription: Image de résultat de {theme}. Rang {rank}, {score} points
   文言をコピー: Copier le texte
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Le modèle est déjà saisi dans les fenêtres de publication. Collez l’image ou, dans les navigateurs non compatibles, enregistrez-la et joignez-la.
   pre-session tip: Conseil avant la session
@@ -438,3 +438,15 @@ messages:
   share.accuracy: 🎯 Précision {accuracy} %
   share.speed: ⌨️ {second} frappes/s | {minute} frappes/min
   share.hashtags: "#ULTITYPE #dactylographie"
+  "暮らし・記録": "Vie quotidienne et journal"
+  "食べ物・買い物": "Nourriture et achats"
+  "IT・ウェブ": "Informatique et Web"
+  "学び・学校": "Apprentissage et école"
+  "学問・データ": "Matières et données"
+  "お金・経済": "Argent et économie"
+  "趣味・エンタメ": "Loisirs et divertissement"
+  "芸術・文化": "Arts et culture"
+  "人との関わり": "Relations humaines"
+  "自然・お出かけ": "Nature et sorties"
+  "健康・安全": "Santé et sécurité"
+  "季節・行事": "Saisons et événements"

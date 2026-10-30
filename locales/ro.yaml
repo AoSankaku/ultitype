@@ -158,7 +158,7 @@ messages:
   投稿テンプレートをコピーしました。: Șablonul postării a fost copiat.
   投稿テンプレートをコピーできませんでした。: Șablonul postării nu a putut fi copiat.
   SNS用リザルト画像: Imagine de rezultat pentru rețelele sociale
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": Imaginea rezultatului pentru {mode}. Rang {rank}, {score} puncte
+  share.imageDescription: Imaginea rezultatului pentru {theme}. Rang {rank}, {score} puncte
   文言をコピー: Copiază textul
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Șablonul textului este deja completat în ferestrele de publicare. Lipește imaginea sau, în browserele incompatibile, salveaz-o și atașeaz-o.
   pre-session tip: Sfat înaintea sesiunii
@@ -438,3 +438,15 @@ messages:
   share.accuracy: 🎯 Acuratețe {accuracy}%
   share.speed: ⌨️ {second} apăsări/s | {minute} apăsări/min
   share.hashtags: "#ULTITYPE #tastare"
+  "暮らし・記録": "Viața de zi cu zi și notițe"
+  "食べ物・買い物": "Mâncare și cumpărături"
+  "IT・ウェブ": "IT și web"
+  "学び・学校": "Învățare și școală"
+  "学問・データ": "Discipline și date"
+  "お金・経済": "Bani și economie"
+  "趣味・エンタメ": "Hobbyuri și divertisment"
+  "芸術・文化": "Artă și cultură"
+  "人との関わり": "Relații interpersonale"
+  "自然・お出かけ": "Natură și excursii"
+  "健康・安全": "Sănătate și siguranță"
+  "季節・行事": "Anotimpuri și evenimente"

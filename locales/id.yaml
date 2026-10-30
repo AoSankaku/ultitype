@@ -158,7 +158,7 @@ messages:
   投稿テンプレートをコピーしました。: Templat unggahan disalin.
   投稿テンプレートをコピーできませんでした。: Templat unggahan tidak dapat disalin.
   SNS用リザルト画像: Gambar hasil untuk media sosial
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": "Gambar hasil {mode}: peringkat {rank}, {score} poin"
+  share.imageDescription: "Gambar hasil {theme}: peringkat {rank}, {score} poin"
   文言をコピー: Salin teks
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Templat unggahan sudah siap di setiap aplikasi sosial. Tempel gambar, atau simpan dan lampirkan di browser yang tidak mendukung berbagi gambar.
   pre-session tip: Tips sebelum sesi
@@ -438,3 +438,15 @@ messages:
   share.accuracy: 🎯 Akurasi {accuracy}%
   share.speed: ⌨️ {second} ketukan/detik | {minute} ketukan/menit
   share.hashtags: "#ULTITYPE #mengetik"
+  "暮らし・記録": "Kehidupan sehari-hari dan catatan"
+  "食べ物・買い物": "Makanan dan belanja"
+  "IT・ウェブ": "TI dan web"
+  "学び・学校": "Belajar dan sekolah"
+  "学問・データ": "Mata pelajaran dan data"
+  "お金・経済": "Uang dan ekonomi"
+  "趣味・エンタメ": "Hobi dan hiburan"
+  "芸術・文化": "Seni dan budaya"
+  "人との関わり": "Hubungan antarmanusia"
+  "自然・お出かけ": "Alam dan jalan-jalan"
+  "健康・安全": "Kesehatan dan keselamatan"
+  "季節・行事": "Musim dan acara"

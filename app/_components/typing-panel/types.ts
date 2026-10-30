@@ -69,6 +69,7 @@ import type {
 } from "../../_lib/types";
 import styles from "../TypingPanel.module.css";
 import type { CenterScrollContext } from "../../_lib/center-scroll-context";
+import type { ResultChallengeTheme } from "../../_lib/result-challenge-theme";
 
 
 export type BlockableTextEvent =
@@ -81,6 +82,7 @@ export type TypingPanelProps = {
   acceptsTextInput: boolean;
   centerScrollContext?: CenterScrollContext;
   challengeLanguage: ChallengeLanguage;
+  challengeTheme?: ResultChallengeTheme;
   correctionDebt: number;
   currentAccuracy: number;
   currentDisplay: string;

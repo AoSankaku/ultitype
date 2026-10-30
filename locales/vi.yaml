@@ -158,7 +158,7 @@ messages:
   投稿テンプレートをコピーしました。: Đã sao chép mẫu bài đăng.
   投稿テンプレートをコピーできませんでした。: Không thể sao chép mẫu bài đăng.
   SNS用リザルト画像: Ảnh kết quả cho mạng xã hội
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": "Ảnh kết quả {mode}: hạng {rank}, {score} điểm"
+  share.imageDescription: "Ảnh kết quả {theme}: hạng {rank}, {score} điểm"
   文言をコピー: Sao chép văn bản
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Mẫu bài đăng đã sẵn sàng trong từng ứng dụng mạng xã hội. Hãy dán ảnh hoặc lưu rồi đính kèm nếu trình duyệt không hỗ trợ chia sẻ ảnh.
   pre-session tip: Mẹo trước phiên
@@ -438,3 +438,15 @@ messages:
   share.accuracy: 🎯 Độ chính xác {accuracy}%
   share.speed: ⌨️ {second} lần gõ/giây | {minute} lần gõ/phút
   share.hashtags: "#ULTITYPE #gõphím"
+  "暮らし・記録": "Đời sống hằng ngày và ghi chép"
+  "食べ物・買い物": "Ẩm thực và mua sắm"
+  "IT・ウェブ": "CNTT và web"
+  "学び・学校": "Học tập và trường học"
+  "学問・データ": "Môn học và dữ liệu"
+  "お金・経済": "Tiền bạc và kinh tế"
+  "趣味・エンタメ": "Sở thích và giải trí"
+  "芸術・文化": "Nghệ thuật và văn hóa"
+  "人との関わり": "Quan hệ giữa người với người"
+  "自然・お出かけ": "Thiên nhiên và dã ngoại"
+  "健康・安全": "Sức khỏe và an toàn"
+  "季節・行事": "Mùa và sự kiện"

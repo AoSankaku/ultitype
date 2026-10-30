@@ -86,6 +86,7 @@ import { useChallengeTheme } from "./use-challenge-theme";
 import { getFinishSoundKind, useTypingSounds } from "./typing-sounds";
 import { getBrowserLocalStorage, removeLocalStorageItems, writeLocalStorageItem } from "./browser-storage";
 import { clearPracticeLanguagePreference, readPracticeLanguage, rememberPracticeLanguage } from "./practice-language";
+import { getResultChallengeTheme } from "./result-challenge-theme";
 import { isDirectInputCompositionActive, restoreDirectInputFocus } from "./direct-input-focus";
 import {
   centerScrollContextCharacterBudget,
@@ -1848,6 +1849,7 @@ export function useTypingSession({
     settings: stored.settings,
     sessions: stored.sessions,
     typingPanelProps: {
+      challengeTheme: getResultChallengeTheme(activeChallengeTheme, challengeLanguage),
       acceptsTextInput,
       challengeLanguage,
       correctionDebt,

@@ -158,7 +158,7 @@ messages:
   投稿テンプレートをコピーしました。: Beitragsvorlage kopiert.
   投稿テンプレートをコピーできませんでした。: Beitragsvorlage konnte nicht kopiert werden.
   SNS用リザルト画像: Ergebnisbild für soziale Netzwerke
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": Ergebnisbild für {mode}. Rang {rank}, {score} Punkte
+  share.imageDescription: Ergebnisbild für {theme}. Rang {rank}, {score} Punkte
   文言をコピー: Text kopieren
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Die Beitragsvorlage ist in den Veröffentlichungsfenstern der Netzwerke bereits eingetragen. Bild einfügen oder bei nicht unterstützten Browsern speichern und anhängen.
   pre-session tip: Tipp vor der Sitzung
@@ -438,3 +438,15 @@ messages:
   share.accuracy: 🎯 Genauigkeit {accuracy} %
   share.speed: ⌨️ {second} Tastenanschläge/s | {minute} Tastenanschläge/min
   share.hashtags: "#ULTITYPE #tippen"
+  "暮らし・記録": "Alltag und Tagebuch"
+  "食べ物・買い物": "Essen und Einkaufen"
+  "IT・ウェブ": "IT und Web"
+  "学び・学校": "Lernen und Schule"
+  "学問・データ": "Fachgebiete und Daten"
+  "お金・経済": "Geld und Wirtschaft"
+  "趣味・エンタメ": "Hobbys und Unterhaltung"
+  "芸術・文化": "Kunst und Kultur"
+  "人との関わり": "Zwischenmenschliche Beziehungen"
+  "自然・お出かけ": "Natur und Ausflüge"
+  "健康・安全": "Gesundheit und Sicherheit"
+  "季節・行事": "Jahreszeiten und Ereignisse"

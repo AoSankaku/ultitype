@@ -280,13 +280,17 @@ describe("TypingPanel", () => {
       isFinished: true,
     });
 
-    expect(finishedMarkup).toContain("セッション終了: F1 / 1,234 pts");
+    expect(finishedMarkup).not.toContain('class="result-band');
+    expect(finishedMarkup).not.toContain("セッション終了:");
     expect(retiredMarkup).toContain("無入力が続いたためリタイアしました");
+    expect(retiredMarkup).toContain('class="result-band retired"');
     expect(`${finishedMarkup}${retiredMarkup}`).not.toMatch(/[繧縺蜈譛荳邨髢隱鬘譁蟄蠑蝣蛟諠陦謇鬆蜉蜍蛻繝遉譎謌菫霑螳逕逅遘郢驍]/);
   });
 
-  test("shows the share result between Live Analysis and Tips after completion", () => {
+  test("shows Tips between Live Analysis and the share result after completion", () => {
     const markup = renderTypingPanel({
+      challengeLanguage: "ja",
+      challengeTheme: { id: "fish-types", label: "魚の種類", group: "食べ物・買い物" },
       currentRank: getRank(7654),
       finishReason: "completed",
       finishedAt: new Date(2026, 6, 22, 21, 5).getTime(),
@@ -308,6 +312,7 @@ describe("TypingPanel", () => {
     });
 
     expect(markup).toContain('aria-label="SNS share result"');
+    expect(markup).toContain("食べ物・買い物 / 魚の種類のリザルト画像。");
     expect(markup).toContain("Misskey");
     expect(markup).toContain("Mastodon");
     expect(markup).toContain("X (Twitter)");
@@ -316,9 +321,13 @@ describe("TypingPanel", () => {
     expect(markup.indexOf('aria-label="Live Analysis"')).toBeLessThan(
       markup.indexOf('aria-label="SNS share result"'),
     );
-    expect(markup.indexOf('aria-label="SNS share result"')).toBeLessThan(
+    expect(markup.indexOf('aria-label="post-session tip"')).toBeLessThan(
+      markup.indexOf('aria-label="SNS share result"'),
+    );
+    expect(markup.indexOf('aria-label="Live Analysis"')).toBeLessThan(
       markup.indexOf('aria-label="post-session tip"'),
     );
+    expect(markup.match(/aria-label="post-session tip"/g)).toHaveLength(1);
   });
 
   test("does not offer a share card for retired sessions", () => {

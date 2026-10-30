@@ -4,11 +4,12 @@ import { Copy, Share2 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Metrics, TypingMode } from "@/src/lib/typing";
 import { drawRankBadge } from "../../_lib/rank-badge";
+import type { ResultChallengeTheme } from "../../_lib/result-challenge-theme";
 import type { AppLanguage, ChallengeLanguage, RuntimeStats } from "../../_lib/types";
 import { css } from "../../_lib/css-module";
 import { translate, useI18n } from "../../_lib/i18n";
 import styles from "../TypingPanel.module.css";
-import { paintResultShareModeIcon } from "./result-share-mode-icon";
+import { getResultShareHeading, getResultThemeFontSize } from "./result-share-heading";
 
 const imageWidth = 1200;
 const imageHeight = 630;
@@ -16,6 +17,7 @@ const imageHeight = 630;
 export type ShareResult = {
   accuracy: number;
   correctCharacters: number;
+  challengeTheme?: ResultChallengeTheme;
   finishedAt: number;
   keysPerSecond: number;
   language: ChallengeLanguage;
@@ -26,6 +28,7 @@ export type ShareResult = {
 
 export function ResultShareCard({
   challengeLanguage,
+  challengeTheme,
   finishedAt,
   metrics,
   mode,
@@ -33,6 +36,7 @@ export function ResultShareCard({
   stats,
 }: {
   challengeLanguage: ChallengeLanguage;
+  challengeTheme?: ResultChallengeTheme;
   finishedAt: number;
   metrics: Metrics;
   mode: TypingMode;
@@ -47,6 +51,7 @@ export function ResultShareCard({
   const result: ShareResult = {
     accuracy: metrics.accuracy,
     correctCharacters: stats.correctCharacters,
+    challengeTheme,
     finishedAt,
     keysPerSecond: metrics.keysPerSecond,
     language: challengeLanguage,
@@ -67,13 +72,14 @@ export function ResultShareCard({
     canvas.toBlob((blob) => {
       imageBlobRef.current = blob;
     }, "image/png");
-  }, [challengeLanguage, finishedAt, language, metrics, mode, rank, stats.correctCharacters]);
+  }, [challengeLanguage, challengeTheme, finishedAt, language, metrics, mode, rank, stats.correctCharacters]);
 
   useEffect(() => {
     setPageUrl(window.location.href);
   }, []);
 
   const shareTargets = getResultShareTargets(result, pageUrl, language);
+  const heading = getResultShareHeading(challengeTheme, challengeLanguage, language);
 
   async function handleNativeShare() {
     const blob = imageBlobRef.current ?? (await getCanvasBlob(canvasRef.current));
@@ -141,7 +147,11 @@ export function ResultShareCard({
 
       <div className={css(styles, "result-share-canvas-shell")}>
         <canvas
-          aria-label={t("{mode}のリザルト画像。ランク{rank}、{score}ポイント", { mode: t(mode.label), rank, score: Math.round(metrics.score).toLocaleString() })}
+          aria-label={t("share.imageDescription", {
+            theme: `${heading.category} / ${heading.theme}`,
+            rank,
+            score: Math.round(metrics.score).toLocaleString(language),
+          })}
           className={css(styles, "result-share-canvas")}
           height={imageHeight}
           ref={canvasRef}
@@ -304,7 +314,7 @@ function paintShareResult(context: CanvasRenderingContext2D, result: ShareResult
   context.fillText(formatResultDate(result.finishedAt, language), 1128, 78);
   context.fillStyle = "#746d5f";
   context.font = '700 15px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(`${result.mode.group.toUpperCase()} / ${result.language.toUpperCase()}`, 1128, 108);
+  context.fillText(`${translate(language, result.mode.label)} / ${result.language.toUpperCase()}`, 1128, 108);
   context.textAlign = "left";
 
   context.fillStyle = "#191814";
@@ -313,13 +323,15 @@ function paintShareResult(context: CanvasRenderingContext2D, result: ShareResult
   context.lineWidth = 2;
   context.strokeRect(72, 146, 1056, 150);
 
-  paintResultShareModeIcon(context, result.mode.id, 104, 174, 96);
+  const heading = getResultShareHeading(result.challengeTheme, result.language, language);
   context.fillStyle = "#aaa394";
-  context.font = '700 17px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(translate(language, result.mode.group === "practice" ? "練習モード" : "本番モード"), 224, 194, 450);
+  context.font = '700 17px "Noto Sans JP", "Inter", sans-serif';
+  context.fillText(heading.category, 104, 194, 584);
   context.fillStyle = "#f2efe4";
   context.font = '900 42px "Noto Sans JP", "Inter", sans-serif';
-  context.fillText(translate(language, result.mode.label), 224, 249, 470);
+  const themeFontSize = getResultThemeFontSize(context.measureText(heading.theme).width);
+  context.font = `900 ${themeFontSize}px "Noto Sans JP", "Inter", sans-serif`;
+  context.fillText(heading.theme, 104, 249, 584);
 
   paintRankBadge(context, result.rank, 732, 168, 164, 106);
   context.fillStyle = "#aaa394";

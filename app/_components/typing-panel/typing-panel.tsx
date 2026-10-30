@@ -31,6 +31,7 @@ export function TypingPanel({
   acceptsTextInput,
   centerScrollContext,
   challengeLanguage,
+  challengeTheme,
   correctionDebt,
   currentAccuracy,
   currentDisplay,
@@ -424,22 +425,23 @@ export function TypingPanel({
             stats={stats}
           />
 
-          {isFinished && finishReason === "completed" && finishedAt !== null ? (
-            <ResultShareCard
-              challengeLanguage={challengeLanguage}
-              finishedAt={finishedAt}
-              metrics={metrics}
-              mode={mode}
-              rank={currentRank.label}
-              stats={stats}
-            />
-          ) : null}
-
           {isFinished ? (
             <ChallengeTip
               completedPrompts={stats.completedPrompts}
               isFinished={isFinished}
               startedAt={startedAt}
+            />
+          ) : null}
+
+          {isFinished && finishReason === "completed" && finishedAt !== null ? (
+            <ResultShareCard
+              challengeLanguage={challengeLanguage}
+              challengeTheme={challengeTheme}
+              finishedAt={finishedAt}
+              metrics={metrics}
+              mode={mode}
+              rank={currentRank.label}
+              stats={stats}
             />
           ) : null}
 
@@ -470,9 +472,7 @@ export function TypingPanel({
       )}
 
       <TypingPanelResultBand
-        currentRankLabel={currentRank.label}
         finishReason={isFinished ? finishReason : null}
-        scoreLabel={scoreLabel}
       />
     </section>
   );

@@ -126,27 +126,19 @@ export function LockedPanel({ productionBlockReason }: { productionBlockReason: 
 }
 
 export function TypingPanelResultBand({
-  currentRankLabel,
   finishReason,
-  scoreLabel,
 }: {
-  currentRankLabel: string;
   finishReason: string | null;
-  scoreLabel: string;
 }) {
   const { t } = useI18n();
-  if (!finishReason) {
+  if (finishReason !== "retired") {
     return null;
   }
 
   return (
-    <div className={css(styles, "result-band", finishReason === "retired" ? "retired" : "")}>
+    <div className={css(styles, "result-band", "retired")}>
       <CheckCircle2 size={20} />
-      <span>
-        {finishReason === "retired"
-          ? t("無入力が続いたためリタイアしました")
-          : t("セッション終了: {rank} / {score}", { rank: currentRankLabel, score: scoreLabel })}
-      </span>
+      <span>{t("無入力が続いたためリタイアしました")}</span>
     </div>
   );
 }

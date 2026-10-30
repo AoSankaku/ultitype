@@ -158,7 +158,7 @@ messages:
   投稿テンプレートをコピーしました。: Plantilla de publicación copiada.
   投稿テンプレートをコピーできませんでした。: No se pudo copiar la plantilla de publicación.
   SNS用リザルト画像: Imagen del resultado para redes sociales
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": Imagen del resultado de {mode}. Rango {rank}, {score} puntos
+  share.imageDescription: Imagen del resultado de {theme}. Rango {rank}, {score} puntos
   文言をコピー: Copiar texto
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Las ventanas para publicar en redes ya incluyen la plantilla. Pega la imagen o guárdala y adjúntala si el navegador no admite pegar imágenes.
   pre-session tip: Consejo previo a la sesión
@@ -438,3 +438,15 @@ messages:
   share.accuracy: 🎯 Precisión {accuracy}%
   share.speed: ⌨️ {second} pulsaciones/s | {minute} pulsaciones/min
   share.hashtags: "#ULTITYPE #mecanografía"
+  "暮らし・記録": "Vida diaria y diario"
+  "食べ物・買い物": "Comida y compras"
+  "IT・ウェブ": "Informática y web"
+  "学び・学校": "Aprendizaje y escuela"
+  "学問・データ": "Materias y datos"
+  "お金・経済": "Dinero y economía"
+  "趣味・エンタメ": "Aficiones y entretenimiento"
+  "芸術・文化": "Arte y cultura"
+  "人との関わり": "Relaciones personales"
+  "自然・お出かけ": "Naturaleza y excursiones"
+  "健康・安全": "Salud y seguridad"
+  "季節・行事": "Estaciones y eventos"

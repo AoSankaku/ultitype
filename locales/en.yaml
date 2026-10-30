@@ -165,7 +165,7 @@ messages:
   投稿テンプレートをコピーしました。: Copied the post template.
   投稿テンプレートをコピーできませんでした。: Could not copy the post template.
   SNS用リザルト画像: Result image for social media
-  "{mode}のリザルト画像。ランク{rank}、{score}ポイント": "{mode} result image: rank {rank}, {score} points"
+  share.imageDescription: "{theme} result image: rank {rank}, {score} points"
   文言をコピー: Copy text
   各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: The post template is
     ready in each social app. Paste the image, or save and attach it in browsers
@@ -463,3 +463,15 @@ messages:
   share.accuracy: 🎯 Accuracy {accuracy}%
   share.speed: ⌨️ {second} keystrokes/sec | {minute} keystrokes/min
   share.hashtags: "#ULTITYPE #typing"
+  "暮らし・記録": "Daily life and journaling"
+  "食べ物・買い物": "Food and shopping"
+  "IT・ウェブ": "IT and the web"
+  "学び・学校": "Learning and school"
+  "学問・データ": "Academic subjects and data"
+  "お金・経済": "Money and economics"
+  "趣味・エンタメ": "Hobbies and entertainment"
+  "芸術・文化": "Art and culture"
+  "人との関わり": "Interpersonal relationships"
+  "自然・お出かけ": "Nature and outings"
+  "健康・安全": "Health and safety"
+  "季節・行事": "Seasons and events"

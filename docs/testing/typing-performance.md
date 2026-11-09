@@ -51,7 +51,7 @@ bun scripts/benchmark-typing-display.tsx
 ブラウザー計測は、既存の開発サーバーとPlaywrightが必要。今回使用したPowerShellコマンド：
 
 ```powershell
-$env:PLAYWRIGHT_MODULE = 'C:\Users\abcde\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+$env:PLAYWRIGHT_MODULE = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
 bun build scripts/benchmark-typing-browser.ts --target=node --format=cjs --outfile=.playwright-mcp/typing-browser-bench.cjs
 node .playwright-mcp/typing-browser-bench.cjs
 ```
@@ -74,3 +74,9 @@ PlaywrightとChromeの位置は `PLAYWRIGHT_MODULE` と `CHROME_EXECUTABLE` で�
 - 検証用ブラウザーは終了済み。起動に失敗した固有プロファイルのChromeが残っていないことも確認した。ユーザーのサーバーは起動・終了していない。
 
 全体テスト・本番ビルドは実行していない。
+
+## テーマ拡張後の初回読み込み
+
+361テーマへの拡張では、課題の解析をテーマ・短文／長文ごとの初回利用時まで遅らせ、解析結果を再利用する。ただし、生成された `src/lib/challenge-themes.ts` は全テーマの本文を静的にインポートしており、本文のダウンロードはテーマ単位に分割されていない。英語の練習でも、このモジュールを参照するクライアントコードに日本語の全課題が含まれる。
+
+入力中の描画処理の改善と、初回の通信量・JavaScriptの読み込みコストは別に評価する。選択したテーマだけを取得する分割読み込みは、今後の性能改善項目として残っている。

@@ -134,6 +134,28 @@ type: "unknown"
     ]);
   });
 
+  test("rejects an unescaped nested annotation that would discard part of the reading", () => {
+    for (const body of [
+      "[カウンターに[座](すわ)ると",
+      "[カウンターでは[友達](ともだち)が",
+      "[ところが[今日は](ところがきょうは)",
+    ]) {
+      expect(() => parseJapaneseChallengeText(shortChallengeText(body))).toThrow(
+        "nested annotation",
+      );
+    }
+  });
+
+  test("allows explicitly escaped brackets in annotation display text", () => {
+    expect(parseJapaneseChallengeText(shortChallengeText("[\\[座\\]](すわ)る"))).toEqual([
+      {
+        display: "[座]る",
+        furigana: [{ text: "[座]", ruby: "すわ" }],
+        reading: "すわる",
+      },
+    ]);
+  });
+
   test("requires unescaped kanji to have ruby annotations", () => {
     expect(() => parseJapaneseChallengeText(shortChallengeText("解析結果を見る。"))).toThrow(
       "unannotated kanji requires ruby annotation",

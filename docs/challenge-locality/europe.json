@@ -1,0 +1,1985 @@
+{
+  "travel-fr": [
+    {
+      "name": "パリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/600"
+    },
+    {
+      "name": "セーヌ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/600"
+    },
+    {
+      "name": "ポンヌフ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/600"
+    },
+    {
+      "name": "モンサンミシェル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/80"
+    },
+    {
+      "name": "ノルマンディー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/80"
+    },
+    {
+      "name": "ブルターニュ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/80"
+    },
+    {
+      "name": "ミディ運河",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/770/"
+    },
+    {
+      "name": "トゥールーズ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/770/"
+    },
+    {
+      "name": "ルーヴル",
+      "kind": "place",
+      "source": "https://www.louvre.fr/en/explore/the-palace/italian-painting-in-perspective"
+    },
+    {
+      "name": "リヨン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/872/"
+    },
+    {
+      "name": "ヴァノワーズ",
+      "kind": "place",
+      "source": "https://www.parcsnationaux.fr/fr/des-decouvertes/les-parcs-nationaux-de-france/les-11-parcs-nationaux/parc-national-de-la-vanoise"
+    },
+    {
+      "name": "コルドリエ広場",
+      "kind": "place",
+      "source": "https://mairie1.lyon.fr/lieu/halles/halles-de-lyon-paul-bocuse"
+    }
+  ],
+  "travel-al": [
+    {
+      "name": "ベラト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/569"
+    },
+    {
+      "name": "ギロカストラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/569"
+    },
+    {
+      "name": "ブトリント",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/570/"
+    },
+    {
+      "name": "オフリド湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/99"
+    },
+    {
+      "name": "ティラナ",
+      "kind": "place",
+      "source": "https://akt.gov.al/en/skanderbeg-monument-and-square/"
+    },
+    {
+      "name": "テス",
+      "kind": "place",
+      "source": "https://akt.gov.al/en/zonat_turistike/lugina-e-valbones/"
+    },
+    {
+      "name": "クルヤ",
+      "kind": "place",
+      "source": "https://akt.gov.al/en/culture/old-market-of-Kruja/"
+    },
+    {
+      "name": "シュコダル湖",
+      "kind": "place",
+      "source": "https://www.akt.gov.al/en/attractions/Lake-Shkodra/"
+    }
+  ],
+  "travel-ad": [
+    {
+      "name": "マドリウ谷",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1160/"
+    },
+    {
+      "name": "リョルツ",
+      "kind": "place",
+      "source": "https://visitandorra.com/en/nature--sports/hiking-route-ruta-del-ferro.html/"
+    },
+    {
+      "name": "コルティナダ",
+      "kind": "place",
+      "source": "https://visitandorra.com/en/nature--sports/hiking-route-ruta-del-ferro.html/"
+    },
+    {
+      "name": "カサデラバル",
+      "kind": "place",
+      "source": "https://visitandorra.com/en/points-of-interest/casa-de-la-vall-in-andorra-a-must-see-monument/"
+    },
+    {
+      "name": "カニーリョ",
+      "kind": "place",
+      "source": "https://visitandorra.com/ca/cultura/esglesies-dandorra/"
+    },
+    {
+      "name": "エンゴラスター湖",
+      "kind": "place",
+      "source": "https://visitandorra.com/en/what-to-do/nature--sports/detalle.lakes/"
+    },
+    {
+      "name": "マルジネダ",
+      "kind": "place",
+      "source": "https://visitandorra.com/content/dam/visitandorra/ca/assets/documents/visitor-information/tourist-guides/2025/guia-allotjaments-25.pdf"
+    },
+    {
+      "name": "ソルテニ谷",
+      "kind": "place",
+      "source": "https://visitandorra.com/en/what-to-do/nature--sports/detalle.andorra-nature-parks/"
+    }
+  ],
+  "travel-at": [
+    {
+      "name": "ウィーン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1033"
+    },
+    {
+      "name": "ハルシュタット",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/806/"
+    },
+    {
+      "name": "センメリング",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/785"
+    },
+    {
+      "name": "ザルツブルク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/784"
+    },
+    {
+      "name": "モーツァルト",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/784"
+    },
+    {
+      "name": "ワッハウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/970/"
+    },
+    {
+      "name": "ホーエタウエルン",
+      "kind": "place",
+      "source": "https://hohetauern.at/en/nature/fauna.html"
+    }
+  ],
+  "travel-by": [
+    {
+      "name": "ミール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/625/"
+    },
+    {
+      "name": "ビャウォヴィエジャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/33/"
+    },
+    {
+      "name": "ミンスク",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/7b-representative-list-01281?call=slideshow&id=01889&include=slideshow_inc.php&mode=scroll"
+    },
+    {
+      "name": "レスコビチ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1187/maps/"
+    },
+    {
+      "name": "ストルーヴェ",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/1187/"
+    },
+    {
+      "name": "ネグリュブカ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/negliubka-textile-tradition-of-vetka-district-gomel-region-02088"
+    },
+    {
+      "name": "ネスヴィジ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1196/"
+    },
+    {
+      "name": "モロデチノ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/7b-representative-list-01370?call=slideshow&id=01954&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "ベレジンスキー",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/berezinsky"
+    }
+  ],
+  "travel-be": [
+    {
+      "name": "ブリュッセル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/857"
+    },
+    {
+      "name": "ブルージュ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/996/"
+    },
+    {
+      "name": "リエージュ",
+      "kind": "place",
+      "source": "https://www.visitflanders.com/en/stories/flemish-street-food-every-taste"
+    },
+    {
+      "name": "オストダンケルク",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/shrimp-fishing-on-horseback-in-oostduinkerke-00673"
+    },
+    {
+      "name": "スピエンヌ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1006"
+    },
+    {
+      "name": "バンシュ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/carnival-of-binche-00033"
+    },
+    {
+      "name": "オルタ",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/1005/"
+    }
+  ],
+  "travel-ba": [
+    {
+      "name": "モスタル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/946"
+    },
+    {
+      "name": "コンイツ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/konjic-woodcarving-01288"
+    },
+    {
+      "name": "ラディムリャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1504/maps"
+    },
+    {
+      "name": "サラエボ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/memory-world/sarajevo-haggadah-manuscript"
+    },
+    {
+      "name": "ヴイェトレニツァ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1673/"
+    },
+    {
+      "name": "クプレシュ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/grass-mowing-competition-custom-in-kupres-01512"
+    },
+    {
+      "name": "ヴィシェグラード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1260/"
+    }
+  ],
+  "travel-bg": [
+    {
+      "name": "リラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/216/"
+    },
+    {
+      "name": "ネセバル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/217/"
+    },
+    {
+      "name": "ソフィア",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/33934.pdf"
+    },
+    {
+      "name": "ピリン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/225"
+    },
+    {
+      "name": "スモリャン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/01412?call=slideshow&id=02265&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "チプロフツィ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/the-tradition-of-carpet-making-in-chiprovtsi-00965"
+    },
+    {
+      "name": "カザンラク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/44/"
+    },
+    {
+      "name": "スレバルナ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/219/"
+    },
+    {
+      "name": "ストゥデンイズヴォル",
+      "kind": "place",
+      "source": "https://tran.bg/site/e107_files/downloads/programa_turizam2021_2027_19012021_2.pdf"
+    },
+    {
+      "name": "グリゴロフ",
+      "kind": "person",
+      "source": "https://tran.bg/site/e107_files/downloads/programa_turizam2021_2027_19012021_2.pdf"
+    }
+  ],
+  "travel-hr": [
+    {
+      "name": "ドゥブロヴニク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/95/"
+    },
+    {
+      "name": "スプリト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/97/"
+    },
+    {
+      "name": "プリトヴィツェ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/98/"
+    },
+    {
+      "name": "フヴァル島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1240/"
+    },
+    {
+      "name": "ダルマチア",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/klapa-multipart-singing-of-dalmatia-southern-croatia-00746"
+    },
+    {
+      "name": "ロヴィニ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/BSP/community-project-of-safeguarding-the-living-culture-of-rovinj-rovigno-the-batana-ecomuseum-01098"
+    },
+    {
+      "name": "ザグレブ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/07479-EN.pdf"
+    },
+    {
+      "name": "パグ島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/lacemaking-in-croatia-00245"
+    },
+    {
+      "name": "レポグラヴァ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/lacemaking-in-croatia-00245"
+    },
+    {
+      "name": "オレビッチ",
+      "kind": "place",
+      "source": "https://visitorebic.croatia.hr/en-gb"
+    }
+  ],
+  "travel-cz": [
+    {
+      "name": "プラハ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/616"
+    },
+    {
+      "name": "クルムロフ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/617/"
+    },
+    {
+      "name": "ポニクラ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/45617.pdf"
+    },
+    {
+      "name": "モラヴィア",
+      "kind": "place",
+      "source": "https://www.visitczechia.com/en-us/things-to-do/places/gastronomic-tourism/czech-cuisine-and-regional-products/g-summer-fruit-dumplings"
+    },
+    {
+      "name": "フルディム",
+      "kind": "place",
+      "source": "https://www.mk.gov.cz/en/museum-of-puppets-in-chrudim-en-139"
+    },
+    {
+      "name": "オレシュニツェ",
+      "kind": "place",
+      "source": "https://www.visitczechia.com/en-us/b2b/usa/trade/news/2019/05/p-us-blueprint"
+    },
+    {
+      "name": "トジェボニュ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/5857"
+    },
+    {
+      "name": "リトミシュル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/901/"
+    },
+    {
+      "name": "プルホニツェ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/616"
+    }
+  ],
+  "travel-dk": [
+    {
+      "name": "コペンハーゲン",
+      "kind": "place",
+      "source": "https://www.visitdenmark.com/denmark/destinations/copenhagen/restaurants"
+    },
+    {
+      "name": "ワッデン海",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1314/"
+    },
+    {
+      "name": "ロスキレ",
+      "kind": "place",
+      "source": "https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-reconstructions/"
+    },
+    {
+      "name": "イェリング",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/697/"
+    },
+    {
+      "name": "スティーブンス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1416/"
+    },
+    {
+      "name": "クリスチャンスフェルド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/152746"
+    },
+    {
+      "name": "北シェラン島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1469"
+    }
+  ],
+  "travel-ee": [
+    {
+      "name": "タリン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/822"
+    },
+    {
+      "name": "タルトゥ",
+      "kind": "place",
+      "source": "https://tartu.ee/en/history-of-tartu"
+    },
+    {
+      "name": "ソーマー",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/building-and-use-of-expanded-dugout-boats-in-the-soomaa-region-01680"
+    },
+    {
+      "name": "キフヌ島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/kihnu-cultural-space-00042"
+    },
+    {
+      "name": "ラヘマー",
+      "kind": "place",
+      "source": "https://visitestonia.com/en/where-to-go/lahemaa-national-park-estonia"
+    },
+    {
+      "name": "ヴォロ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/smoke-sauna-tradition-in-voromaa-00951"
+    },
+    {
+      "name": "セトマー",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/Decisions/4.COM/13.38"
+    },
+    {
+      "name": "ペイプシ湖",
+      "kind": "place",
+      "source": "https://visitestonia.com/en/what-to-do/regional-flavors"
+    },
+    {
+      "name": "ヴィル湿地",
+      "kind": "place",
+      "source": "https://visitestonia.com/en/viru-nature-trail"
+    }
+  ],
+  "travel-fi": [
+    {
+      "name": "ヘルシンキ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/583/"
+    },
+    {
+      "name": "スオメンリンナ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/583/"
+    },
+    {
+      "name": "ラウマ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/582/"
+    },
+    {
+      "name": "クヴァルケン群島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/898/"
+    },
+    {
+      "name": "タンペレ",
+      "kind": "place",
+      "source": "https://www.visitfinland.com/en/product/f917a0ea-4f5f-4a2b-bdda-75ecbcd201a1/rajaportti-sauna-oldest-public-sauna-in-finland/"
+    },
+    {
+      "name": "カウスティネン",
+      "kind": "place",
+      "source": "https://kaustinen.net/en/programme/"
+    },
+    {
+      "name": "ラップランド",
+      "kind": "place",
+      "source": "https://www.visitfinland.com/en/articles/taste-the-8-seasons-of-lapland/"
+    },
+    {
+      "name": "サイマー湖",
+      "kind": "place",
+      "source": "https://www.metsa.fi/en/protection-and-management/species/saimaa-ringed-seal/"
+    }
+  ],
+  "travel-de": [
+    {
+      "name": "ケルン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/292/"
+    },
+    {
+      "name": "ハンブルク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1467"
+    },
+    {
+      "name": "ベルリン",
+      "kind": "place",
+      "source": "https://www.berlin.de/en/attractions-and-sights/3560266-3104052-brandenburg-gate.en.html"
+    },
+    {
+      "name": "フライベルク",
+      "kind": "place",
+      "source": "https://www.freiberger-dom.de/en/dom-st-marien/virtual-tour/great-organ-by-silbermann.html"
+    },
+    {
+      "name": "ライン川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1066"
+    },
+    {
+      "name": "ハイニヒ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1133bis.pdf"
+    },
+    {
+      "name": "ドレスデン",
+      "kind": "place",
+      "source": "https://www.dresden.de/media/pdf/fremdsprachen/2014-10-15_Striezelmarkt_TsPoRu_k.pdf"
+    },
+    {
+      "name": "エッセン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/975/"
+    },
+    {
+      "name": "黒い森",
+      "kind": "place",
+      "source": "https://www.schwarzwald-tourismus.info/_Resources/Persistent/9c2de55a4d2b13d7a2ed975a6431ea1655453869/Rezept%20-%20Rehgulasch%20mit%20Biersp%C3%A4tzle.pdf"
+    }
+  ],
+  "travel-gr": [
+    {
+      "name": "アテネ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/404/"
+    },
+    {
+      "name": "オリンピア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/517/"
+    },
+    {
+      "name": "ティノス島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/tinian-marble-craftsmanship-01103"
+    },
+    {
+      "name": "メテオラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/455"
+    },
+    {
+      "name": "ザゴリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1695/"
+    },
+    {
+      "name": "デルフィ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/393/"
+    },
+    {
+      "name": "ピレウス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/50957-EN.pdf?t=1623938249"
+    },
+    {
+      "name": "キオス島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/know-how-of-cultivating-mastic-on-the-island-of-chios-00993"
+    },
+    {
+      "name": "デロス島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/530"
+    }
+  ],
+  "travel-hu": [
+    {
+      "name": "ブダペスト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/400/"
+    },
+    {
+      "name": "セゲド",
+      "kind": "place",
+      "source": "https://visithungary.com/articles/flora--and--fauna"
+    },
+    {
+      "name": "メゼークヴェシュド",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/folk-art-of-the-matyo-embroidery-of-a-traditional-community-00633"
+    },
+    {
+      "name": "ホルトバージ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/474/"
+    },
+    {
+      "name": "ホッローケー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/401/"
+    },
+    {
+      "name": "アグテレク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/725/"
+    },
+    {
+      "name": "パノンハルマ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/758/"
+    },
+    {
+      "name": "バラトン湖",
+      "kind": "place",
+      "source": "https://www.bfnp.hu/en/tajegyseg/kis-balaton-en"
+    }
+  ],
+  "travel-is": [
+    {
+      "name": "シンクヴェトリル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1152/"
+    },
+    {
+      "name": "クヴェラゲルジ",
+      "kind": "place",
+      "source": "https://www.visiticeland.com/the-regions/the-south/"
+    },
+    {
+      "name": "ロイガルヴァトン",
+      "kind": "place",
+      "source": "https://www.visiticeland.com/things-to-do/laugarvatn-fontana/"
+    },
+    {
+      "name": "レイキャビク",
+      "kind": "place",
+      "source": "https://handrit.is/about?lang=en"
+    },
+    {
+      "name": "スコゥガル",
+      "kind": "place",
+      "source": "https://www.skogasafn.is/skogar-museum/buildings/"
+    },
+    {
+      "name": "ヴァトナヨークトル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1604/"
+    },
+    {
+      "name": "スルツェイ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1267/"
+    },
+    {
+      "name": "アークレイリ",
+      "kind": "place",
+      "source": "https://www.visiticeland.com/article/iceland-in-the-summer/"
+    },
+    {
+      "name": "シグルフィヨルズル",
+      "kind": "place",
+      "source": "https://www.portofsiglufjordur.is/the-herring-era-museum1113ada1"
+    }
+  ],
+  "travel-ie": [
+    {
+      "name": "ニューグレンジ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/172302"
+    },
+    {
+      "name": "バレン",
+      "kind": "place",
+      "source": "https://www.npws.ie/sites/default/files/publications/pdf/NPWS_2007_Conservation_Status_Report.pdf"
+    },
+    {
+      "name": "アラン諸島",
+      "kind": "place",
+      "source": "https://www.ireland.com/en-gb/destinations/regions/aran-islands/"
+    },
+    {
+      "name": "ゴールウェイ",
+      "kind": "place",
+      "source": "https://www.discoverireland.ie/galway/the-crane-bar"
+    },
+    {
+      "name": "スケリッグマイケル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/757/"
+    },
+    {
+      "name": "クロンマクノイズ",
+      "kind": "place",
+      "source": "https://heritageireland.ie/assets/uploads/2026/04/7565-OPW-Clonmacnoise-A5-visitor-guide_ENG_LR.pdf"
+    },
+    {
+      "name": "ダブリン",
+      "kind": "place",
+      "source": "https://www.tcd.ie/library/research-collections/book-of-kells.php"
+    },
+    {
+      "name": "ロスコモン",
+      "kind": "place",
+      "source": "https://www.ireland.com/en/a-sites/help-and-advice/practical-information/ireland-faqs/"
+    }
+  ],
+  "travel-it": [
+    {
+      "name": "ベネチア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/394/"
+    },
+    {
+      "name": "ポンペイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/829/"
+    },
+    {
+      "name": "プーリア",
+      "kind": "place",
+      "source": "https://www.italia.it/en/puglia/things-to-do/puglia-of-flavours-made-in-italy"
+    },
+    {
+      "name": "クレモナ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-violin-craftsmanship-in-cremona-00719"
+    },
+    {
+      "name": "ドロミテ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1237/"
+    },
+    {
+      "name": "アルベロベッロ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/787/"
+    },
+    {
+      "name": "フィレンツェ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/174/"
+    },
+    {
+      "name": "チンクエテッレ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/826/"
+    },
+    {
+      "name": "リグーリア",
+      "kind": "place",
+      "source": "https://www.italia.it/en/liguria/things-to-do/taggiasca-profile-of-an-olive"
+    },
+    {
+      "name": "ナポリ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/art-of-neapolitan-pizzaiuolo-00722"
+    }
+  ],
+  "travel-lv": [
+    {
+      "name": "リガ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/852/"
+    },
+    {
+      "name": "クルディーガ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1658/"
+    },
+    {
+      "name": "ガウヤ",
+      "kind": "place",
+      "source": "https://www.latvia.travel/en/caves-cliffs-rock-formations-and-sandstone-landscapes"
+    },
+    {
+      "name": "スイティ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/suiti-cultural-space-00314"
+    },
+    {
+      "name": "トゥライダ",
+      "kind": "place",
+      "source": "https://www.latvia.travel/en/event/midsummer-day-turaida"
+    }
+  ],
+  "travel-li": [
+    {
+      "name": "ファドゥーツ",
+      "kind": "place",
+      "source": "https://en.tourismus.li/map/poi/schloss-vaduz-8fb7e6cf-99b5-4ffb-b600-9e4c66398e1f.html"
+    },
+    {
+      "name": "ライン川",
+      "kind": "place",
+      "source": "https://en.tourismus.li/map/poi/alte-rheinbrucke-e5935511-7115-400a-942f-e7a4911f3b58.html"
+    },
+    {
+      "name": "シェレンベルク",
+      "kind": "place",
+      "source": "https://www.museummura.li/zeitraffer/27/Fruehere-Geschichte"
+    },
+    {
+      "name": "グシュク",
+      "kind": "place",
+      "source": "https://tourismus.li/map/poi/alp-guschg-3754c1ac-266e-4ccf-90c6-cf232a09d906.html"
+    },
+    {
+      "name": "トリーゼンベルク",
+      "kind": "place",
+      "source": "https://en.tourismus.li/angebote/freizeit/fuehrungen/alle-fuehrungen/detail/walsermuseum-e7e9eda4-f07a-4f43-bb4b-f58006674111.html"
+    },
+    {
+      "name": "ルッゲル",
+      "kind": "place",
+      "source": "https://tourismus.li/map/poi/ruggeller-riet-19ea1afc-e7df-4515-a342-74ba9ce1637e.html"
+    }
+  ],
+  "travel-lt": [
+    {
+      "name": "ビリニュス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/541"
+    },
+    {
+      "name": "クルシュー砂州",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/994/"
+    },
+    {
+      "name": "ビルジャイ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/07489-EN.pdf?v=1286486136"
+    },
+    {
+      "name": "ケルナヴェ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1137/"
+    },
+    {
+      "name": "シャウレイ",
+      "kind": "place",
+      "source": "https://lithuania.travel/en/where-to-visit/top-sites-in-lithuania/hill-of-crosses"
+    },
+    {
+      "name": "トラカイ",
+      "kind": "place",
+      "source": "https://trakaimuziejus.lt/en/apie-mus/salos_pilis/"
+    },
+    {
+      "name": "カウナス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1661"
+    }
+  ],
+  "travel-lu": [
+    {
+      "name": "ルクセンブルク市",
+      "kind": "place",
+      "source": "https://whc.unesco.org/archive/advisory_body_evaluation/699.pdf"
+    },
+    {
+      "name": "ミュレルタール",
+      "kind": "place",
+      "source": "https://www.visitluxembourg.com/place/viewing-platform-ruetsbech"
+    },
+    {
+      "name": "エヒタナハ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/hopping-procession-of-echternach-00392"
+    },
+    {
+      "name": "ベルヴァル",
+      "kind": "place",
+      "source": "https://www.visitluxembourg.com/place/blast-furnace-belval"
+    },
+    {
+      "name": "ノスペルト",
+      "kind": "place",
+      "source": "https://www.visitluxembourg.com/place/pottery-museum-nospelt"
+    },
+    {
+      "name": "モーゼル川",
+      "kind": "place",
+      "source": "https://www.visitluxembourg.com/destinations/regions/moselle"
+    },
+    {
+      "name": "ヴィアンデン",
+      "kind": "place",
+      "source": "https://castle-vianden.lu/gb/"
+    },
+    {
+      "name": "ギヨーム2世広場",
+      "kind": "place",
+      "source": "https://www.visitluxembourg.com/place/place-guillaume-ii-monument-michel-rodange"
+    }
+  ],
+  "travel-mt": [
+    {
+      "name": "バレッタ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/131"
+    },
+    {
+      "name": "ゴゾ島",
+      "kind": "place",
+      "source": "https://visitgozo.com/places/salt-pans/"
+    },
+    {
+      "name": "ジュガンティーヤ",
+      "kind": "place",
+      "source": "https://heritagemalta.mt/explore/ggantija-archaeological-park/"
+    },
+    {
+      "name": "ナドゥール",
+      "kind": "place",
+      "source": "https://visitgozo.com/2024/04/24/on-the-trail-of-gozos-old-bakeries/"
+    },
+    {
+      "name": "タコーラ風車",
+      "kind": "place",
+      "source": "https://heritagemalta.mt/explore/ta-kola-windmill/"
+    },
+    {
+      "name": "パオラ",
+      "kind": "place",
+      "source": "https://heritagemalta.mt/explore/hal-saflieni-hypogeum/"
+    },
+    {
+      "name": "イムジャール港",
+      "kind": "place",
+      "source": "https://visitgozo.com/wp-content/uploads/2024/03/Xlendi_English_NM.pdf"
+    }
+  ],
+  "travel-md": [
+    {
+      "name": "キシナウ",
+      "kind": "place",
+      "source": "https://moldova.travel/en/a/martisor"
+    },
+    {
+      "name": "オルヘイウルヴェキ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6220"
+    },
+    {
+      "name": "ブトゥチェニ村",
+      "kind": "place",
+      "source": "https://moldova.travel/en/mice-tourism/"
+    },
+    {
+      "name": "クリショヴァヌオア村",
+      "kind": "place",
+      "source": "https://moldova.travel/en/center-of-moldova/"
+    },
+    {
+      "name": "ペレセチナ村",
+      "kind": "place",
+      "source": "https://moldova.travel/aventuri-turistice/redescopera-centrul-tarii/"
+    },
+    {
+      "name": "ソロカ",
+      "kind": "place",
+      "source": "https://moldova.travel/en/north-of-moldova/"
+    },
+    {
+      "name": "プルト川",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/lower-prut"
+    },
+    {
+      "name": "ベレウ湖",
+      "kind": "place",
+      "source": "https://moldova.travel/en/experiences/121-eco-village-v-leni"
+    },
+    {
+      "name": "ホギネシュティ村",
+      "kind": "place",
+      "source": "https://moldova.travel/en/experiences/68-house-of-potter-vasilii-goncear"
+    }
+  ],
+  "travel-mc": [
+    {
+      "name": "エルキュール港",
+      "kind": "place",
+      "source": "https://www.ports-monaco.com/en/the-ports-of-monaco/port-hercule/"
+    },
+    {
+      "name": "モナコ海洋博物館",
+      "kind": "place",
+      "source": "https://musee.oceano.org/en/the-virtual-visit-of-the-museum/chapter-2-the-history-of-oceanography/"
+    },
+    {
+      "name": "アルベール1世",
+      "kind": "person",
+      "source": "https://musee.oceano.org/en/the-virtual-visit-of-the-museum/chapter-2-the-history-of-oceanography/"
+    },
+    {
+      "name": "エキゾチック庭園",
+      "kind": "place",
+      "source": "https://www.mairie.mc/le-jardin-exotique-de-monaco"
+    },
+    {
+      "name": "ルイノタリ",
+      "kind": "person",
+      "source": "https://expositions.mairie.mc/r/108/journee-europeenne-du-patrimoine-2025-/"
+    },
+    {
+      "name": "モナコ大公宮殿",
+      "kind": "place",
+      "source": "https://palais.mc/en/museum-and-visits/the-state-apartments-1-26.html"
+    },
+    {
+      "name": "ラコンダミーヌ市場",
+      "kind": "place",
+      "source": "https://www.mairie.mc/le-marche-de-la-condamine"
+    },
+    {
+      "name": "フォンヴィエイユ",
+      "kind": "place",
+      "source": "https://www.visitmonaco.com/Documents-Site/MONACO%20ACCESSIBLE.pdf"
+    }
+  ],
+  "travel-me": [
+    {
+      "name": "コトル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/125"
+    },
+    {
+      "name": "ドゥルミトル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/100"
+    },
+    {
+      "name": "タラ川",
+      "kind": "place",
+      "source": "https://www.montenegro.travel/en/unique-montenegro/canyons-of-montenegro/tara-canyon"
+    },
+    {
+      "name": "スカダル湖",
+      "kind": "place",
+      "source": "https://www.montenegro.travel/en/unique-montenegro/national-parks-of-montenegro/skadar-lake-national-park"
+    },
+    {
+      "name": "ビエラシツァ",
+      "kind": "place",
+      "source": "https://www.montenegro.travel/en/explore-montenegro/food-wine/food-routes"
+    },
+    {
+      "name": "バレジュギチャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/documents/141987"
+    },
+    {
+      "name": "ジャブリャク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1504/maps"
+    },
+    {
+      "name": "コラシン",
+      "kind": "place",
+      "source": "https://www.montenegro.travel/en/explore-montenegro/food-wine/food-routes"
+    },
+    {
+      "name": "バール",
+      "kind": "place",
+      "source": "https://www.montenegro.travel/en/plan-your-stay-in-montenegro/useful-tips-and-facts/facts-about-montenegro"
+    },
+    {
+      "name": "ペラスト",
+      "kind": "place",
+      "source": "https://www.montenegro.travel/uploads/brochures/Panoramic%20Roads/ENG/Map-Sea-and-Heights.pdf"
+    }
+  ],
+  "travel-nl": [
+    {
+      "name": "アムステルダム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1349"
+    },
+    {
+      "name": "キンデルダイク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/818/"
+    },
+    {
+      "name": "ライデン",
+      "kind": "place",
+      "source": "https://www.molenmuseumdevalk.nl/leren"
+    },
+    {
+      "name": "デファルク風車",
+      "kind": "place",
+      "source": "https://www.molenmuseumdevalk.nl/ontdek-de-molen"
+    },
+    {
+      "name": "リッセ",
+      "kind": "place",
+      "source": "https://www.holland.com/global/tourism/experience/dutch-icons/tulip-season-in-the-netherlands"
+    },
+    {
+      "name": "ユトレヒト",
+      "kind": "place",
+      "source": "https://www.utrecht.nl/city-of-utrecht/mobility/cycling/bicycle-parking/bicycle-parking-stationsplein"
+    },
+    {
+      "name": "ワッデン海",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1314/"
+    },
+    {
+      "name": "東スヘルデ防潮堤",
+      "kind": "place",
+      "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/eastern-scheldt-barrier"
+    },
+    {
+      "name": "デルフト",
+      "kind": "place",
+      "source": "https://www.rijksmuseum.nl/nl/collectie/node/Delfts-aardewerk--9796684f8d234ce4a661750b1a3a1748"
+    },
+    {
+      "name": "ゴーダ",
+      "kind": "place",
+      "source": "https://www.holland.com/de/tourist/finde-deinen-weg/interessen/probiere-regionale-produkte-aus-den-niederlanden"
+    },
+    {
+      "name": "フェルメール",
+      "kind": "person",
+      "source": "https://www.rijksmuseum.nl/en/collection/object/The-Milkmaid--42dd0e658c2979aec8e144d2357c55c0?tab=data"
+    }
+  ],
+  "travel-mk": [
+    {
+      "name": "オフリド湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/99/"
+    },
+    {
+      "name": "オフリド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/99/"
+    },
+    {
+      "name": "スコピエ",
+      "kind": "place",
+      "source": "https://northmacedonia-timeless.com/eng/things_to_do/senses/touch/culture-history/old-bazaar"
+    },
+    {
+      "name": "テトヴォ",
+      "kind": "place",
+      "source": "https://macedonia-timeless.com/img/Vkusovite%20na%20Makedonija_ENG.pdf"
+    },
+    {
+      "name": "ピヤネツ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/kopachkata-a-social-dance-from-the-village-of-dramche-pijanec-00995"
+    },
+    {
+      "name": "ビト市場",
+      "kind": "place",
+      "source": "https://macedonia-timeless.com/bug/dejnosti-bg/zabelezitelnosti/soping/"
+    },
+    {
+      "name": "ドルニポログ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/glasoechko-male-two-part-singing-in-dolni-polog-01104"
+    },
+    {
+      "name": "コキノ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5413"
+    },
+    {
+      "name": "マヴロヴォ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/189194"
+    },
+    {
+      "name": "ドラボカ谷",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/189194"
+    }
+  ],
+  "travel-no": [
+    {
+      "name": "ガイランゲルフィヨルド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1195/"
+    },
+    {
+      "name": "ベルゲン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/59/"
+    },
+    {
+      "name": "ロフォーテン諸島",
+      "kind": "place",
+      "source": "https://www.visitnorway.com/things-to-do/food-and-drink/seafood/"
+    },
+    {
+      "name": "ハルダンゲルフィヨルド",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/49479.pdf"
+    },
+    {
+      "name": "グドブランスダーレン",
+      "kind": "place",
+      "source": "https://www.visitnorway.com/places-to-go/eastern-norway/gourmet-road-trip/a-taste-of-gudbrandsdalen/"
+    },
+    {
+      "name": "ウルネス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/58"
+    },
+    {
+      "name": "アルタ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/352/"
+    },
+    {
+      "name": "レーロース",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/153757"
+    },
+    {
+      "name": "ヴェガ諸島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1143"
+    },
+    {
+      "name": "カウトケイノ",
+      "kind": "place",
+      "source": "https://sametinget.no/_f/p-1/i5cdaae69-06a6-4ea7-9945-f1a6eb53e488/samiske-tall-forteller-9_norsk-versjon.pdf"
+    }
+  ],
+  "travel-pl": [
+    {
+      "name": "ワルシャワ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/30/"
+    },
+    {
+      "name": "ヴィエリチカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/32/"
+    },
+    {
+      "name": "ボフニャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/32/"
+    },
+    {
+      "name": "クラクフ",
+      "kind": "place",
+      "source": "https://krakow.pl/aktualnosci/285789%2C29%2Ckomunikat%2Cfestiwal_pierogow_na_malym_rynku.html"
+    },
+    {
+      "name": "ビャウォヴィエジャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/33/"
+    },
+    {
+      "name": "トルン",
+      "kind": "place",
+      "source": "https://muzeum.torun.pl/en/the-museum-of-torun-gingerbread"
+    },
+    {
+      "name": "アウグストフ",
+      "kind": "place",
+      "source": "https://www.gov.pl/web/kultura/bartnicy-odebrali-certyfikat-unesco"
+    },
+    {
+      "name": "ビナロヴァ村",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1053/"
+    }
+  ],
+  "travel-pt": [
+    {
+      "name": "ポルト市",
+      "kind": "place",
+      "source": "https://www.visitportugal.com/en/destinos/Porto/315797"
+    },
+    {
+      "name": "サンベント駅",
+      "kind": "place",
+      "source": "https://www.visitportugal.com/en/destinos/Porto/315797"
+    },
+    {
+      "name": "ピコ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1117/"
+    },
+    {
+      "name": "マデイラ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/934/"
+    },
+    {
+      "name": "リスボン",
+      "kind": "place",
+      "source": "https://www.visitlisboa.com/en/p/lisbon-flavours/gastronomy/salted-cod-with-chickpeas"
+    },
+    {
+      "name": "アレンテージョ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/cante-alentejano-polyphonic-singing-from-alentejo-southern-portugal-01007"
+    },
+    {
+      "name": "シントラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/723/"
+    },
+    {
+      "name": "コア川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/866/"
+    },
+    {
+      "name": "セルパ",
+      "kind": "place",
+      "source": "https://www.fao.org/giahs/giahs-around-the-world/portugal-montado-serpa"
+    }
+  ],
+  "travel-ro": [
+    {
+      "name": "ドナウ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/588/"
+    },
+    {
+      "name": "マラムレシュ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/904/"
+    },
+    {
+      "name": "オルテニア",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/activities/exhibition-celebrating-oltenia-s-living-intangible-cultural-heritage-00810"
+    },
+    {
+      "name": "ホレズ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/craftsmanship-of-horezu-ceramics-00610"
+    },
+    {
+      "name": "トランシルヴァニア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/596/"
+    },
+    {
+      "name": "マリアタナセ",
+      "kind": "person",
+      "source": "https://www.icr.ro/paris/ziua-iei-recital-ioana-maria-ardelean/fr"
+    },
+    {
+      "name": "シギショアラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/902/"
+    }
+  ],
+  "travel-ru": [
+    {
+      "name": "バイカル湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/754/"
+    },
+    {
+      "name": "キジ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/544/"
+    },
+    {
+      "name": "カムチャツカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/765/"
+    },
+    {
+      "name": "サンクトペテルブルク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/540/"
+    },
+    {
+      "name": "サハ共和国",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/olonkho-yakut-heroic-epos-00145"
+    },
+    {
+      "name": "レナ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1299/"
+    },
+    {
+      "name": "カザン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/980/"
+    },
+    {
+      "name": "デルベント",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1070/"
+    },
+    {
+      "name": "アルタイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/768/"
+    }
+  ],
+  "travel-sm": [
+    {
+      "name": "ティタノ山",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1245/"
+    },
+    {
+      "name": "ボルゴマッジョーレ",
+      "kind": "place",
+      "source": "https://www.visitsanmarino.com/pub1/VisitSM/en/attivita/Shopping/Mercato-di-Borgo-Maggiore.html"
+    },
+    {
+      "name": "ティタノ広場",
+      "kind": "place",
+      "source": "https://www.visitsanmarino.com/pub1/VisitSM/dam/jcr%3A1021b061-8adb-4369-9486-77a5f616f0ee/Bassa%203614_SMTurismo_Mappa_ITALIANO%20agg%2016-2-2023.pdf"
+    },
+    {
+      "name": "自由広場",
+      "kind": "place",
+      "source": "https://www.visitsanmarino.com/pub2/VisitSM/luogo/Arte-e-cultura/Palazzo-Pubblico.html"
+    },
+    {
+      "name": "チェスタ塔",
+      "kind": "place",
+      "source": "https://visitsanmarino.com/pub2/VisitSM/luogo/Arte-e-cultura/Seconda-Torre.html"
+    }
+  ],
+  "travel-rs": [
+    {
+      "name": "ベオグラード",
+      "kind": "place",
+      "source": "https://www.serbia.travel/en/belgrade-fortress/"
+    },
+    {
+      "name": "ヴルトヴァツ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/11b-representative-list-00939?call=slideshow&id=01270&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "ズラクサ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/zlakusa-pottery-making-hand-wheel-pottery-making-in-the-village-of-zlakusa-01466"
+    },
+    {
+      "name": "オストルジャニ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/20395.pdf?t=1370251598"
+    },
+    {
+      "name": "ストゥデニツァ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/389/"
+    },
+    {
+      "name": "ガムジグラード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1253/"
+    },
+    {
+      "name": "ジェルダプ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/iggp/djerdap-unesco-global-geopark"
+    },
+    {
+      "name": "レスコヴァツ",
+      "kind": "place",
+      "source": "https://www.serbia.travel/en/green-markets/"
+    },
+    {
+      "name": "ピロト",
+      "kind": "place",
+      "source": "https://www.serbia.travel/en/pirot/"
+    }
+  ],
+  "travel-sk": [
+    {
+      "name": "ヴルコリニェツ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/622/"
+    },
+    {
+      "name": "バンスカーシュチャヴニツァ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/618/"
+    },
+    {
+      "name": "ポドポラニエ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/fujara-and-its-music-00099"
+    },
+    {
+      "name": "キスツェ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/41220.pdf"
+    },
+    {
+      "name": "ホレフロニエ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/multipart-singing-of-horehronie-01266"
+    },
+    {
+      "name": "プーホフ",
+      "kind": "place",
+      "source": "https://uluv.sk/encyklopedia/modrotlaciarstvo/"
+    },
+    {
+      "name": "バンスカービストリツァ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/30863.pdf"
+    },
+    {
+      "name": "スロバキアカルスト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/725/"
+    },
+    {
+      "name": "スピシュ城",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/620/"
+    },
+    {
+      "name": "レヴォチャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/620/"
+    }
+  ],
+  "travel-si": [
+    {
+      "name": "シュコツィアン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/390/"
+    },
+    {
+      "name": "ラドヴリツァ",
+      "kind": "place",
+      "source": "https://www.slovenia.info/en/places-to-go/regions/alpine-slovenia/radovljica"
+    },
+    {
+      "name": "イドリヤ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/37616.pdf"
+    },
+    {
+      "name": "リュブリャナ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1643/"
+    },
+    {
+      "name": "ブレッド湖",
+      "kind": "place",
+      "source": "https://www.slovenia.info/en/press-centre/news-of-the-tourism-press-agency/6222-try-potica-at-the-poticnica-on-bled-island"
+    },
+    {
+      "name": "セチョウリェ",
+      "kind": "place",
+      "source": "https://www.slovenia.info/uploads/publikacije/nature-parks-slovenia.pdf"
+    },
+    {
+      "name": "クラス地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/37098.pdf"
+    }
+  ],
+  "travel-es": [
+    {
+      "name": "アンダルシア",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/flamenco-00363"
+    },
+    {
+      "name": "コルドバ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/fiesta-of-the-patios-in-cordova-00846"
+    },
+    {
+      "name": "カタルーニャ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/human-towers-00364"
+    },
+    {
+      "name": "グラナダ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/314/"
+    },
+    {
+      "name": "ドニャーナ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/685/"
+    },
+    {
+      "name": "セゴビア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/311/"
+    },
+    {
+      "name": "ラゴメラ島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/whistled-language-of-the-island-of-la-gomera-canary-islands-the-silbo-gomero-00172"
+    },
+    {
+      "name": "サンティアゴデコンポステーラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/347/"
+    },
+    {
+      "name": "バレンシア",
+      "kind": "place",
+      "source": "https://www.spain.info/en/recipe/paella/"
+    },
+    {
+      "name": "テネリフェ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1258/"
+    },
+    {
+      "name": "テイデ山",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1258/"
+    }
+  ],
+  "travel-se": [
+    {
+      "name": "ハイコースト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/898/"
+    },
+    {
+      "name": "ファールン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1027/"
+    },
+    {
+      "name": "ラポニア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/774/"
+    },
+    {
+      "name": "ヴィスビュー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/731/"
+    },
+    {
+      "name": "ストックホルム",
+      "kind": "place",
+      "source": "https://www.vasamuseet.se/en/explore/vasa-history/facts-about-vasa"
+    },
+    {
+      "name": "タヌム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/557/"
+    },
+    {
+      "name": "ヨーテボリ",
+      "kind": "place",
+      "source": "https://www.goteborg.com/en/guides/one-day-in-gothenburg-itinerary"
+    },
+    {
+      "name": "ハガ地区",
+      "kind": "place",
+      "source": "https://www.goteborg.com/en/guides/one-day-in-gothenburg-itinerary"
+    },
+    {
+      "name": "ダーラナ地方",
+      "kind": "place",
+      "source": "https://visitsweden.com/where-to-go/middle-sweden/dalarna/midsummer-step-step/"
+    },
+    {
+      "name": "エーランド島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/968/"
+    },
+    {
+      "name": "ガンメルスタード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/762/"
+    }
+  ],
+  "travel-ch": [
+    {
+      "name": "アルブラ線",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1276/"
+    },
+    {
+      "name": "ユスティ谷",
+      "kind": "place",
+      "source": "https://farm.myswitzerland.com/en/events/chaesteilet-im-justistal-sigriswil_ACdMBGp"
+    },
+    {
+      "name": "ラヴォー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1243/"
+    },
+    {
+      "name": "ビール市",
+      "kind": "place",
+      "source": "https://www.aboutswitzerland.eda.admin.ch/en/multilingualism"
+    },
+    {
+      "name": "ジュラ地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/Decisions/15.COM/8.b.8"
+    },
+    {
+      "name": "ベルン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/267/"
+    },
+    {
+      "name": "アレッチ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1037/"
+    },
+    {
+      "name": "フリブール地方",
+      "kind": "place",
+      "source": "https://www.myswitzerland.com/fr/planification/vie-pratique/coutumes-et-traditions/cuisine-typique/"
+    },
+    {
+      "name": "アッペンツェル地方",
+      "kind": "place",
+      "source": "https://www.lebendige-traditionen.ch/de/volksmusik-im-appenzellerland-und-im-toggenburg"
+    },
+    {
+      "name": "バーゼル",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/basel-carnival-01262"
+    }
+  ],
+  "travel-ua": [
+    {
+      "name": "ポディリャ地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/culture-of-ukrainian-borscht-cooking-01852"
+    },
+    {
+      "name": "コロミヤ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/01370?call=slideshow&id=02134&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "ペトリキウカ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/petrykivka-decorative-painting-as-a-phenomenon-of-the-ukrainian-ornamental-folk-art-00893"
+    },
+    {
+      "name": "コシウ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/tradition-of-kosiv-painted-ceramics-01456"
+    },
+    {
+      "name": "カルパチア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1424/"
+    },
+    {
+      "name": "リヴィウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/865/"
+    },
+    {
+      "name": "キーウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/527/"
+    },
+    {
+      "name": "クリミア半島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/48085.pdf"
+    },
+    {
+      "name": "ドニプロペトロウシク地方",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/articles/traditions-portugal-uganda-and-ukraine-inscribed-list-intangible-cultural-heritage-need-urgent"
+    }
+  ],
+  "travel-gb": [
+    {
+      "name": "ストーンヘンジ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/373/"
+    },
+    {
+      "name": "ジャイアンツコーズウェー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/369/"
+    },
+    {
+      "name": "湖水地方",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/422/"
+    },
+    {
+      "name": "セヴァン川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/371/"
+    },
+    {
+      "name": "エディンバラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/728/"
+    },
+    {
+      "name": "オークニー諸島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/514/"
+    },
+    {
+      "name": "カーナーヴォン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/374/"
+    },
+    {
+      "name": "アンナマリアラッセル",
+      "kind": "person",
+      "source": "https://www.nationaltrust.org.uk/discover/history/the-history-of-tea"
+    },
+    {
+      "name": "グウィネズ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1633/"
+    }
+  ],
+  "travel-va": [
+    {
+      "name": "サンピエトロ広場",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/286/"
+    },
+    {
+      "name": "システィーナ礼拝堂",
+      "kind": "place",
+      "source": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html"
+    },
+    {
+      "name": "ミケランジェロ",
+      "kind": "person",
+      "source": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta.html"
+    },
+    {
+      "name": "フェデリコダモンテフェルトロ",
+      "kind": "person",
+      "source": "https://www.vaticanlibrary.va/en/the-library/manuscript-section.html"
+    },
+    {
+      "name": "円形の間",
+      "kind": "place",
+      "source": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/sala-rotonda/sala-rotonda.html"
+    },
+    {
+      "name": "四角い庭園",
+      "kind": "place",
+      "source": "https://www.museivaticani.va/content/museivaticani/en/patrimonio-naturale-archeologico/giardini/presentazione-giardini/giardino-quadrato.html"
+    },
+    {
+      "name": "地図の回廊",
+      "kind": "place",
+      "source": "https://www.museivaticani.va/content/museivaticani-mobile/en/collezioni/musei/galleria-carte-geografiche.html"
+    },
+    {
+      "name": "ラファエロ",
+      "kind": "person",
+      "source": "https://www.museivaticani.va/content/museivaticani/en/eventi-e-novita/iniziative/mostre/2026/predica-san-paolo-atene.html"
+    },
+    {
+      "name": "ベルヴェデーレの中庭",
+      "kind": "place",
+      "source": "https://www.museivaticani.va/content/museivaticani/en/musei-del-papa/storia/Giulio-II.html"
+    },
+    {
+      "name": "バチカン図書館",
+      "kind": "place",
+      "source": "https://www.vaticanlibrary.va/en/the-library/about-us.html"
+    }
+  ]
+}

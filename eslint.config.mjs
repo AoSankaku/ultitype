@@ -10,6 +10,7 @@ export default defineConfig([
       ".next/**",
       "out/**",
       "node_modules/**",
+      ".playwright-mcp/**",
       "next-env.d.ts",
       "*.png",
     ],

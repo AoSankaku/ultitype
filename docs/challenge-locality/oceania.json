@@ -1,0 +1,730 @@
+{
+  "travel-fj": [
+    {
+      "name": "ビティレブ",
+      "kind": "place",
+      "source": "https://www.fiji.travel/things-to-know/destination-guide/geography"
+    },
+    {
+      "name": "バヌアレブ",
+      "kind": "place",
+      "source": "https://www.fiji.travel/things-to-know/destination-guide/geography"
+    },
+    {
+      "name": "スバ",
+      "kind": "place",
+      "source": "https://fijimuseum.org.fj/"
+    },
+    {
+      "name": "レブカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1399/"
+    },
+    {
+      "name": "オバラウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1399/"
+    },
+    {
+      "name": "カダブ",
+      "kind": "place",
+      "source": "https://www.fiji.travel/things-to-know/destination-guide/discover-fiji"
+    },
+    {
+      "name": "レワ",
+      "kind": "place",
+      "source": "https://wedocs.unep.org/bitstream/handle/20.500.11822/31461/rsrs157.pdf"
+    },
+    {
+      "name": "モツリキ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1399.pdf"
+    },
+    {
+      "name": "シガトカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1375/"
+    }
+  ],
+  "travel-au": [
+    {
+      "name": "シドニー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/166/"
+    },
+    {
+      "name": "グレートバリアリーフ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/154/"
+    },
+    {
+      "name": "クイーンズランド",
+      "kind": "place",
+      "source": "https://www.dcceew.gov.au/environment/biodiversity/threatened/action-plan/koala"
+    },
+    {
+      "name": "ウルル",
+      "kind": "place",
+      "source": "https://parksaustralia.gov.au/news/statement-uluru-kata-tjuta-national-park-board-management/"
+    },
+    {
+      "name": "カタジュタ",
+      "kind": "place",
+      "source": "https://parksaustralia.gov.au/news/statement-uluru-kata-tjuta-national-park-board-management/"
+    },
+    {
+      "name": "カカドゥ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/147/"
+    },
+    {
+      "name": "メルボルン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1131/"
+    },
+    {
+      "name": "ダーウィン",
+      "kind": "place",
+      "source": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/australian-climate-zones"
+    },
+    {
+      "name": "タスマニア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/181/"
+    },
+    {
+      "name": "ブルーム",
+      "kind": "place",
+      "source": "https://www.bom.gov.au/resources/indigenous-weather-knowledge/indigenous-seasonal-calendars/yawuru-calendar"
+    }
+  ],
+  "travel-nz": [
+    {
+      "name": "ミルフォード",
+      "kind": "place",
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-road-milford-sound-area/nature-and-history/"
+    },
+    {
+      "name": "トンガリロ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/activities/613/"
+    },
+    {
+      "name": "ラキウラ",
+      "kind": "place",
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/southland/places/stewart-island-rakiura/rakiura-national-park/nature-and-history/"
+    },
+    {
+      "name": "フェヌアホウ",
+      "kind": "place",
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/southland/places/stewart-island-rakiura/rakiura-national-park/nature-and-history/"
+    },
+    {
+      "name": "ウェリントン",
+      "kind": "place",
+      "source": "https://www.tepapa.govt.nz/"
+    },
+    {
+      "name": "オタゴ",
+      "kind": "place",
+      "source": "https://teara.govt.nz/en/shearing/print"
+    },
+    {
+      "name": "サドルヒル",
+      "kind": "place",
+      "source": "https://teara.govt.nz/en/shearing/print"
+    },
+    {
+      "name": "ワイポウア",
+      "kind": "place",
+      "source": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/waipoua-forest/"
+    },
+    {
+      "name": "ロトルア",
+      "kind": "place",
+      "source": "https://teara.govt.nz/en/hot-springs-mud-pools-and-geysers"
+    },
+    {
+      "name": "オークランド",
+      "kind": "place",
+      "source": "https://teara.govt.nz/en/otago-region/page-3"
+    },
+    {
+      "name": "ダニーデン",
+      "kind": "place",
+      "source": "https://teara.govt.nz/en/otago-region/page-3"
+    }
+  ],
+  "travel-ws": [
+    {
+      "name": "サバイイ",
+      "kind": "place",
+      "source": "https://www.samoa.travel/discover/our-history/volcanic-islands/"
+    },
+    {
+      "name": "ウポル",
+      "kind": "place",
+      "source": "https://www.samoa.travel/discover/the-islands-of-samoa/upolu-island/apia/"
+    },
+    {
+      "name": "マタバヌ",
+      "kind": "place",
+      "source": "https://www.samoa.travel/discover/our-history/volcanic-islands/"
+    },
+    {
+      "name": "サレアウラ",
+      "kind": "place",
+      "source": "https://www.samoa.travel/plan-book/activities/saleaula-lava-field/"
+    },
+    {
+      "name": "サゴネ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/10b-representative-list-01098?id=01499&include=slideshow_inc.php"
+    },
+    {
+      "name": "アピア",
+      "kind": "place",
+      "source": "https://www.samoa.travel/plan-book/activities/samoa-cultural-village"
+    },
+    {
+      "name": "アフアアウ",
+      "kind": "place",
+      "source": "https://www.samoa.travel/plan-book/activities/afu-aau-fallsolemoe-falls"
+    },
+    {
+      "name": "ムパゴア",
+      "kind": "place",
+      "source": "https://www.samoa.travel/experience/places-to-explore/waterfalls/"
+    },
+    {
+      "name": "ウアファト",
+      "kind": "place",
+      "source": "https://www.mnre.gov.ws/wp-content/uploads/2024/09/Final-Samoa-SOE-2023-v39-digital-1.pdf"
+    },
+    {
+      "name": "アロファアガ",
+      "kind": "place",
+      "source": "https://www.samoa.travel/plan-book/activities/alofaaga-blowholespa-sopoia-cave/"
+    }
+  ],
+  "travel-ki": [
+    {
+      "name": "ギルバート",
+      "kind": "place",
+      "source": "https://www.met.gov.ki/index.php/component/sppagebuilder/page/18"
+    },
+    {
+      "name": "フェニックス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1325/"
+    },
+    {
+      "name": "ライン",
+      "kind": "place",
+      "source": "https://www.met.gov.ki/index.php/component/sppagebuilder/page/18"
+    },
+    {
+      "name": "タラワ",
+      "kind": "place",
+      "source": "https://mfed.gov.ki/sites/default/files/2025-06/KIRIBATI%20BIODIVERSITY%20AREA%20Report%20-%20KBA%20REPORT%20FINAL.pdf"
+    },
+    {
+      "name": "ブタリタリ",
+      "kind": "place",
+      "source": "https://www.pacificwater.org/userfiles/file/TR0229.pdf"
+    },
+    {
+      "name": "アンボ",
+      "kind": "place",
+      "source": "https://parliament.gov.ki/index.php"
+    },
+    {
+      "name": "キリティマティ",
+      "kind": "place",
+      "source": "https://www.melad.gov.ki/index.php?Itemid=389&id=53&option=com_quix&view=page"
+    },
+    {
+      "name": "マラケイ",
+      "kind": "place",
+      "source": "https://visitkiribati.travel/wp-content/uploads/2019/05/4Tarawa-Guide-2019-final.pdf"
+    },
+    {
+      "name": "ラワキ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1325.pdf"
+    },
+    {
+      "name": "ベシオ",
+      "kind": "place",
+      "source": "https://visitkiribati.travel/wp-content/uploads/2019/05/4Tarawa-Guide-2019-final.pdf"
+    }
+  ],
+  "travel-to": [
+    {
+      "name": "ヘケタ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5167/"
+    },
+    {
+      "name": "ラパハ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5167/"
+    },
+    {
+      "name": "トンガタプ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5167/"
+    },
+    {
+      "name": "ヌクレカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5168/"
+    },
+    {
+      "name": "ヌクアロファ",
+      "kind": "place",
+      "source": "https://collections.tepapa.govt.nz/object/592825"
+    },
+    {
+      "name": "ファレバイ",
+      "kind": "place",
+      "source": "https://collections.tepapa.govt.nz/object/2288971"
+    },
+    {
+      "name": "ハアラウフリ",
+      "kind": "place",
+      "source": "https://collections.tepapa.govt.nz/object/1346071"
+    },
+    {
+      "name": "ババウ",
+      "kind": "place",
+      "source": "https://tonga-data.sprep.org/dataset/assessment-humpback-whale-megaptera-novaeangliae-watching-activities-vavau-tonga-pilot"
+    },
+    {
+      "name": "ハアパイ",
+      "kind": "place",
+      "source": "https://tongastats.gov.to/download/7/agriculture/213/tonga-national-agricultural-census-report-2015.pdf"
+    }
+  ],
+  "travel-mh": [
+    {
+      "name": "ジャルート",
+      "kind": "place",
+      "source": "https://siarchives.si.edu/collections/siris_arc_308087"
+    },
+    {
+      "name": "エニウェトク",
+      "kind": "place",
+      "source": "https://www.energy.gov/sites/default/files/2024-07/2022%20Runit%20Dome%20RtC%20-%20Final%20signed%20by%20S1%20Granholm_AltTEXT.pdf"
+    },
+    {
+      "name": "ウジェラン",
+      "kind": "place",
+      "source": "https://www.energy.gov/sites/default/files/2022-11/DOE%20Runit%20Dome%20Report%20to%20Congress%20-%20Secretary%20of%20Energy%20Signed%20%20June%20202....pdf"
+    },
+    {
+      "name": "メジット",
+      "kind": "place",
+      "source": "https://rminitijela.com/wp-content/uploads/2025/02/Communication-No.-43-CHPO-Annual-Report-FY24_signed.pdf"
+    },
+    {
+      "name": "ウジャエ",
+      "kind": "place",
+      "source": "https://rminitijela.com/wp-content/uploads/2025/02/Communication-No.-43-CHPO-Annual-Report-FY24_signed.pdf"
+    },
+    {
+      "name": "アルノ",
+      "kind": "place",
+      "source": "https://sova.si.edu/record/hsfa.1983.03?i=66&n=10&q=Cloths&s=60&t=C"
+    },
+    {
+      "name": "ビキニ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1339/"
+    },
+    {
+      "name": "マジュロ",
+      "kind": "place",
+      "source": "https://www.canoesmarshallislands.com/program/"
+    },
+    {
+      "name": "ボカク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/2064/"
+    },
+    {
+      "name": "ビカル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/2064/"
+    },
+    {
+      "name": "ロンゲラップ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1339.pdf"
+    },
+    {
+      "name": "ウティリック",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1339.pdf"
+    },
+    {
+      "name": "クェゼリン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1339.pdf"
+    },
+    {
+      "name": "リキエップ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/2066/"
+    }
+  ],
+  "travel-pw": [
+    {
+      "name": "ロックアイランド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1386/"
+    },
+    {
+      "name": "ンゲルクタベル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1386.pdf"
+    },
+    {
+      "name": "ンゲレムディウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1386.pdf"
+    },
+    {
+      "name": "バベルダオブ",
+      "kind": "place",
+      "source": "https://www.fao.org/gender/success-stories/success-stories-detail/Agritourism-promotes-food-traditions-in-Palau/en"
+    },
+    {
+      "name": "アイライ",
+      "kind": "place",
+      "source": "https://airaistategov.com/asgtourism/historical/"
+    },
+    {
+      "name": "ンゲルクイド",
+      "kind": "place",
+      "source": "https://www.kororstategov.com/pdf/Fact%20Sheet_2.15.13.pdf"
+    },
+    {
+      "name": "ガレメドゥ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/ngaremeduu"
+    },
+    {
+      "name": "ウーロン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1386.pdf"
+    },
+    {
+      "name": "オロク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1932/"
+    },
+    {
+      "name": "イボバン村",
+      "kind": "place",
+      "source": "https://www.nybg.org/files/scientists/mbalick/Kitalong_et%20al%20%20Palau%20Ethnobotany.pdf"
+    }
+  ],
+  "travel-fm": [
+    {
+      "name": "ヤップ",
+      "kind": "place",
+      "source": "https://www.yapstate.gov.fm/team-4"
+    },
+    {
+      "name": "チューク",
+      "kind": "place",
+      "source": "https://nach.gov.fm/photo-gallery/"
+    },
+    {
+      "name": "ポンペイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1503/"
+    },
+    {
+      "name": "コスラエ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1503.pdf"
+    },
+    {
+      "name": "ナンマドール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1503/"
+    },
+    {
+      "name": "ラモトレク",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/tourism-and-ich-01192?call=slideshow&id=01735&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "レル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1503.pdf"
+    },
+    {
+      "name": "カピンガマランギ",
+      "kind": "place",
+      "source": "https://naturalhistory.si.edu/research/anthropology/programs/recovering-voices/outreach/news-research-updates/canoe-collections-pacific-islands"
+    },
+    {
+      "name": "ウリシー",
+      "kind": "place",
+      "source": "https://naturalhistory.si.edu/research/anthropology/programs/recovering-voices/outreach/news-research-updates/canoe-collections-pacific-islands"
+    }
+  ],
+  "travel-nr": [
+    {
+      "name": "ブアダ",
+      "kind": "place",
+      "source": "https://www.fao.org/4/AC282E/AC282E02.htm"
+    },
+    {
+      "name": "トップサイド",
+      "kind": "place",
+      "source": "https://www.nauru.gov.nr/media/154025/nauru_bulletin__05_13may2022__239_.pdf"
+    },
+    {
+      "name": "ハマーデロバート",
+      "kind": "person",
+      "source": "https://www.nauru.gov.nr/media/190833/nauru_bulletin__10_21oct2022__244__specialedition-hammerderoburt-100yrs.pdf"
+    },
+    {
+      "name": "アニバル",
+      "kind": "place",
+      "source": "https://www.fao.org/fileadmin/user_upload/sap/docs/TCP_Nauru.pdf"
+    },
+    {
+      "name": "ティモシーデトゥダモ",
+      "kind": "person",
+      "source": "https://www.nauru.gov.nr/media/220276/nauru_bulletin__6_31mar2026__308_.pdf"
+    },
+    {
+      "name": "グラバブ",
+      "kind": "place",
+      "source": "https://www.fao.org/4/i2092e/i2092e00.pdf"
+    }
+  ],
+  "travel-pg": [
+    {
+      "name": "クック",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/887/"
+    },
+    {
+      "name": "ワギ",
+      "kind": "place",
+      "source": "https://www.fao.org/papua-new-guinea/news/detail/kuk--papua-new-guinea%27s-ancient-farms-still-shape-what-the-highlands-eat/en"
+    },
+    {
+      "name": "セピック",
+      "kind": "place",
+      "source": "https://papuanewguinea.travel/natural-landmarks/sepik-river/"
+    },
+    {
+      "name": "カンボット",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/311294"
+    },
+    {
+      "name": "カルカル",
+      "kind": "place",
+      "source": "https://papuanewguinea.travel/events/karkar-island-bilum-festival/"
+    },
+    {
+      "name": "西部州",
+      "kind": "place",
+      "source": "https://papuanewguinea.travel/stories/life-lessons-from-a-flame-bowerbird/"
+    },
+    {
+      "name": "西部高地州",
+      "kind": "place",
+      "source": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_b27c95bf-f409-4651-b960-8724a78c0d3f?_=212270eng.pdf"
+    },
+    {
+      "name": "テプテプ",
+      "kind": "place",
+      "source": "https://www.fao.org/science-technology-and-innovation/resources/stories/innovative-sweet-potato-breeding-and-conservation-in-papua-new-guinea-with-anno-darkop/en"
+    },
+    {
+      "name": "アロタウ",
+      "kind": "place",
+      "source": "https://papuanewguinea.travel/events/national-kenu-and-kundu-festival/"
+    }
+  ],
+  "travel-sb": [
+    {
+      "name": "レンネル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/854/"
+    },
+    {
+      "name": "テガノ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/854/"
+    },
+    {
+      "name": "マライタ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/317959"
+    },
+    {
+      "name": "ロビアナ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/essays/body-adornment-solomon-islands"
+    },
+    {
+      "name": "マロボ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/essays/body-adornment-solomon-islands"
+    },
+    {
+      "name": "アヌタ",
+      "kind": "place",
+      "source": "https://solomons.gov.sb/assessment-reveals-that-traditional-farming-methods-provides-resilience-on-food-security-for-anuta-islanders/"
+    },
+    {
+      "name": "イサベル",
+      "kind": "place",
+      "source": "https://www.uil.unesco.org/en/litbase/community-based-radio-network-development-and-learning-solomon-islands"
+    },
+    {
+      "name": "ブアラ",
+      "kind": "place",
+      "source": "https://www.uil.unesco.org/en/litbase/community-based-radio-network-development-and-learning-solomon-islands"
+    },
+    {
+      "name": "クワイオ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/317959"
+    },
+    {
+      "name": "ヌデニ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/320699"
+    },
+    {
+      "name": "リーフ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/320699"
+    }
+  ],
+  "travel-tv": [
+    {
+      "name": "フナフティ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "ラケナ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "ナヌメア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "ナヌマンガ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "バイアトア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "ヌイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "フェヌアタプ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "ヌクフェタウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "サバベ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "ファレ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    },
+    {
+      "name": "バイツプ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6707/"
+    }
+  ],
+  "travel-vu": [
+    {
+      "name": "マレクラ",
+      "kind": "place",
+      "source": "https://media.unesco.org/sites/default/files/webform/mow001/vanuatu_deacon_en.pdf"
+    },
+    {
+      "name": "ロイマタ",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/1280/"
+    },
+    {
+      "name": "エファテ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1280/"
+    },
+    {
+      "name": "レレパ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1280/"
+    },
+    {
+      "name": "アルトク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1280/"
+    },
+    {
+      "name": "ペンテコスト",
+      "kind": "place",
+      "source": "https://www.fao.org/asiapacific/news/news-detail/FAO-improves-the-food-security-of-South-Pentecost-communities-in-Vanuatu/en"
+    },
+    {
+      "name": "ランワス",
+      "kind": "place",
+      "source": "https://www.fao.org/asiapacific/news/news-detail/FAO-improves-the-food-security-of-South-Pentecost-communities-in-Vanuatu/en"
+    },
+    {
+      "name": "アンブリム",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/309995"
+    },
+    {
+      "name": "モタ",
+      "kind": "place",
+      "source": "https://library.sprep.org/sites/default/files/2024-11/Vanuatu-SOE_2022-Digital_Version.pdf"
+    },
+    {
+      "name": "バンクス",
+      "kind": "place",
+      "source": "https://library.sprep.org/sites/default/files/2024-11/Vanuatu-SOE_2022-Digital_Version.pdf"
+    },
+    {
+      "name": "ディーコン",
+      "kind": "person",
+      "source": "https://media.unesco.org/sites/default/files/webform/mow001/vanuatu_deacon_en.pdf"
+    }
+  ]
+}

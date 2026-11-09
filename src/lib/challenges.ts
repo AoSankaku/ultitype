@@ -211,6 +211,12 @@ function readAnnotatedValue(characters: string[], startIndex: number, closingCha
       };
     }
 
+    if (closingCharacter === "]" && character === "[") {
+      throw new Error(
+        "Invalid Japanese challenge annotation: nested annotation requires escaping literal brackets",
+      );
+    }
+
     value.push(character);
   }
 

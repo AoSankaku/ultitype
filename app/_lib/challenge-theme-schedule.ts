@@ -1,16 +1,8 @@
-export const challengeThemeIds = [
-  "english-learning",
-  "fish-types",
-  "conveyor-sushi",
-  "luxury-sushi",
-  "ramen-history",
-  "ramen-types",
-  "music-genres",
-  "commuter-trains",
-  "typing-tips",
-] as const;
+import { registeredChallengeThemeCatalog } from "@/src/lib/challenge-theme-registration";
+import type { ChallengeThemeId } from "@/src/lib/challenge-theme-catalog";
+export type { ChallengeThemeId } from "@/src/lib/challenge-theme-catalog";
 
-export type ChallengeThemeId = (typeof challengeThemeIds)[number];
+export const challengeThemeIds: readonly ChallengeThemeId[] = registeredChallengeThemeCatalog.map(({ id }) => id);
 
 const themeIdSet = new Set<string>(challengeThemeIds);
 const weekMilliseconds = 7 * 24 * 60 * 60 * 1000;

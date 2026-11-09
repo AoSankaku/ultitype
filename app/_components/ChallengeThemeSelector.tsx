@@ -1,10 +1,11 @@
 "use client";
 
-import { challengeThemes } from "@/src/lib/challenge-themes";
+import { registeredChallengeThemeCatalog as challengeThemes } from "@/src/lib/challenge-theme-registration";
+import { challengeThemeGroupOrder } from "@/src/lib/challenge-theme-catalog";
 import { isChallengeThemeId, type ChallengeThemeId } from "../_lib/challenge-theme-schedule";
 import { css } from "../_lib/css-module";
 import { useI18n } from "../_lib/i18n";
-import { getThemeLabel, getThemeOptionLabel } from "../_lib/theme-labels";
+import { getThemeGroupLabel, getThemeLabel, getThemeOptionLabel } from "../_lib/theme-labels";
 import type { ChallengeLanguage } from "../_lib/types";
 import styles from "./ChallengeThemeSelector.module.css";
 
@@ -16,6 +17,11 @@ type ChallengeThemeSelectorProps = {
   weeklyThemeId: ChallengeThemeId;
   onSelectTheme: (themeId: ChallengeThemeId | null) => void;
 };
+
+const themeGroups = challengeThemeGroupOrder.map(group => ({
+  group,
+  themes: challengeThemes.filter(theme => theme.group === group),
+})).filter(({ themes }) => themes.length > 0);
 
 export function ChallengeThemeSelector({
   challengeLanguage = "ja",
@@ -65,10 +71,14 @@ export function ChallengeThemeSelector({
           value={isThemeOverride ? selectedThemeId : "auto"}
         >
           <option value="auto">{t("自動（日本時間・毎週月曜6時）")}</option>
-          {challengeThemes.map(({ id, label }) => (
-            <option key={id} value={id}>
-              {getThemeOptionLabel({ id, label }, language)}{weeklyThemeId === id ? t("（今週）") : ""}
-            </option>
+          {themeGroups.map(({ group, themes }) => (
+            <optgroup key={group} label={getThemeGroupLabel(group, language)}>
+              {themes.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {getThemeOptionLabel({ id, label }, language)}{weeklyThemeId === id ? t("（今週）") : ""}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </label>

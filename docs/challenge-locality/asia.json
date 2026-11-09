@@ -1,0 +1,2902 @@
+{
+  "travel-af": [
+    {
+      "name": "バーミヤン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/208/"
+    },
+    {
+      "name": "カブール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/activities/258/"
+    },
+    {
+      "name": "ヘラート",
+      "kind": "place",
+      "source": "https://www.fao.org/newsroom/story/The-trail-blazing-female-entrepreneur-leading-Afghanistan-s-growing-saffron-market/"
+    },
+    {
+      "name": "ヘルマンド川",
+      "kind": "place",
+      "source": "https://www.fao.org/4/i3289e/i3289e.pdf"
+    },
+    {
+      "name": "バルフ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1928"
+    },
+    {
+      "name": "ジャム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/211/"
+    },
+    {
+      "name": "バンデアミール",
+      "kind": "place",
+      "source": "https://faolex.fao.org/docs/pdf/afg150087.pdf"
+    },
+    {
+      "name": "マザリシャリフ",
+      "kind": "place",
+      "source": "https://unama.unmissions.org/en/news/thousands-celebrate-nowruz-in-mazar-i-sharif"
+    }
+  ],
+  "travel-am": [
+    {
+      "name": "ガルニ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6808/"
+    },
+    {
+      "name": "アザト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6808/"
+    },
+    {
+      "name": "メスロプマシュトツ",
+      "kind": "person",
+      "source": "https://www.unesco.org/en/memory-world/mashtots-matenadaran-ancient-manuscripts-collection"
+    },
+    {
+      "name": "オシャカン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/07493-EN.pdf"
+    },
+    {
+      "name": "ジバンガスパリアン",
+      "kind": "person",
+      "source": "https://www.unesco.org/en/articles/unesco-remembers-djivan-gasparyan-armenian-musician",
+      "aliases": [
+        "ガスパリアン"
+      ]
+    },
+    {
+      "name": "エレバン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/memory-world/mashtots-matenadaran-ancient-manuscripts-collection"
+    },
+    {
+      "name": "アラクス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/duduk-and-its-music-00092"
+    },
+    {
+      "name": "ノラドゥズ",
+      "kind": "place",
+      "source": "https://armenia.travel/hy/places-to-go/gegharkunik/"
+    },
+    {
+      "name": "アララト",
+      "kind": "place",
+      "source": "https://armenia.travel/places-to-go/ararat/"
+    },
+    {
+      "name": "セバン",
+      "kind": "place",
+      "source": "https://armenia.travel/hy/places-to-go/gegharkunik/"
+    },
+    {
+      "name": "フラズダン",
+      "kind": "place",
+      "source": "https://leap.unep.org/en/countries/am/national-legislation/law-republic-armenia-lake-sevan"
+    },
+    {
+      "name": "ゲガルド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/960/"
+    },
+    {
+      "name": "エチミアジン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1011/"
+    },
+    {
+      "name": "ズヴァルトノツ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1011/"
+    },
+    {
+      "name": "マテナダラン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/memory-world/mashtots-matenadaran-ancient-manuscripts-collection"
+    }
+  ],
+  "travel-az": [
+    {
+      "name": "バクー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/958/"
+    },
+    {
+      "name": "グバ",
+      "kind": "place",
+      "source": "https://nakhchivan.azerbaijan.travel/take-traditional-carpet-weaving-masterclasses"
+    },
+    {
+      "name": "ピレベディル",
+      "kind": "place",
+      "source": "https://nakhchivan.azerbaijan.travel/take-traditional-carpet-weaving-masterclasses"
+    },
+    {
+      "name": "ゴナグケンド",
+      "kind": "place",
+      "source": "https://nakhchivan.azerbaijan.travel/take-traditional-carpet-weaving-masterclasses"
+    },
+    {
+      "name": "ランカラン",
+      "kind": "place",
+      "source": "https://azerbaijan.travel/tea-citrus-plantation-tours"
+    },
+    {
+      "name": "ゴイチャイ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/nar-bayrami-traditional-pomegranate-festivity-and-culture-01511"
+    },
+    {
+      "name": "ヒナルグ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1696/"
+    },
+    {
+      "name": "シェキ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1549/"
+    },
+    {
+      "name": "ゴブスタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1076/"
+    },
+    {
+      "name": "ロクバタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1176/"
+    },
+    {
+      "name": "ヒルカニア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1584/"
+    }
+  ],
+  "travel-bh": [
+    {
+      "name": "カルアト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1192/"
+    },
+    {
+      "name": "ムハッラク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1364/"
+    },
+    {
+      "name": "アアリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1542/"
+    },
+    {
+      "name": "マナマ",
+      "kind": "place",
+      "source": "https://culture.gov.bh/en/events/past_events/Name%2C9752%2Cen.php"
+    },
+    {
+      "name": "バルバル",
+      "kind": "place",
+      "source": "https://culture.gov.bh/en/eservices/BahrainHistoryTimeline/"
+    },
+    {
+      "name": "ジッダ",
+      "kind": "place",
+      "source": "https://culture.gov.bh/en/eservices/BahrainHistoryTimeline/"
+    },
+    {
+      "name": "サール",
+      "kind": "place",
+      "source": "https://culture.gov.bh/en/eservices/BahrainHistoryTimeline/"
+    }
+  ],
+  "travel-bd": [
+    {
+      "name": "ダッカ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/rickshaws-and-rickshaw-painting-in-dhaka-01589"
+    },
+    {
+      "name": "ピロジプール",
+      "kind": "place",
+      "source": "https://www.fao.org/giahs/giahs-around-the-world/bangladesh-floating-garden-agricultural-practices/20th-anniversary-celebrations-of-the-globally-important-agricultural-heritage-systems-%28giahs%29-programme/en"
+    },
+    {
+      "name": "ゴパルガンジ",
+      "kind": "place",
+      "source": "https://www.fao.org/giahs/giahs-around-the-world/bangladesh-floating-garden-agricultural-practices/20th-anniversary-celebrations-of-the-globally-important-agricultural-heritage-systems-%28giahs%29-programme/en"
+    },
+    {
+      "name": "シュンドルボン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/798/"
+    },
+    {
+      "name": "チャンドプール",
+      "kind": "place",
+      "source": "https://nsez.gov.bd/wp-content/uploads/2025/09/ESIA-of-IMD-Volume-I-Main-Report.pdf"
+    },
+    {
+      "name": "メグナ",
+      "kind": "place",
+      "source": "https://nsez.gov.bd/wp-content/uploads/2025/09/ESIA-of-IMD-Volume-I-Main-Report.pdf"
+    },
+    {
+      "name": "クシュティア",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/projects/action-plan-for-the-safeguarding-of-baul-songs-00047"
+    },
+    {
+      "name": "ラロンシャー",
+      "kind": "person",
+      "source": "https://www.beautifulbangladesh.gov.bd/cat/landmarks/67"
+    },
+    {
+      "name": "バゲルハット",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/321/"
+    },
+    {
+      "name": "シレット",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-art-of-shital-pati-weaving-of-sylhet-01112"
+    },
+    {
+      "name": "パハルプール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/322/"
+    }
+  ],
+  "travel-bt": [
+    {
+      "name": "プナカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5695/"
+    },
+    {
+      "name": "ブムタン",
+      "kind": "place",
+      "source": "https://bhutan.travel/experiences-foodanddrink"
+    },
+    {
+      "name": "フォブジカ",
+      "kind": "place",
+      "source": "https://bhutan.travel/experiences-wildlife-and-nature"
+    },
+    {
+      "name": "ドラメツェ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/mask-dance-of-the-drums-from-drametse-00161"
+    },
+    {
+      "name": "ラディ",
+      "kind": "place",
+      "source": "https://bhutan.travel/journal/editorial/cultural-fabric"
+    },
+    {
+      "name": "ワンディ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/events/field-survey-and-inventorying-of-ich-elements-in-bhutan-00750"
+    },
+    {
+      "name": "サムツェ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/events/field-survey-and-inventorying-of-ich-elements-in-bhutan-00750"
+    },
+    {
+      "name": "マナス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5698/"
+    },
+    {
+      "name": "ルンツェ",
+      "kind": "place",
+      "source": "https://lhuentse.gov.bt/earthen-pottery/"
+    },
+    {
+      "name": "ガンズル",
+      "kind": "place",
+      "source": "https://lhuentse.gov.bt/earthen-pottery/"
+    },
+    {
+      "name": "タシヤンツェ",
+      "kind": "place",
+      "source": "https://bhutan.travel/experiences-foodanddrink"
+    },
+    {
+      "name": "ウラ",
+      "kind": "place",
+      "source": "https://bhutan.travel/journal/editorial/rich-pickings"
+    }
+  ],
+  "travel-bn": [
+    {
+      "name": "カンポンアイル",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Kg-Ayer-Walking-Trail_compressed_2.pdf"
+    },
+    {
+      "name": "プラム",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Kg-Ayer-Walking-Trail_compressed_2.pdf"
+    },
+    {
+      "name": "パンダイベシ",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Kg-Ayer-Walking-Trail_compressed_2.pdf"
+    },
+    {
+      "name": "コタバトゥ",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/places/brunei-darussalam-maritime-museum/"
+    },
+    {
+      "name": "ウルテンブロン",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/places/ulu-temburong-national-park/"
+    },
+    {
+      "name": "テンブロン",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Brunei-Tourism-Temburong-Brochure-3.pdf"
+    },
+    {
+      "name": "バンダルスリブガワン",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Kg-Ayer-Walking-Trail_compressed_2.pdf"
+    },
+    {
+      "name": "レジデンシー",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Kg-Ayer-Walking-Trail_compressed_2.pdf"
+    },
+    {
+      "name": "トゥトン",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/places/tutong-river/"
+    },
+    {
+      "name": "バンガル",
+      "kind": "place",
+      "source": "https://www.bruneitourism.com/street-food/tamu-bangar/"
+    },
+    {
+      "name": "メリンブン",
+      "kind": "place",
+      "source": "https://www.aseanbiodiversity.org/asean-heritage-parks/tasek-merimbun-heritage-park/"
+    },
+    {
+      "name": "ジュルドン",
+      "kind": "place",
+      "source": "https://www.aseanbiodiversity.org/asean-heritage-parks/tasek-merimbun-heritage-park/"
+    }
+  ],
+  "travel-kh": [
+    {
+      "name": "アンコール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/668/"
+    },
+    {
+      "name": "西メボン",
+      "kind": "place",
+      "source": "https://apsaraauthority.gov.kh/2021/08/13/west-mebon-temple/"
+    },
+    {
+      "name": "トンレサップ湖",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/articles/call-action-keep-heart-cambodia-beating-and-make-stories-told"
+    },
+    {
+      "name": "シェムリアップ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/articles/unesco-joins-second-consultation-workshop-krama-khmer-siem-reap"
+    },
+    {
+      "name": "サンボープレイクック",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1532/"
+    },
+    {
+      "name": "バイヨン",
+      "kind": "place",
+      "source": "https://apsaraauthority.gov.kh/2021/08/05/bayon/"
+    },
+    {
+      "name": "コーケー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1667"
+    },
+    {
+      "name": "コンナイ",
+      "kind": "person",
+      "source": "https://fukuoka-prize.org/en/topics/detail/87fcabb1-1f89-4a51-a177-8ce52668c737"
+    },
+    {
+      "name": "カンポット",
+      "kind": "place",
+      "source": "https://fukuoka-prize.org/en/laureates/detail/d56501b7-202f-4a4d-84fd-11b457c196a2"
+    },
+    {
+      "name": "プノンペン",
+      "kind": "place",
+      "source": "https://www.information.gov.kh/articles/144807"
+    }
+  ],
+  "travel-cn": [
+    {
+      "name": "景邁山",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1665/"
+    },
+    {
+      "name": "紅河",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1111/"
+    },
+    {
+      "name": "都江堰",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1001/"
+    },
+    {
+      "name": "安塞",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/chinese-paper-cut-00219"
+    },
+    {
+      "name": "環県",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/13-representative-list-00411?call=slideshow&id=00421&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "北京",
+      "kind": "place",
+      "source": "https://english.beijing.gov.cn/beijinginfo/culture/beijingfolklore/templefairs/202110/t20211018_2514734.html"
+    },
+    {
+      "name": "地壇",
+      "kind": "place",
+      "source": "https://english.beijing.gov.cn/beijinginfo/culture/beijingfolklore/templefairs/202110/t20211018_2514734.html"
+    },
+    {
+      "name": "泰順県",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/decisions/4.COM/14.03"
+    },
+    {
+      "name": "東源村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/06405-EN.pdf"
+    },
+    {
+      "name": "大運河",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1443/"
+    }
+  ],
+  "travel-cy": [
+    {
+      "name": "コルノス",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/places-to-go/villages/kornos-village-3/"
+    },
+    {
+      "name": "レフカラ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/d%C3%A9cisions/4.COM/13.37"
+    },
+    {
+      "name": "パフォス",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/"
+    },
+    {
+      "name": "ラルナカ",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/discover-cyprus/nature/excursions/larnaka-larnaca-salt-lake/"
+    },
+    {
+      "name": "アノギラ",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/places-to-go/villages/anogyra-village-3/"
+    },
+    {
+      "name": "トロードス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/351/"
+    },
+    {
+      "name": "カロパナヨティス",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/places-to-go/villages/kalopanagiotis-village-3/"
+    },
+    {
+      "name": "ヒロキティア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/848/"
+    },
+    {
+      "name": "ピツィリア",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/wp-content/uploads/files/ayli_politistiki_klironomia_tis_kyprou_2020_cyprus_intangible_cultural_heritage_2020.pdf"
+    },
+    {
+      "name": "アシエヌ",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/places-to-go/villages/athienou-village-3/"
+    },
+    {
+      "name": "カティダタ",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/places-to-go/villages/katydata-village-3/"
+    },
+    {
+      "name": "スクーリオティッサ",
+      "kind": "place",
+      "source": "https://www.visitcyprus.com/places-to-go/villages/katydata-village-3/"
+    }
+  ],
+  "travel-ge": [
+    {
+      "name": "カヘティ",
+      "kind": "place",
+      "source": "https://georgia.travel/georgian-traditions-and-rituals/rtveli-in-georgia"
+    },
+    {
+      "name": "グリア",
+      "kind": "place",
+      "source": "https://georgia.travel/churchkhela"
+    },
+    {
+      "name": "スヴァネティ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/709/"
+    },
+    {
+      "name": "チャジャシ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/709/"
+    },
+    {
+      "name": "アジャラ",
+      "kind": "place",
+      "source": "https://georgia.travel/top-eleven-georgian-food"
+    },
+    {
+      "name": "イメレティ",
+      "kind": "place",
+      "source": "https://georgia.travel/get-a-taste-of-khachapuri"
+    },
+    {
+      "name": "ボルニシ",
+      "kind": "place",
+      "source": "https://georgia.travel/bolnisi-sioni"
+    },
+    {
+      "name": "トビリシ",
+      "kind": "place",
+      "source": "https://georgia.travel/bolnisi-sioni"
+    },
+    {
+      "name": "イスパニ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/172285"
+    },
+    {
+      "name": "コブレティ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/172285"
+    },
+    {
+      "name": "プシャヴィ",
+      "kind": "place",
+      "source": "https://georgia.travel/khinkali"
+    },
+    {
+      "name": "トゥシェティ",
+      "kind": "place",
+      "source": "https://georgia.travel/khinkali"
+    },
+    {
+      "name": "ウプリスツィヘ",
+      "kind": "place",
+      "source": "https://georgia.travel/uplistsikhe-cave-town"
+    },
+    {
+      "name": "ゴリ",
+      "kind": "place",
+      "source": "https://georgia.travel/uplistsikhe-cave-town"
+    },
+    {
+      "name": "ムツヘタ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/708/"
+    }
+  ],
+  "travel-in": [
+    {
+      "name": "サンバルプル",
+      "kind": "place",
+      "source": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf"
+    },
+    {
+      "name": "ベンガルール",
+      "kind": "place",
+      "source": "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/bengaluru/food-and-cuisine.html"
+    },
+    {
+      "name": "グジャラート州",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/garba-of-gujarat-01962"
+    },
+    {
+      "name": "コルカタ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/durga-puja-in-kolkata-00703"
+    },
+    {
+      "name": "カジランガ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/337/"
+    },
+    {
+      "name": "パタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/922/"
+    },
+    {
+      "name": "ジャイプール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1605/"
+    },
+    {
+      "name": "ダージリン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/944/"
+    },
+    {
+      "name": "ニルギリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/944/"
+    },
+    {
+      "name": "カルカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/944/"
+    },
+    {
+      "name": "シムラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/944/"
+    },
+    {
+      "name": "ケララ州",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/kutiyattam-sanskrit-theatre-00010"
+    },
+    {
+      "name": "ブバネーシュワル",
+      "kind": "place",
+      "source": "https://www.incredibleindia.gov.in/en/odisha/bhubaneswar/top-culinary-delights-of-bhubaneswar"
+    }
+  ],
+  "travel-id": [
+    {
+      "name": "バリ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1194/"
+    },
+    {
+      "name": "西ジャワ州",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/decisions/5.COM/6.18"
+    },
+    {
+      "name": "プカロンガン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/BSP/education-and-training-in-indonesian-batik-intangible-cultural-heritage-for-elementary-junior-senior-vocational-school-and-polytechnic-students-in-collaboration-with-the-batik-museum-in-pekalongan-00318"
+    },
+    {
+      "name": "ジャワ島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/wayang-00063"
+    },
+    {
+      "name": "ジョグジャカルタ",
+      "kind": "place",
+      "source": "https://www.indonesia.travel/id/id/travel-ideas/gastronomy/bumbu-magazine-second-edition-food-sufficiency-sustainability-in-indonesia"
+    },
+    {
+      "name": "コモド国立公園",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/609/"
+    },
+    {
+      "name": "ボロブドゥール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/592/"
+    },
+    {
+      "name": "ブルクンバ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/35079.pdf"
+    },
+    {
+      "name": "スラウェシ島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/pinisi-art-of-boatbuilding-in-south-sulawesi-01197"
+    },
+    {
+      "name": "クボンシリ",
+      "kind": "place",
+      "source": "https://enjoy.jakarta.go.id/article/get-to-know-legendary-culinary-spots-in-jakarta"
+    },
+    {
+      "name": "ジャカルタ",
+      "kind": "place",
+      "source": "https://www.indonesia.travel/uk/en/travel-ideas/gastronomy/5-popular-fried-rice-varieties-at-jakarta-s-food-stalls"
+    },
+    {
+      "name": "ウィンタオス村",
+      "kind": "place",
+      "source": "https://www.indonesia.travel/id/id/travel-ideas/gastronomy/bumbu-magazine-second-edition-food-sufficiency-sustainability-in-indonesia"
+    }
+  ],
+  "travel-ir": [
+    {
+      "name": "ゴナーバード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/141702"
+    },
+    {
+      "name": "ファールス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/nowruz-00382"
+    },
+    {
+      "name": "カーシャーン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1372.pdf"
+    },
+    {
+      "name": "フィン庭園",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1372.pdf"
+    },
+    {
+      "name": "ヤズド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1544/"
+    },
+    {
+      "name": "シュシュタル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1315/"
+    },
+    {
+      "name": "カルーン川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1315/"
+    },
+    {
+      "name": "バゼルジャーン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/fr/7b-liste-reprsentative-01281?call=slideshow&id=01877&include=slideshow_inc.php&mode=scroll&width=620"
+    },
+    {
+      "name": "ハーフェズ",
+      "kind": "person",
+      "source": "https://www.metmuseum.org/art/collection/search/453311"
+    },
+    {
+      "name": "シーラーズ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/art/collection/search/453311"
+    },
+    {
+      "name": "イスファハーン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/115/"
+    },
+    {
+      "name": "ナクシェジャハーン広場",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/115/"
+    },
+    {
+      "name": "タブリーズ",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/fr/essays/the-shahnama-of-shah-tahmasp"
+    },
+    {
+      "name": "スーサ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1455/"
+    },
+    {
+      "name": "ペルセポリス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/114/"
+    }
+  ],
+  "travel-iq": [
+    {
+      "name": "ウル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/169032"
+    },
+    {
+      "name": "ウルク",
+      "kind": "place",
+      "source": "https://www.metmuseum.org/it/essays/uruk-the-first-city"
+    },
+    {
+      "name": "チバイシュ",
+      "kind": "place",
+      "source": "https://iraq.un.org/sites/default/files/2024-01/UNAMI%20Herald%20November%20December%202023%20web.pdf"
+    },
+    {
+      "name": "バグダード",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/32297.pdf?t=1444404207"
+    },
+    {
+      "name": "シャットアルアラブ川",
+      "kind": "place",
+      "source": "https://faolex.fao.org/docs/pdf/irq232061E.pdf"
+    },
+    {
+      "name": "バスラ",
+      "kind": "place",
+      "source": "https://faolex.fao.org/docs/pdf/irq166017.pdf"
+    },
+    {
+      "name": "バビロン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/278/"
+    },
+    {
+      "name": "エルビル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1437/"
+    },
+    {
+      "name": "ハンマール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1481/"
+    },
+    {
+      "name": "サーマッラー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/276/"
+    },
+    {
+      "name": "ヒート",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47647.pdf"
+    },
+    {
+      "name": "ハディーサ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47647.pdf"
+    }
+  ],
+  "travel-il": [
+    {
+      "name": "テルアビブ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1096/"
+    },
+    {
+      "name": "フラ自然保護区",
+      "kind": "place",
+      "source": "https://en.parks.org.il/new/the-secret-garden-one-of-a-kind-visit-to-hula-nature-reserve/"
+    },
+    {
+      "name": "アッコ",
+      "kind": "place",
+      "source": "https://www.akko.org.il/en/culinary/famous-for-hummus/"
+    },
+    {
+      "name": "マサダ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1040/"
+    },
+    {
+      "name": "ネゲブ砂漠",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1107/"
+    },
+    {
+      "name": "ハイファ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1220/"
+    },
+    {
+      "name": "エルサレム",
+      "kind": "place",
+      "source": "https://www.imj.org.il/ar/node/114"
+    },
+    {
+      "name": "ベトグブリン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1370/"
+    },
+    {
+      "name": "マレシャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1370/"
+    },
+    {
+      "name": "ベトシェアリム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1471/"
+    },
+    {
+      "name": "死海",
+      "kind": "place",
+      "source": "https://www.gov.il/BlobFolder/reports/kiro-report-2013/he/report_2013_GSI-10-2013.pdf"
+    }
+  ],
+  "travel-jo": [
+    {
+      "name": "ペトラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/326/"
+    },
+    {
+      "name": "ワディラム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1377/"
+    },
+    {
+      "name": "カラク",
+      "kind": "place",
+      "source": "https://international.visitjordan.com/wheretogo/karak/"
+    },
+    {
+      "name": "アンマン",
+      "kind": "place",
+      "source": "https://textiles.museumwnf.org/partner/AWE/jo/JO_01_A/en"
+    },
+    {
+      "name": "マダバ",
+      "kind": "place",
+      "source": "https://international.visitjordan.com/wheretogo/madaba/"
+    },
+    {
+      "name": "ジェラシュ",
+      "kind": "place",
+      "source": "https://international.visitjordan.com/wheretogo/jerash/"
+    },
+    {
+      "name": "クサイルアムラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/327/"
+    },
+    {
+      "name": "ダナ",
+      "kind": "place",
+      "source": "https://www.rscn.org.jo/reserve/1"
+    }
+  ],
+  "travel-kz": [
+    {
+      "name": "サリャルカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1102/"
+    },
+    {
+      "name": "タルガル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/142401"
+    },
+    {
+      "name": "クルマンガズィ",
+      "kind": "person",
+      "source": "https://www.gov.kz/memleket/entities/energo/press/media/details/20054"
+    },
+    {
+      "name": "トルキスタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1103/"
+    },
+    {
+      "name": "ヤサウィー",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/1103/"
+    },
+    {
+      "name": "ティムール",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/1103/"
+    },
+    {
+      "name": "アルマトイ",
+      "kind": "place",
+      "source": "https://www.gov.kz/org/almaty/press/news/details/1179556?lang=ru"
+    },
+    {
+      "name": "オトラル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6568/"
+    },
+    {
+      "name": "タムガリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/5301"
+    },
+    {
+      "name": "テリサッカン村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-spring-festive-rites-of-the-kazakh-horse-breeders-01402"
+    },
+    {
+      "name": "アルティンエメル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/192658"
+    }
+  ],
+  "travel-kw": [
+    {
+      "name": "ファイラカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6800/"
+    },
+    {
+      "name": "テルサード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6800/"
+    },
+    {
+      "name": "アルヒドル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6800/"
+    },
+    {
+      "name": "ジャハラ",
+      "kind": "place",
+      "source": "https://epa.gov.kw/PA/PA08"
+    },
+    {
+      "name": "サドゥハウス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/BSP/al-sadu-educational-programme-train-the-trainers-in-the-art-of-weaving-01905"
+    },
+    {
+      "name": "ブビヤン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6257/"
+    },
+    {
+      "name": "クッバル",
+      "kind": "place",
+      "source": "https://epa.gov.kw/NewsArchive/Id/2389"
+    },
+    {
+      "name": "アルクスール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6800/"
+    },
+    {
+      "name": "アルクライニヤ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6800/"
+    },
+    {
+      "name": "ムバラキヤ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/40306.pdf"
+    },
+    {
+      "name": "アルワフラ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/40306.pdf"
+    }
+  ],
+  "travel-kg": [
+    {
+      "name": "サリチェレク",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/sary-chelek"
+    },
+    {
+      "name": "マナスオルド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "ケンコル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "ウズゲン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "スライマントー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1230/"
+    },
+    {
+      "name": "オシュ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1230/"
+    },
+    {
+      "name": "タシュラバト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "アクベシム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "スヤブ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "イシククル",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/issyk-kul"
+    },
+    {
+      "name": "ブラン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "バラサグン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "サフィドブラン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "シャーファジル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    },
+    {
+      "name": "マナケルディ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5518/"
+    }
+  ],
+  "travel-la": [
+    {
+      "name": "ワットシェントーン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/479/"
+    },
+    {
+      "name": "ルアンパバーン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/479/"
+    },
+    {
+      "name": "プーシー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/479/"
+    },
+    {
+      "name": "シェンクワン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1587/"
+    },
+    {
+      "name": "ノンサイ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/49322.pdf"
+    },
+    {
+      "name": "ワットプー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/481/"
+    },
+    {
+      "name": "プーカオ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/481/"
+    },
+    {
+      "name": "ヒンナムノー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/951/"
+    },
+    {
+      "name": "セバンファイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/218103"
+    }
+  ],
+  "travel-lb": [
+    {
+      "name": "ビブロス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/295/"
+    },
+    {
+      "name": "バールベック",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/294/"
+    },
+    {
+      "name": "ベカー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/294/"
+    },
+    {
+      "name": "カディーシャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/850/"
+    },
+    {
+      "name": "ホルシュアルズラブ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/850/"
+    },
+    {
+      "name": "ブシャーレ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/850/"
+    },
+    {
+      "name": "エシュムン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6429/"
+    },
+    {
+      "name": "サイダ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6429/"
+    },
+    {
+      "name": "アワリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6429/"
+    },
+    {
+      "name": "アンジャル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/293/"
+    },
+    {
+      "name": "トリポリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6436/"
+    },
+    {
+      "name": "カーンアルハイヤーティーン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6436/"
+    },
+    {
+      "name": "ティール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/299/"
+    }
+  ],
+  "travel-my": [
+    {
+      "name": "ペナン",
+      "kind": "place",
+      "source": "https://www.malaysia.travel/explore/a-gastronomic-journey-through-penang-s-culinary-gems"
+    },
+    {
+      "name": "クアラトレンガヌ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/49269.pdf"
+    },
+    {
+      "name": "マラッカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1223/"
+    },
+    {
+      "name": "ジョージタウン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1223/"
+    },
+    {
+      "name": "キナバル公園",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1012/"
+    },
+    {
+      "name": "グヌンムル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1013/"
+    },
+    {
+      "name": "サラワク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1013/"
+    },
+    {
+      "name": "クランタン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/mak-yong-00167"
+    },
+    {
+      "name": "レンゴン渓谷",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1396/"
+    },
+    {
+      "name": "ペラ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1396/"
+    }
+  ],
+  "travel-mv": [
+    {
+      "name": "フヴァンムラ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/fuvahmulah"
+    },
+    {
+      "name": "バンダラキリ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/fuvahmulah"
+    },
+    {
+      "name": "ダンディマグキリ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/fuvahmulah"
+    },
+    {
+      "name": "トゥンドゥ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/fuvahmulah"
+    },
+    {
+      "name": "アッドゥ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/addu-atoll"
+    },
+    {
+      "name": "ヒタドゥ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/addu-atoll"
+    },
+    {
+      "name": "エアディガリキリ",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/addu-atoll"
+    },
+    {
+      "name": "バア",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/baa-atoll"
+    },
+    {
+      "name": "ハニファル",
+      "kind": "place",
+      "source": "https://www.unesco.org/mab/50anniversary/en/baa-atol"
+    },
+    {
+      "name": "マレ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5812/"
+    },
+    {
+      "name": "フヴァドゥ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5812/"
+    },
+    {
+      "name": "コンデイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5812/"
+    },
+    {
+      "name": "ガッドゥー",
+      "kind": "place",
+      "source": "https://expo2020maldives.gov.mv/?display-item=thundu-kunaa"
+    },
+    {
+      "name": "フェンフシ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5812/"
+    },
+    {
+      "name": "ミードゥ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5812/"
+    },
+    {
+      "name": "イハヴァンドゥ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5812/"
+    }
+  ],
+  "travel-mn": [
+    {
+      "name": "ホイトタミル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1621/"
+    },
+    {
+      "name": "ツァガーンサラー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1382/"
+    },
+    {
+      "name": "バガオイゴル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1382/"
+    },
+    {
+      "name": "バヤンウルギー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1382/"
+    },
+    {
+      "name": "オルホン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1081/"
+    },
+    {
+      "name": "カラコルム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1081/"
+    },
+    {
+      "name": "ハルバルガス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1081/"
+    },
+    {
+      "name": "ウブス湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/769/"
+    },
+    {
+      "name": "モンゴルダグール",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/mongol-daguur"
+    },
+    {
+      "name": "タリ湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/155858"
+    },
+    {
+      "name": "ウルズ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/155858"
+    },
+    {
+      "name": "ホブド県",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/mongol-biyelgee-mongolian-traditional-folk-dance-00311"
+    },
+    {
+      "name": "ウブス県",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/mongol-biyelgee-mongolian-traditional-folk-dance-00311"
+    },
+    {
+      "name": "ホトント",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/41667.pdf"
+    },
+    {
+      "name": "アルハンガイ県",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/41665.pdf"
+    },
+    {
+      "name": "エルデネゾー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1081/"
+    },
+    {
+      "name": "ブルハンハルドゥン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1440/"
+    },
+    {
+      "name": "ヘルレン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1440/"
+    }
+  ],
+  "travel-mm": [
+    {
+      "name": "インレー",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/inlay-lake"
+    },
+    {
+      "name": "ベイタノー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/152694"
+    },
+    {
+      "name": "ナマタウン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5873/"
+    },
+    {
+      "name": "バガン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1588/"
+    },
+    {
+      "name": "インドージー",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/indawgyi"
+    },
+    {
+      "name": "ナガヨン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/fr/actualites/924"
+    },
+    {
+      "name": "ハリン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/152694"
+    },
+    {
+      "name": "シュリクシェトラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/152694"
+    },
+    {
+      "name": "ボーボージー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/152694"
+    },
+    {
+      "name": "インデイン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/inlay-lake"
+    },
+    {
+      "name": "シュエインデイン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/inlay-lake"
+    },
+    {
+      "name": "タンダウン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/inlay-lake"
+    },
+    {
+      "name": "パウンドーウー",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/inlay-lake"
+    }
+  ],
+  "travel-np": [
+    {
+      "name": "バクタプル",
+      "kind": "place",
+      "source": "https://ntb.gov.np/bhaktapur"
+    },
+    {
+      "name": "バイラブナート",
+      "kind": "place",
+      "source": "https://trade.ntb.gov.np/wp-content/uploads/2023/04/world-heritage-sites-booklet.pdf"
+    },
+    {
+      "name": "ティミ",
+      "kind": "place",
+      "source": "https://photo.ntb.gov.np/photo/4661/sindoor-jatra"
+    },
+    {
+      "name": "パタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/205121"
+    },
+    {
+      "name": "スンダリチョーク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/205121"
+    },
+    {
+      "name": "チトワン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/284/"
+    },
+    {
+      "name": "ラプティ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/284/"
+    },
+    {
+      "name": "ナラヤニ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/284/"
+    },
+    {
+      "name": "ルンビニ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/666/"
+    },
+    {
+      "name": "マーヤーデーヴィー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/666/"
+    },
+    {
+      "name": "サガルマータ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/120/"
+    },
+    {
+      "name": "ナムチェバザール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/120/"
+    },
+    {
+      "name": "チャールナラヤン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/191662"
+    },
+    {
+      "name": "バンディプール",
+      "kind": "place",
+      "source": "https://trade.ntb.gov.np/tourist-destination/hill-stations/"
+    },
+    {
+      "name": "マルシャンディ",
+      "kind": "place",
+      "source": "https://trade.ntb.gov.np/tourist-destination/hill-stations/"
+    },
+    {
+      "name": "チャングナラヤン",
+      "kind": "place",
+      "source": "https://ntb.gov.np/changu-narayan-temple"
+    }
+  ],
+  "travel-kp": [
+    {
+      "name": "平壌",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/pyongyang-raengmyon-custom-01695"
+    },
+    {
+      "name": "妙香山",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6961/"
+    },
+    {
+      "name": "普賢寺",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6961/"
+    },
+    {
+      "name": "安岳3号墳",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1091.pdf"
+    },
+    {
+      "name": "開城",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1278rev.pdf"
+    },
+    {
+      "name": "満月台",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1278rev.pdf"
+    },
+    {
+      "name": "金剛山",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1642/"
+    },
+    {
+      "name": "白頭山",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/iggp/mt-paektu-unesco-global-geopark"
+    },
+    {
+      "name": "天池",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/iggp/mt-paektu-unesco-global-geopark"
+    },
+    {
+      "name": "薬水里古墳",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/koguryotombs/"
+    },
+    {
+      "name": "寿山里古墳",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/koguryotombs/"
+    },
+    {
+      "name": "瞻星台",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/152244"
+    },
+    {
+      "name": "善竹橋",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1278/"
+    },
+    {
+      "name": "チョンモンジュ",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/1278/"
+    },
+    {
+      "name": "高麗成均館",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1278/"
+    }
+  ],
+  "travel-om": [
+    {
+      "name": "ファラジダリス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1207/"
+    },
+    {
+      "name": "ドファール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1010/"
+    },
+    {
+      "name": "バフラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/433/"
+    },
+    {
+      "name": "ダーヒラ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/30322.pdf"
+    },
+    {
+      "name": "バット",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/434/"
+    },
+    {
+      "name": "アルアイン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/434/"
+    },
+    {
+      "name": "アルフトゥム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/434/"
+    },
+    {
+      "name": "ホールロリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1010/"
+    },
+    {
+      "name": "アルバリード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1010/"
+    },
+    {
+      "name": "ラスアルハド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5840/"
+    }
+  ],
+  "travel-pk": [
+    {
+      "name": "モヘンジョダロ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/138/"
+    },
+    {
+      "name": "シャーラマール庭園",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/171/"
+    },
+    {
+      "name": "ラホール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/171/"
+    },
+    {
+      "name": "コヒスタン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/articles/truck-art-advocating-girls-education-pakistan-through-local-art"
+    },
+    {
+      "name": "タキシラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/139/"
+    },
+    {
+      "name": "ブンブレット",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/37783.pdf"
+    },
+    {
+      "name": "ルンブル",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/37783.pdf"
+    },
+    {
+      "name": "カラコルム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6112/"
+    },
+    {
+      "name": "マクリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/142400"
+    },
+    {
+      "name": "タッタ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/142400"
+    },
+    {
+      "name": "シンド地方",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/142400"
+    }
+  ],
+  "travel-ps": [
+    {
+      "name": "ラマッラー",
+      "kind": "place",
+      "source": "https://www.britishmuseum.org/collection/object/W_As1984-01-1"
+    },
+    {
+      "name": "ベツレヘム",
+      "kind": "place",
+      "source": "https://www.britishmuseum.org/collection/object/W_As1984-01-1"
+    },
+    {
+      "name": "エリコ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1687/"
+    },
+    {
+      "name": "ヒシャーム宮殿",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6546/"
+    },
+    {
+      "name": "バティール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1492/"
+    },
+    {
+      "name": "セバスティア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/decisions/9154/"
+    },
+    {
+      "name": "ナブルス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6956/"
+    },
+    {
+      "name": "ヘブロン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/167124",
+      "aliases": [
+        "アルハリール"
+      ]
+    }
+  ],
+  "travel-ph": [
+    {
+      "name": "バタッド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/722/"
+    },
+    {
+      "name": "イフガオ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/722/"
+    },
+    {
+      "name": "アクラン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/aklan-pina-handloom-weaving-01564"
+    },
+    {
+      "name": "キアンガン",
+      "kind": "place",
+      "source": "https://ncca.gov.ph/about-ncca-3/subcommissions/subcommission-on-cultural-communities-and-traditional-arts-sccta/northern-cultural-communities/oral-literature-of-the-tuwali-ifugao-in-kiangan/"
+    },
+    {
+      "name": "トゥバタハ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/653/"
+    },
+    {
+      "name": "スールー海",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/653/"
+    },
+    {
+      "name": "パラワン島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/652/"
+    },
+    {
+      "name": "プエルトプリンセサ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/652/"
+    },
+    {
+      "name": "ラナオ湖",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/darangen-epic-of-the-maranao-people-of-lake-lanao-00159"
+    },
+    {
+      "name": "ミアガオ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/677/"
+    },
+    {
+      "name": "パオアイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/677/"
+    },
+    {
+      "name": "ブトゥアン",
+      "kind": "place",
+      "source": "https://www.nationalmuseum.gov.ph/2022/09/20/the-9th-to-10th-century-archaeological-evidence-of-maritime-relations-between-the-philippines-and-the-islands-of-southeast-asia/"
+    },
+    {
+      "name": "サンボアンガ半島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/40272-EN.pdf"
+    }
+  ],
+  "travel-qa": [
+    {
+      "name": "アルズバラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1402/"
+    },
+    {
+      "name": "アルリーム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/169046"
+    },
+    {
+      "name": "ゼクリート半島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/169046"
+    },
+    {
+      "name": "ラスアブルク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/169046"
+    },
+    {
+      "name": "コールアルアダイド",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5317/"
+    },
+    {
+      "name": "ドーハ",
+      "kind": "place",
+      "source": "https://qm.org.qa/en/stories/all-stories/old-doha-excavation/"
+    },
+    {
+      "name": "アルムルワブ",
+      "kind": "place",
+      "source": "https://qm.org.qa/en/visit/heritage-sites/murwab-archaeological-site/"
+    },
+    {
+      "name": "アルジャサシヤ",
+      "kind": "place",
+      "source": "https://qm.org.qa/en/visit/heritage-sites/al-jassasiya-rock-carvings/"
+    },
+    {
+      "name": "アルリカヤット",
+      "kind": "place",
+      "source": "https://qm.org.qa/en/visit/heritage-sites/al-rekayat-fort/"
+    }
+  ],
+  "travel-sa": [
+    {
+      "name": "ヘグラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1293/"
+    },
+    {
+      "name": "リジャルアルマー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6030/"
+    },
+    {
+      "name": "アシール地方",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6030/"
+    },
+    {
+      "name": "ジッダ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1361/"
+    },
+    {
+      "name": "アルアハサ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1563/"
+    },
+    {
+      "name": "ジーザーン地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/45434-EN.pdf"
+    },
+    {
+      "name": "ジュッバ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/decisions/6361/"
+    },
+    {
+      "name": "ウムシンマン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/decisions/6361/"
+    },
+    {
+      "name": "シュワイミス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/decisions/6361/"
+    },
+    {
+      "name": "ディルイーヤ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/168964"
+    },
+    {
+      "name": "トゥライフ地区",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/168964"
+    },
+    {
+      "name": "アルファウ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1712/"
+    },
+    {
+      "name": "ヒマー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1619/"
+    }
+  ],
+  "travel-sg": [
+    {
+      "name": "マックスウェル",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/stories-landing/stories/Hawker-Centres/Maxwell-Road-Food-Centre"
+    },
+    {
+      "name": "スンゲイブロー",
+      "kind": "place",
+      "source": "https://www.nparks.gov.sg/visit/parks/sungei-buloh-wetland-reserve/activities/birdwatching"
+    },
+    {
+      "name": "シンガポール植物園",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1483/"
+    },
+    {
+      "name": "チャイナタウン",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/stories-landing/stories/singapore-shophouses/story"
+    },
+    {
+      "name": "ボートキー",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/~/media/Roots/Files/singapore-river-walk/singapore-river-walk-booklet.pdf"
+    },
+    {
+      "name": "プラナカン博物館",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/Collection-landing/listing/1102945"
+    },
+    {
+      "name": "ジュロン",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/ich-landing/ich/making-of-wood-fired-pottery"
+    },
+    {
+      "name": "トアパヨ",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/places/places-landing/Places/landmarks/Toa-Payoh-Heritage-Trail/Toa-Payoh-Dragon-Playground"
+    },
+    {
+      "name": "カンポングラム",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/stories-landing/stories/Seekor-Singa-Seorang-Putera-Dan-Sebingkai-Cermin"
+    },
+    {
+      "name": "スルタンモスク",
+      "kind": "place",
+      "source": "https://www.roots.gov.sg/stories-landing/stories/Seekor-Singa-Seorang-Putera-Dan-Sebingkai-Cermin"
+    }
+  ],
+  "travel-kr": [
+    {
+      "name": "光州",
+      "kind": "place",
+      "source": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cntntsNm=%EA%B4%91%EC%A3%BC%EA%B9%80%EC%B9%98%EC%B6%95%EC%A0%9C&fstvlCntntsId=85a1dd0a-7a8b-4074-bf97-45bf0631db1a"
+    },
+    {
+      "name": "済州島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/culture-of-jeju-haenyeo-women-divers-01068"
+    },
+    {
+      "name": "昌徳宮",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/816/"
+    },
+    {
+      "name": "ソウル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/816/"
+    },
+    {
+      "name": "南原",
+      "kind": "place",
+      "source": "https://english.visitkorea.or.kr/svc/sp/kperformance/contentsView.do?dataSetId=92&menuSn=894&vcontsId=217079"
+    },
+    {
+      "name": "世宗",
+      "kind": "person",
+      "source": "https://www.unesco.org/en/memory-world/hunminjeongum-manuscript"
+    },
+    {
+      "name": "高敞",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/977/"
+    },
+    {
+      "name": "和順",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/977/"
+    },
+    {
+      "name": "江華",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/977/"
+    },
+    {
+      "name": "旌善",
+      "kind": "place",
+      "source": "https://english.visitkorea.or.kr/web_book/unesco_jpn/index.html"
+    },
+    {
+      "name": "珍島",
+      "kind": "place",
+      "source": "https://english.visitkorea.or.kr/web_book/unesco_jpn/index.html"
+    },
+    {
+      "name": "密陽",
+      "kind": "place",
+      "source": "https://english.visitkorea.or.kr/web_book/unesco_jpn/index.html"
+    },
+    {
+      "name": "任実",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/10-representative-list-00748?id=00717&include=slideshow_inc.php"
+    }
+  ],
+  "travel-lk": [
+    {
+      "name": "コロンボ",
+      "kind": "place",
+      "source": "https://srilanka.travel/attraction?attraction_id=212"
+    },
+    {
+      "name": "ペタ市場",
+      "kind": "place",
+      "source": "https://srilanka.travel/attraction?attraction_id=212"
+    },
+    {
+      "name": "アンバランゴダ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/rukada-natya-traditional-string-puppet-drama-in-sri-lanka-01370"
+    },
+    {
+      "name": "ミリッサ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/rukada-natya-traditional-string-puppet-drama-in-sri-lanka-01370"
+    },
+    {
+      "name": "シーギリヤ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/202/"
+    },
+    {
+      "name": "中央高地",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1203/"
+    },
+    {
+      "name": "ゴール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/139990"
+    },
+    {
+      "name": "ダンバラ谷",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47640-EN.pdf"
+    },
+    {
+      "name": "カラシリガマ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47640-EN.pdf"
+    },
+    {
+      "name": "アロカガマ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47640-EN.pdf"
+    },
+    {
+      "name": "ペラデニヤ",
+      "kind": "place",
+      "source": "https://botanicgardens.gov.lk/service/royal-botanic-gardens-peradeniya/"
+    },
+    {
+      "name": "シンハラジャ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/405/"
+    },
+    {
+      "name": "ゴールフェイス緑地",
+      "kind": "place",
+      "source": "https://www.srilanka.travel/buddhist-places/resources/lakpura3.pdf"
+    },
+    {
+      "name": "キャンディ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/450/"
+    }
+  ],
+  "travel-sy": [
+    {
+      "name": "ダマスカス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956"
+    },
+    {
+      "name": "アルムラ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/practices-and-craftsmanship-associated-with-the-damascene-rose-in-al-mrah-01369"
+    },
+    {
+      "name": "ボスラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/22/"
+    },
+    {
+      "name": "アレッポ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578"
+    },
+    {
+      "name": "クラックデシュヴァリエ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1229/"
+    },
+    {
+      "name": "サラディン城",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1229/"
+    },
+    {
+      "name": "パルミラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/23/"
+    },
+    {
+      "name": "サカティーヤ市場",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/191559"
+    },
+    {
+      "name": "ハマ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1291/"
+    }
+  ],
+  "travel-tj": [
+    {
+      "name": "パミール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1252/"
+    },
+    {
+      "name": "サレズ湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1252rev.pdf"
+    },
+    {
+      "name": "クリャーブ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/Decisions/14.COM/10.b.36"
+    },
+    {
+      "name": "バダフシャン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/Decisions/14.COM/10.b.36"
+    },
+    {
+      "name": "ホジェンド地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/Signed%20periodic%20report%20-%20Periodic%20report-67350.pdf"
+    },
+    {
+      "name": "ホジェンド市",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/Signed%20periodic%20report%20-%20Periodic%20report-67350.pdf"
+    },
+    {
+      "name": "ハトロン地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/Decisions/13.COM/10.b.36"
+    },
+    {
+      "name": "フルブク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/206133"
+    },
+    {
+      "name": "サラズム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1141/"
+    },
+    {
+      "name": "ペンジケント",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1385/"
+    },
+    {
+      "name": "アジナテパ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/222013"
+    },
+    {
+      "name": "ドゥシャンベ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/222013"
+    },
+    {
+      "name": "ティグロバヤバルカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1685/"
+    },
+    {
+      "name": "バフシュ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1685/"
+    },
+    {
+      "name": "パンジ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1685/"
+    }
+  ],
+  "travel-th": [
+    {
+      "name": "アユタヤ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/576/"
+    },
+    {
+      "name": "バンコク",
+      "kind": "place",
+      "source": "https://www.tourismthailand.org/Attraction/wat-arun-ratchawararam-ratchawaramahawihan"
+    },
+    {
+      "name": "ワットアルン",
+      "kind": "place",
+      "source": "https://www.tourismthailand.org/Attraction/wat-arun-ratchawararam-ratchawaramahawihan"
+    },
+    {
+      "name": "チェンマイ",
+      "kind": "place",
+      "source": "https://thai.tourismthailand.org/Articles/5-must-do-in-chiang-mai"
+    },
+    {
+      "name": "バンタワイ",
+      "kind": "place",
+      "source": "https://thai.tourismthailand.org/Attraction/%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%96%E0%B8%A7%E0%B8%B2%E0%B8%A2"
+    },
+    {
+      "name": "ドイインタノン",
+      "kind": "place",
+      "source": "https://www.tourismthailand.org/Articles/forest-bathing-en"
+    },
+    {
+      "name": "アンカー",
+      "kind": "place",
+      "source": "https://www.tourismthailand.org/Articles/forest-bathing-en"
+    },
+    {
+      "name": "スコータイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/574/"
+    },
+    {
+      "name": "バンチェン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/575/"
+    },
+    {
+      "name": "カオヤイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/590/"
+    }
+  ],
+  "travel-tl": [
+    {
+      "name": "オエクシ",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/wp-content/uploads/2025/10/ASEAN-MEDIA-GUIDE-ENGLISH_compressed.pdf"
+    },
+    {
+      "name": "ロスパロス",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/wp-content/uploads/2025/10/ASEAN-MEDIA-GUIDE-ENGLISH_compressed.pdf"
+    },
+    {
+      "name": "トゥトゥアラ",
+      "kind": "place",
+      "source": "https://lautem.gov.tl/en/lokalizasaun-pontu-interese/ili-kere-kere/"
+    },
+    {
+      "name": "イリケレケレ",
+      "kind": "place",
+      "source": "https://lautem.gov.tl/en/lokalizasaun-pontu-interese/ili-kere-kere/"
+    },
+    {
+      "name": "エルメラ地方",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/?n=1&p=16051"
+    },
+    {
+      "name": "ライラコ",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/?n=1&p=16051"
+    },
+    {
+      "name": "アタウロ島",
+      "kind": "place",
+      "source": "https://www.timorleste.tl/wp-content/uploads/formidable/4/English-Version-Atauro-Island-Sustainable-Management-Plan-1.pdf"
+    },
+    {
+      "name": "アダラ",
+      "kind": "place",
+      "source": "https://www.timorleste.tl/wp-content/uploads/formidable/4/English-Version-Atauro-Island-Sustainable-Management-Plan-1.pdf"
+    },
+    {
+      "name": "スアイロロ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47576.pdf?t=1588583134"
+    },
+    {
+      "name": "コバリマ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47576.pdf?t=1588583134"
+    },
+    {
+      "name": "ディリ",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/?lang=en&n=1&p=9386"
+    },
+    {
+      "name": "ニノコニスサンタナ国立公園",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/wp-content/uploads/2011/07/Timor-Leste-Strategic-Plan-2011-20303.pdf"
+    },
+    {
+      "name": "レネハラ洞窟",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/wp-content/uploads/2011/07/Timor-Leste-Strategic-Plan-2011-20303.pdf"
+    },
+    {
+      "name": "イラララロ湖",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/wp-content/uploads/2011/07/Timor-Leste-Strategic-Plan-2011-20303.pdf"
+    },
+    {
+      "name": "ラウテン",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/?lang=en&p=17110&print=1"
+    },
+    {
+      "name": "マナトゥト",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/?lang=en&p=17110&print=1"
+    },
+    {
+      "name": "フイロロ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/47576.pdf?t=1588583134"
+    },
+    {
+      "name": "レテフォホ",
+      "kind": "place",
+      "source": "https://timor-leste.gov.tl/?lang=en&p=16655"
+    }
+  ],
+  "travel-tr": [
+    {
+      "name": "リゼ",
+      "kind": "place",
+      "source": "https://goturkiye.com/culturaljourneys/tea-route"
+    },
+    {
+      "name": "イスタンブール",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/25589.pdf"
+    },
+    {
+      "name": "キュタヒヤ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/31348.pdf"
+    },
+    {
+      "name": "カッパドキア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/357/"
+    },
+    {
+      "name": "エフェソス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1018/"
+    },
+    {
+      "name": "アンカラ",
+      "kind": "place",
+      "source": "https://yakegm.ktb.gov.tr/TR-345134/ince-ekmek-yapma-ve-paylasma-kulturu-lavas-katirma-jupka-yufka.html"
+    },
+    {
+      "name": "クシュキョイ村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/34811.pdf"
+    },
+    {
+      "name": "アイワルク",
+      "kind": "place",
+      "source": "https://goturkiye.com/culturaljourneys/olive-tree-route"
+    }
+  ],
+  "travel-tm": [
+    {
+      "name": "アハル地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/40582.pdf"
+    },
+    {
+      "name": "アルチマン村",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/40582.pdf"
+    },
+    {
+      "name": "メルブ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/886/"
+    },
+    {
+      "name": "サンジャル廟",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/886.pdf"
+    },
+    {
+      "name": "サラフス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/886.pdf"
+    },
+    {
+      "name": "クギタン山地",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6887/"
+    },
+    {
+      "name": "デヒスタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/967/"
+    },
+    {
+      "name": "ニサ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1242/"
+    },
+    {
+      "name": "レペテク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5435/"
+    },
+    {
+      "name": "カラクム砂漠",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5435/"
+    },
+    {
+      "name": "バドヒズ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5432/"
+    },
+    {
+      "name": "クフナウルゲンチ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1199/"
+    },
+    {
+      "name": "アムダリヤ自然保護区",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5436/"
+    }
+  ],
+  "travel-ae": [
+    {
+      "name": "アルアイン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1343/"
+    },
+    {
+      "name": "カッタラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/169159"
+    },
+    {
+      "name": "ヒリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/decisions/4295/"
+    },
+    {
+      "name": "アブダビ",
+      "kind": "place",
+      "source": "https://www.ead.gov.ae/en/experience-green-abu-dhabi/places-to-go/mangrove-national-park"
+    },
+    {
+      "name": "アルホスン",
+      "kind": "place",
+      "source": "https://qasralhosn.ae/house-of-artisans"
+    },
+    {
+      "name": "ドバイ",
+      "kind": "place",
+      "source": "https://alshindagha.dubaiculture.gov.ae/Documents/LRDCR-2266-ASM%20Brochure-En-OL.pdf"
+    },
+    {
+      "name": "シンダガ",
+      "kind": "place",
+      "source": "https://alshindagha.dubaiculture.gov.ae/Documents/LRDCR-2266-ASM%20Brochure-En-OL.pdf"
+    },
+    {
+      "name": "ジュルファル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6465/"
+    },
+    {
+      "name": "ラスアルハイマ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6465/"
+    },
+    {
+      "name": "アルワスバ",
+      "kind": "place",
+      "source": "https://www.ead.gov.ae/en/experience-green-abu-dhabi/places-to-go/al-wathba-wetland-reserve"
+    }
+  ],
+  "travel-uz": [
+    {
+      "name": "アフラシャブ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/603/"
+    },
+    {
+      "name": "レギスタン広場",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/1280"
+    },
+    {
+      "name": "シェルドル神学校",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/1280"
+    },
+    {
+      "name": "リシタン",
+      "kind": "place",
+      "source": "https://es.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_VI%20silk%20road_art%20of%20the%20northern%20regions%20of%20central%20asia%20BIS.pdf"
+    },
+    {
+      "name": "ウルグベク",
+      "kind": "person",
+      "source": "https://whc.unesco.org/document/104639"
+    },
+    {
+      "name": "ホラズム地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/khorazm-dance-lazgi-01364"
+    },
+    {
+      "name": "マルギラン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/BSP/margilan-crafts-development-centre-safeguarding-of-the-atlas-and-adras-making-traditional-technologies-01254"
+    },
+    {
+      "name": "ブハラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/185697"
+    },
+    {
+      "name": "カロン塔",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/185697"
+    },
+    {
+      "name": "ムイナク",
+      "kind": "place",
+      "source": "https://uzbekistan.un.org/en/258706-blossoming-hope-aral-seas-dried-bed-unleashes-healing-power-through-beekeeping"
+    },
+    {
+      "name": "アラル海",
+      "kind": "place",
+      "source": "https://uzbekistan.un.org/en/258706-blossoming-hope-aral-seas-dried-bed-unleashes-healing-power-through-beekeeping"
+    },
+    {
+      "name": "ヒバ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/192680"
+    },
+    {
+      "name": "イチャンカラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/192680"
+    }
+  ],
+  "travel-vn": [
+    {
+      "name": "ハノイ",
+      "kind": "place",
+      "source": "https://vietnam.travel/things-to-do/history-pho/"
+    },
+    {
+      "name": "ホイアン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/948/"
+    },
+    {
+      "name": "バウチュック村",
+      "kind": "place",
+      "source": "https://vietnam.travel/things-to-do/bau-truc-pottery-village-quintessence-cham-culture/"
+    },
+    {
+      "name": "ビンディン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/31422.pdf"
+    },
+    {
+      "name": "クアンナム",
+      "kind": "place",
+      "source": "https://vietnam.travel/things-to-do/noodles-of-vietnam/"
+    },
+    {
+      "name": "ハロン湾",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/672/"
+    },
+    {
+      "name": "カットバ諸島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/672/"
+    },
+    {
+      "name": "フエ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/678/"
+    },
+    {
+      "name": "バクニン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/quan-h-bc-ninh-folk-songs-00183"
+    },
+    {
+      "name": "バクザン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/quan-h-bc-ninh-folk-songs-00183"
+    },
+    {
+      "name": "ホーチミン市",
+      "kind": "place",
+      "source": "https://image.vietnam.travel/things-to-do/eating-local-hcmc"
+    }
+  ],
+  "travel-ye": [
+    {
+      "name": "ソコトラ諸島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1263/"
+    },
+    {
+      "name": "マリブ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1700/"
+    },
+    {
+      "name": "サナア",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/song-of-sana-a-00077"
+    },
+    {
+      "name": "シバーム",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/192/"
+    },
+    {
+      "name": "ハラズ山地",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1722/"
+    },
+    {
+      "name": "ザビード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/611/"
+    },
+    {
+      "name": "アルマカ",
+      "kind": "place",
+      "source": "https://www.fao.org/one-country-one-priority-product/near-east-and-north-africa/yemen/en"
+    },
+    {
+      "name": "ジブラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6863/"
+    },
+    {
+      "name": "アルワ",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/tentativelists/6863/"
+    },
+    {
+      "name": "ハドラマウト地方",
+      "kind": "place",
+      "source": "https://www.fao.org/4/Mc937e/Mc937e.pdf"
+    },
+    {
+      "name": "シャブワ地方",
+      "kind": "place",
+      "source": "https://www.fao.org/4/Mc937e/Mc937e.pdf"
+    }
+  ]
+}

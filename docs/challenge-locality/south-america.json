@@ -1,0 +1,549 @@
+{
+  "travel-uy": [
+    {
+      "name": "モンテビデオ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/candombe-and-its-socio-cultural-space-a-community-practice-00182"
+    },
+    {
+      "name": "コロニアデルサクラメント",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/747/"
+    },
+    {
+      "name": "フライベントス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1464/"
+    },
+    {
+      "name": "ロチャ湖",
+      "kind": "place",
+      "source": "https://www.ambiente.gub.uy/oan/snap/laguna-de-rocha/"
+    },
+    {
+      "name": "ラプラタ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/747/"
+    }
+  ],
+  "travel-py": [
+    {
+      "name": "アスンシオン",
+      "kind": "place",
+      "source": "https://www.ine.gov.py/noticias/2538/25-de-agosto-dia-del-idioma-guarani-namombarete-nane-ne-guarani-nane-rembiapope-ha-nane-rekove-pukukue"
+    },
+    {
+      "name": "ピリベブイ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/news/paraguay-to-host-the-19th-session-of-the-committee-13511"
+    },
+    {
+      "name": "イタウグア",
+      "kind": "place",
+      "source": "https://cultura.gov.py/2019/07/snc-entrega-a-intendente-de-itaugua-declaracion-de-patrimonio-nacional-cultural-inmaterial-del-nanduti/"
+    },
+    {
+      "name": "トリニダード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/648/"
+    },
+    {
+      "name": "ヘススデタバランゲ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/648/"
+    },
+    {
+      "name": "パンタナール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6281/"
+    },
+    {
+      "name": "エウセビオアジャラ",
+      "kind": "place",
+      "source": "https://senatur.gov.py/wp-content/uploads/2022/12/folleto_turismo_gastronomico.pdf"
+    },
+    {
+      "name": "ホセアスンシオンフローレス",
+      "kind": "person",
+      "source": "https://cultura.gov.py/2025/09/guarania-sonido-del-alma-paraguaya/"
+    }
+  ],
+  "travel-sr": [
+    {
+      "name": "パラマリボ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/940/"
+    },
+    {
+      "name": "コッペナメ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1017.pdf"
+    },
+    {
+      "name": "フォルツベルク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/uploads/nominations/1017.pdf"
+    },
+    {
+      "name": "スリナム川",
+      "kind": "place",
+      "source": "https://festival.si.edu/past-program/1992/creativity-and-resistance-maroon-culture-in-the-americas"
+    },
+    {
+      "name": "ヨーデンサバンネ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1680/"
+    },
+    {
+      "name": "ニッケリー",
+      "kind": "place",
+      "source": "https://gov.sr/wp-content/uploads/2022/11/Telesur-Jaarrekening-2016.pdf"
+    }
+  ],
+  "travel-gy": [
+    {
+      "name": "カイエトゥール滝",
+      "kind": "place",
+      "source": "https://guyanatourism.com/kaieteur-falls/"
+    },
+    {
+      "name": "ポタロ川",
+      "kind": "place",
+      "source": "https://guyanatourism.com/kaieteur-falls/"
+    },
+    {
+      "name": "ルプヌニ",
+      "kind": "place",
+      "source": "https://agriculture.gov.gy/2023/05/08/region-nine-farmers-receive-cassava-planting-materials/"
+    },
+    {
+      "name": "ジョージタウン",
+      "kind": "place",
+      "source": "https://ntg.gov.gy/monument/st-georges-cathedral/"
+    },
+    {
+      "name": "ドッグポイント",
+      "kind": "place",
+      "source": "https://dpi.gov.gy/aunty-carla-a-successful-entrepreneur-who-made-it-through-persistence-faith/"
+    },
+    {
+      "name": "バルティカ",
+      "kind": "place",
+      "source": "https://dpi.gov.gy/aunty-carla-a-successful-entrepreneur-who-made-it-through-persistence-faith/"
+    },
+    {
+      "name": "シェルビーチ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/275/"
+    },
+    {
+      "name": "サンドクリーク",
+      "kind": "place",
+      "source": "https://dpi.gov.gy/president-ali-commits-to-reviving-traditional-handicraft-industry-in-rupununi/"
+    },
+    {
+      "name": "レワ",
+      "kind": "place",
+      "source": "https://guyanatourism.com/conservation/"
+    },
+    {
+      "name": "パリクワラナウ",
+      "kind": "place",
+      "source": "https://dpi.gov.gy/thumbs-up-for-min-trotman/"
+    },
+    {
+      "name": "クワイマッタ",
+      "kind": "place",
+      "source": "https://dpi.gov.gy/5bs-coming-to-kwaimatta/"
+    }
+  ],
+  "travel-bo": [
+    {
+      "name": "ウユニ塩原",
+      "kind": "place",
+      "source": "https://earthobservatory.nasa.gov/images/149502/a-salt-bath-in-bolivia"
+    },
+    {
+      "name": "コイパサ塩原",
+      "kind": "place",
+      "source": "https://www.fao.org/4/aq287e/aq287e.pdf"
+    },
+    {
+      "name": "チチカカ湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/567/"
+    },
+    {
+      "name": "ティワナク",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/567/"
+    },
+    {
+      "name": "ポトシ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/420/"
+    },
+    {
+      "name": "ノエルケンプメルカード国立公園",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/967/"
+    },
+    {
+      "name": "コルチャケー",
+      "kind": "place",
+      "source": "https://www.fao.org/bolivia/noticias/detail-events/es/c/286397/"
+    },
+    {
+      "name": "ラパス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/es/BSP/-00299"
+    },
+    {
+      "name": "オルロ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/es/BSP/-00299"
+    }
+  ],
+  "travel-pe": [
+    {
+      "name": "マチュピチュ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/274/"
+    },
+    {
+      "name": "ナスカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/700/"
+    },
+    {
+      "name": "ピサック",
+      "kind": "place",
+      "source": "https://www.fao.org/plant-treaty/news/news-detail/International-Treaty-celebrates-International-Potato-Day-in-Potato-Park/en"
+    },
+    {
+      "name": "アプリマク川",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/knowledge-practices-and-rituals-associated-with-the-annual-renewal-of-the-q-eswachaka-bridge-00594"
+    },
+    {
+      "name": "ケスワチャカ橋",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/knowledge-practices-and-rituals-associated-with-the-annual-renewal-of-the-q-eswachaka-bridge-00594",
+      "aliases": [
+        "ケスワチャカ"
+      ]
+    },
+    {
+      "name": "タキーレ島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/el-arte-textil-de-taquile-00166"
+    },
+    {
+      "name": "チチカカ湖",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/el-arte-textil-de-taquile-00166"
+    },
+    {
+      "name": "チャンキージョ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1624/"
+    },
+    {
+      "name": "ピウラ",
+      "kind": "place",
+      "source": "https://cdn.www.gob.pe/uploads/document/file/7670278/6497886-libro-el-ceviche-peruano.pdf?v=1742425484"
+    },
+    {
+      "name": "チャンチャン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/366/"
+    },
+    {
+      "name": "カラル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1269/"
+    },
+    {
+      "name": "スーペ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1269/"
+    }
+  ],
+  "travel-ar": [
+    {
+      "name": "エントレリオス州",
+      "kind": "place",
+      "source": "https://www.argentina.gob.ar/cultura/manifestaciones-del-patrimonio-cultural-inmaterial/entre-rios/mate"
+    },
+    {
+      "name": "ラプラタ川",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/tango-00258"
+    },
+    {
+      "name": "イグアス",
+      "kind": "place",
+      "source": "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu/ficha-del-area-protegida"
+    },
+    {
+      "name": "ペリトモレノ氷河",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/145"
+    },
+    {
+      "name": "パタゴニア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/145"
+    },
+    {
+      "name": "ウマワカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1116/"
+    },
+    {
+      "name": "ブエノスアイレス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/filete-porteno-in-buenos-aires-a-traditional-painting-technique-01069"
+    },
+    {
+      "name": "ミシオネス",
+      "kind": "place",
+      "source": "https://www.argentina.gob.ar/node/213295"
+    }
+  ],
+  "travel-br": [
+    {
+      "name": "マナウス",
+      "kind": "place",
+      "source": "https://portaldoprofessor.mec.gov.br/storage/recursos/10958/EncontroDasAguas/Encontro_das_aguas.html"
+    },
+    {
+      "name": "レコンカヴォ地方",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/samba-de-roda-from-the-reconcavo-of-bahia-00101"
+    },
+    {
+      "name": "ブラジリア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/445/"
+    },
+    {
+      "name": "イグアス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/355/"
+    },
+    {
+      "name": "リオデジャネイロ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1100/"
+    },
+    {
+      "name": "ティジュカ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1100/"
+    },
+    {
+      "name": "プルス川",
+      "kind": "place",
+      "source": "https://www.gov.br/funai/pt-br/assuntos/noticias/2022-02/agricultura-a-importancia-da-cultura-da-mandioca-para-os-indigenas-apurina"
+    },
+    {
+      "name": "サルバドール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/309/"
+    },
+    {
+      "name": "サンガブリエルダカショエイラ",
+      "kind": "place",
+      "source": "https://www.gov.br/funai/pt-br/assuntos/noticias/2017/instituto-federal-do-amazonas-inova-ao-adotar-lingua-indigena"
+    },
+    {
+      "name": "ベレン",
+      "kind": "place",
+      "source": "https://www.gov.br/museugoeldi/pt-br/arquivos/noticias/ver-o-peso-chega-aos-390-anos-inspirando-cada-vez-mais-a-ciencia-feita-na-amazonia"
+    },
+    {
+      "name": "ヴェルオペーゾ市場",
+      "kind": "place",
+      "source": "https://www.gov.br/museugoeldi/pt-br/arquivos/noticias/ver-o-peso-chega-aos-390-anos-inspirando-cada-vez-mais-a-ciencia-feita-na-amazonia"
+    },
+    {
+      "name": "オウロプレト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/124/"
+    }
+  ],
+  "travel-cl": [
+    {
+      "name": "チロエ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/971/"
+    },
+    {
+      "name": "ラパヌイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/715/"
+    },
+    {
+      "name": "キンチャマリ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/USL/quinchamali-and-santa-cruz-de-cuca-pottery-01847"
+    },
+    {
+      "name": "マリクンガ塩原",
+      "kind": "place",
+      "source": "https://www.conaf.cl/monitoreo-de-conaf-confirma-sobre-1-500-flamencos-altoandinos-en-salar-de-maricunga/"
+    },
+    {
+      "name": "アルトスデペメウエ",
+      "kind": "place",
+      "source": "https://www.conaf.cl/parque_nacionales/reserva-nacional-altos-de-pemehue/"
+    },
+    {
+      "name": "バルパライソ地方",
+      "kind": "place",
+      "source": "https://www.patrimonioinmaterial.gob.cl/noticias/infografia-bailes-chinos-region-de-valparaiso"
+    }
+  ],
+  "travel-co": [
+    {
+      "name": "キンディオ県",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1121/"
+    },
+    {
+      "name": "グアピ",
+      "kind": "place",
+      "source": "https://bancodecontenidos.mincultura.gov.co/FichaDocumental?id=10290"
+    },
+    {
+      "name": "バランキージャ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/carnival-of-barranquilla-00051"
+    },
+    {
+      "name": "サンアグスティン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/744/"
+    },
+    {
+      "name": "タイロナ",
+      "kind": "place",
+      "source": "https://old.parquesnacionales.gov.co/portal/es/ecoturismo/parques/region-caribe/parque-nacional-natural-tayrona/ecosistemas/"
+    },
+    {
+      "name": "トゥチン",
+      "kind": "place",
+      "source": "https://artesaniasdecolombia.com.co/Documentos/Contenido/19369_memorias_caminos_entre_cambio_y_la_permanencia_2015.pdf"
+    }
+  ],
+  "travel-ec": [
+    {
+      "name": "ガラパゴス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1/"
+    },
+    {
+      "name": "キト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/2/"
+    },
+    {
+      "name": "ピレ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-weaving-of-the-ecuadorian-toquilla-straw-hat-00729"
+    },
+    {
+      "name": "ピチンチャ",
+      "kind": "place",
+      "source": "https://ecuador.travel/ecuadorian-andean-food-1-part/"
+    },
+    {
+      "name": "フリオハラミージョ",
+      "kind": "person",
+      "source": "https://www.guayaquil.gob.ec/jovenes-estudiantes-escuela-pasillo-rendiran-tributo-inmortal-julio-jaramillo-cumplirse-anos-muerte/"
+    },
+    {
+      "name": "グアヤキル",
+      "kind": "place",
+      "source": "https://guayaquil.gob.ec/museo-municipal-recordo-tercer-aniversario-declaratoria-pasillo-patrimonio-cultural-humanidad/"
+    },
+    {
+      "name": "イサベラ島",
+      "kind": "place",
+      "source": "https://galapagos.gob.ec/estudio-cientifico-revela-como-el-volcan-sierra-negra-elevo-su-caldera-6-5-metros-para-alojar-magma-en-su-interior/"
+    },
+    {
+      "name": "シエラネグラ",
+      "kind": "place",
+      "source": "https://galapagos.gob.ec/estudio-cientifico-revela-como-el-volcan-sierra-negra-elevo-su-caldera-6-5-metros-para-alojar-magma-en-su-interior/"
+    },
+    {
+      "name": "サンガイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/260/"
+    },
+    {
+      "name": "インガピルカ",
+      "kind": "place",
+      "source": "https://www.patrimoniocultural.gob.ec/complejo-arqueologico-ingapirca/"
+    },
+    {
+      "name": "コタカチ",
+      "kind": "place",
+      "source": "https://www.fao.org/newsroom/story/secrets-of-the-andean-chakras/en"
+    },
+    {
+      "name": "ナポ",
+      "kind": "place",
+      "source": "https://www.fao.org/giahs/around-the-world/detail/ecuador-amazonia/es"
+    }
+  ],
+  "travel-ve": [
+    {
+      "name": "カナイマ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/701/"
+    },
+    {
+      "name": "アウヤンテプイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/198742"
+    },
+    {
+      "name": "エンジェル滝",
+      "kind": "place",
+      "source": "https://whc.unesco.org/document/154052"
+    },
+    {
+      "name": "コロ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/658/"
+    },
+    {
+      "name": "リャノス平原",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/34030.pdf"
+    },
+    {
+      "name": "グアレナス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/la-parranda-de-san-pedro-of-guarenas-and-guatire-00907"
+    },
+    {
+      "name": "グアティレ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/la-parranda-de-san-pedro-of-guarenas-and-guatire-00907"
+    },
+    {
+      "name": "オリノコ川",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/mapoyo-oral-tradition-and-its-symbolic-reference-points-within-their-ancestral-territory-00983"
+    },
+    {
+      "name": "アグアサイ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-knowledge-and-technologies-relating-to-the-growing-and-processing-of-the-curagua-01094"
+    }
+  ]
+}

@@ -1,0 +1,1173 @@
+{
+  "travel-ag": [
+    {
+      "name": "イングリッシュハーバー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1499/"
+    },
+    {
+      "name": "セントジョンズ",
+      "kind": "place",
+      "source": "https://www.visitantiguabarbuda.com/wp-content/uploads/ANU-2020-ITA-ING.pdf"
+    },
+    {
+      "name": "ダービー洞窟",
+      "kind": "place",
+      "source": "https://www.visitantiguabarbuda.com/wp-content/uploads/2024/11/ABTA-Tours-and-Attraction-Guide-2.pdf"
+    },
+    {
+      "name": "コドリントン潟",
+      "kind": "place",
+      "source": "https://www.visitantiguabarbuda.com/things-to-do/frigate-bird-sanctuary-3/"
+    },
+    {
+      "name": "シャーリーハイツ",
+      "kind": "place",
+      "source": "https://www.nationalparksantigua.com/tours/shirley-heights/"
+    },
+    {
+      "name": "トゥーフット湾",
+      "kind": "place",
+      "source": "https://www.visitantiguabarbuda.com/things-to-do/barbuda-must-see-attractions/"
+    },
+    {
+      "name": "ケイズベイ",
+      "kind": "place",
+      "source": "https://www.visitantiguabarbuda.com/things-to-do/green-initiatives/"
+    }
+  ],
+  "travel-bs": [
+    {
+      "name": "ナッソー",
+      "kind": "place",
+      "source": "https://www.bahamas.com/activity/junkanoo/home.html"
+    },
+    {
+      "name": "アンドロス島",
+      "kind": "place",
+      "source": "https://bnt.bs/explore/andros/blue-holes-national-park/"
+    },
+    {
+      "name": "ポッターズケイ",
+      "kind": "place",
+      "source": "https://www.bahamas.com/experiences/potters-cay-nassau"
+    },
+    {
+      "name": "キャット島",
+      "kind": "place",
+      "source": "https://www.bahamas.com/cat-island/history"
+    },
+    {
+      "name": "モリアハーバーケイ",
+      "kind": "place",
+      "source": "https://bnt.bs/storage/2023/08/Moriah-Harbour-National-Park-GMP.pdf"
+    },
+    {
+      "name": "エルーセラ島",
+      "kind": "place",
+      "source": "https://www.bahamas.com/events/pineapple-festival"
+    },
+    {
+      "name": "アルヴァーニア山",
+      "kind": "place",
+      "source": "https://www.bahamas.com/plan-your-trip/things-to-do/the-hermitage-on-mt-alvernia"
+    }
+  ],
+  "travel-bb": [
+    {
+      "name": "ブリッジタウン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1376/"
+    },
+    {
+      "name": "ホールタウン",
+      "kind": "place",
+      "source": "https://www.visitbarbados.org/de/shopping-in-the-chattel-village"
+    },
+    {
+      "name": "オイスティンズ",
+      "kind": "place",
+      "source": "https://www.visitbarbados.org/whats-in-a-town-oistins"
+    },
+    {
+      "name": "ロックホール",
+      "kind": "place",
+      "source": "https://www.visitbarbados.org/things-to-do/parishes/saint-thomas"
+    },
+    {
+      "name": "モーガンルイス風車",
+      "kind": "place",
+      "source": "https://www.visitbarbados.org/morgan-lewis-sugar-mill"
+    },
+    {
+      "name": "ハリソン洞窟",
+      "kind": "place",
+      "source": "https://www.visitbarbados.org/things-to-do/parishes/saint-thomas"
+    }
+  ],
+  "travel-bz": [
+    {
+      "name": "ハーフムーンケイ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/764/"
+    },
+    {
+      "name": "カラコル",
+      "kind": "place",
+      "source": "https://www.travelbelize.org/attraction/caracol/"
+    },
+    {
+      "name": "ダングリガ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en-state/belize-BZ?info=periodic-reporting"
+    },
+    {
+      "name": "ゲイルズポイント",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/christmas-bram-and-sambai-of-gales-point-manatee-belize-02298"
+    },
+    {
+      "name": "トレド地方",
+      "kind": "place",
+      "source": "https://www.travelbelize.org/blog/why-belize-makes-the-best-chocolate/"
+    },
+    {
+      "name": "コックスコーム盆地",
+      "kind": "place",
+      "source": "https://www.travelbelize.org/attraction/cockscomb-basin-wildlife-sanctuary/"
+    },
+    {
+      "name": "グレートブルーホール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/activities/1298"
+    },
+    {
+      "name": "アクトゥントゥニチルムクナル洞窟",
+      "kind": "place",
+      "source": "https://www.travelbelize.org/attraction/actun-tunichil-muknal-atm/"
+    },
+    {
+      "name": "シュナントゥニッチ",
+      "kind": "place",
+      "source": "https://www.travelbelize.org/attraction/xunantunich/"
+    }
+  ],
+  "travel-ca": [
+    {
+      "name": "モンサンティレール",
+      "kind": "place",
+      "source": "https://parks.canada.ca/culture/designation/evenement-event/erable-maple"
+    },
+    {
+      "name": "バンフ",
+      "kind": "place",
+      "source": "https://parks.canada.ca/pn-np/ab/banff/nature/conservation/transport/tch-rtc/passages-crossings"
+    },
+    {
+      "name": "クーチブグアク",
+      "kind": "place",
+      "source": "https://parks.canada.ca/pn-np/nb/kouchibouguac/info/gouvernance-governance/tran"
+    },
+    {
+      "name": "イエローナイフ",
+      "kind": "place",
+      "source": "https://www.asc-csa.gc.ca/eng/astronomy/northern-lights/auroramax-observatory.asp"
+    },
+    {
+      "name": "ランスオメドー",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/4/"
+    },
+    {
+      "name": "ニューファンドランド島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/4/"
+    },
+    {
+      "name": "ケンブリッジベイ",
+      "kind": "place",
+      "source": "https://www.canada.ca/en/women-gender-equality/commemorations-celebrations/women-impact/arts/tanya-tagaq.html"
+    },
+    {
+      "name": "アマーストポイント",
+      "kind": "place",
+      "source": "https://www.canada.ca/en/environment-climate-change/services/migratory-bird-sanctuaries/locations/amherst-point.html"
+    },
+    {
+      "name": "ヘッドスマッシュトイン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/158/"
+    },
+    {
+      "name": "ケベック",
+      "kind": "place",
+      "source": "https://parks.canada.ca/culture/designation/lieu-site/fortifications"
+    },
+    {
+      "name": "ヨーホー",
+      "kind": "place",
+      "source": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess"
+    },
+    {
+      "name": "バージェス頁岩",
+      "kind": "place",
+      "source": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess"
+    }
+  ],
+  "travel-cr": [
+    {
+      "name": "リモン州",
+      "kind": "place",
+      "source": "https://www.visitcostarica.com/press/press-releases/culinary/culinary-adventure"
+    },
+    {
+      "name": "サルチ",
+      "kind": "place",
+      "source": "https://www.visitcostarica.com/blog/its-not-just-jungle-out-there-flip-side-costa-rica"
+    },
+    {
+      "name": "プンタレナス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/oxherding-and-oxcart-traditions-in-costa-rica-00103"
+    },
+    {
+      "name": "ディキス地方",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1453/"
+    },
+    {
+      "name": "トルトゥゲーロ",
+      "kind": "place",
+      "source": "https://www.sinac.go.cr/EN-US/ac/acto/pnt/Pages/default.aspx"
+    },
+    {
+      "name": "グアナカステ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/928/"
+    },
+    {
+      "name": "サンビセンテ",
+      "kind": "place",
+      "source": "https://www.visitcostarica.com/where-to-go/northern-plains/cultural-manifestation-in-northern-plains"
+    },
+    {
+      "name": "ニコヤ",
+      "kind": "place",
+      "source": "https://www.visitcostarica.com/where-to-go/northern-plains/cultural-manifestation-in-northern-plains"
+    },
+    {
+      "name": "ココ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/820/"
+    },
+    {
+      "name": "アレナル火山",
+      "kind": "place",
+      "source": "https://www.visitcostarica.com/faq/html/attractions/arenal-volcano-la-fortuna.html"
+    }
+  ],
+  "travel-cu": [
+    {
+      "name": "ハバナ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/204/"
+    },
+    {
+      "name": "ビニャーレス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/840/"
+    },
+    {
+      "name": "サンティアゴデクーバ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/es/noticias/la-salvaguardia-del-patrimonio-cultural-inmaterial-se-fortalece-en-el-oriente-cubana-00078"
+    },
+    {
+      "name": "ピナールデルリオ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/34012.pdf"
+    },
+    {
+      "name": "トリニダード",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/460/"
+    },
+    {
+      "name": "アレハンドロデフンボルト",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/839/"
+    },
+    {
+      "name": "シエンフエゴス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1202/"
+    },
+    {
+      "name": "シエラマエストラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1008/"
+    },
+    {
+      "name": "レメディオス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/festivity-of-las-parrandas-in-the-centre-of-cuba-01405"
+    }
+  ],
+  "travel-dm": [
+    {
+      "name": "モーントロワピトン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/814/"
+    },
+    {
+      "name": "カリナゴ自治区",
+      "kind": "place",
+      "source": "https://legacy.discoverdominica.com/en/places/67/kalinago-territory"
+    },
+    {
+      "name": "モーンディアブロタン",
+      "kind": "place",
+      "source": "https://legacy.discoverdominica.com/en/lists/32/birding"
+    },
+    {
+      "name": "ロゾー",
+      "kind": "place",
+      "source": "https://legacy.discoverdominica.com/en/places/77/roseau"
+    },
+    {
+      "name": "ボイリング湖",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/814/"
+    },
+    {
+      "name": "シャーリー砦",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6020/"
+    }
+  ],
+  "travel-do": [
+    {
+      "name": "シバオ地方",
+      "kind": "place",
+      "source": "https://www.godominicanrepublic.com/things-to-do/santiago-nightlife"
+    },
+    {
+      "name": "サンティアゴ",
+      "kind": "place",
+      "source": "https://www.godominicanrepublic.com/destinations/santiago-de-los-caballeros"
+    },
+    {
+      "name": "サントドミンゴ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/526/"
+    },
+    {
+      "name": "オサマ川",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/526/"
+    },
+    {
+      "name": "ロストレスオホス",
+      "kind": "place",
+      "source": "https://www.godominicanrepublic.com/things-to-do/parque-nacional-los-tres-ojos"
+    },
+    {
+      "name": "サマナ湾",
+      "kind": "place",
+      "source": "https://www.godominicanrepublic.com/things-to-do/marine-mammal-sanctuary"
+    },
+    {
+      "name": "サマナ地方",
+      "kind": "place",
+      "source": "https://www.godominicanrepublic.com/things-to-do/gastronomy-in-samana"
+    },
+    {
+      "name": "ラステレナス",
+      "kind": "place",
+      "source": "https://www.godominicanrepublic.com/things-to-do/gastronomy-in-samana"
+    },
+    {
+      "name": "ビジャメジャ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/cultural-space-of-the-brotherhood-of-the-holy-spirit-of-the-congos-of-villa-mella-00006"
+    },
+    {
+      "name": "ハラグア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6290/"
+    },
+    {
+      "name": "ロスアイティセス",
+      "kind": "place",
+      "source": "https://es.godominicanrepublic.com/que-hacer/parque-nacional-los-haitises"
+    },
+    {
+      "name": "モンシオン",
+      "kind": "place",
+      "source": "https://presidencia.gob.do/noticias/unesco-reconoce-la-elaboracion-del-casabe-como-patrimonio-cultural-inmaterial-de-la"
+    }
+  ],
+  "travel-sv": [
+    {
+      "name": "オロクイルタ",
+      "kind": "place",
+      "source": "https://elsalvador.travel/ruta-gastronomica/ruta-de-la-pupusa/"
+    },
+    {
+      "name": "ホヤデセレン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/675/"
+    },
+    {
+      "name": "スチトト",
+      "kind": "place",
+      "source": "https://elsalvador.travel/article/cultura-y-color-festival-del-anil-en-suchitoto/"
+    },
+    {
+      "name": "アパステペケ",
+      "kind": "place",
+      "source": "https://elsalvador.travel/esp/en/parque-recreativo-laguna-de-apastepeque/"
+    },
+    {
+      "name": "イロバスコ",
+      "kind": "place",
+      "source": "https://www.cultura.gob.sv/los-nacimientos-de-ilobasco-tradicion-en-barro/"
+    },
+    {
+      "name": "ジキリスコ湾",
+      "kind": "place",
+      "source": "https://elsalvador.travel/esp/destination/bahia-de-jiquilisco/"
+    },
+    {
+      "name": "アタコ",
+      "kind": "place",
+      "source": "https://www.elsalvador.travel/experience/beneficio-el-carmen/"
+    },
+    {
+      "name": "イサルコ",
+      "kind": "place",
+      "source": "https://www.cultura.gob.sv/de-la-musica-de-cofradias-se-hablo-en-maquilishuat-bajo-la-luna/"
+    },
+    {
+      "name": "パンチマルコ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/decisions/20.COM/7.B.17"
+    },
+    {
+      "name": "サントドミンゴデグスマン",
+      "kind": "place",
+      "source": "https://www.cultura.gob.sv/witzapan-conmemoro-el-dia-de-la-lengua-nahuat/"
+    }
+  ],
+  "travel-gd": [
+    {
+      "name": "モリネール湾",
+      "kind": "place",
+      "source": "https://www.puregrenada.com/underwatersculpturepark/"
+    },
+    {
+      "name": "カリャク島",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-wooden-boatbuilding-in-carriacou-and-petite-martinique-01893"
+    },
+    {
+      "name": "プティトマルティニーク",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/traditional-wooden-boatbuilding-in-carriacou-and-petite-martinique-01893"
+    },
+    {
+      "name": "グヤーブ",
+      "kind": "place",
+      "source": "https://www.puregrenada.com/gouyave-nutmeg-processing-station/"
+    },
+    {
+      "name": "グランエタン湖",
+      "kind": "place",
+      "source": "https://www.puregrenada.com/grand-etang-national-park-forest-reserve/"
+    },
+    {
+      "name": "ヒルズボロ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/57494-EN.pdf?t=1669130753"
+    },
+    {
+      "name": "セントパトリック地区",
+      "kind": "place",
+      "source": "https://www.puregrenada.com/belmont-estate/"
+    },
+    {
+      "name": "フレデリック砦",
+      "kind": "place",
+      "source": "https://www.puregrenada.com/fort-frederick/"
+    },
+    {
+      "name": "ジョージ砦",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1926/"
+    },
+    {
+      "name": "セントジョージ港",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/1926/"
+    }
+  ],
+  "travel-gt": [
+    {
+      "name": "ティカル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/64/"
+    },
+    {
+      "name": "アンティグアグアテマラ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/65/"
+    },
+    {
+      "name": "タカリクアバフ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1663/"
+    },
+    {
+      "name": "ラビナル",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/rabinal-achi-dance-drama-tradition-00144"
+    },
+    {
+      "name": "キリグア",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/149/"
+    },
+    {
+      "name": "アティトラン湖",
+      "kind": "place",
+      "source": "https://biblioteca.inguat.gob.gt/Digital/Atitlan%20%26%20Chichicastenango.pdf"
+    },
+    {
+      "name": "スンパンゴ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/technique-of-making-the-giant-kites-of-santiago-sacatepequez-and-sumpango-guatemala-01991"
+    },
+    {
+      "name": "コスタクカ",
+      "kind": "place",
+      "source": "https://inguat.gob.gt/en/descargas-inguat-guatemala/46-guias-turisticas.html?download=1152%3Aguia-turistica-de-quetzaltenango-2026&start=20"
+    },
+    {
+      "name": "サンフアンララグーナ",
+      "kind": "place",
+      "source": "https://inguat.gob.gt/images/Documentos/MDF%202025.pdf"
+    }
+  ],
+  "travel-ht": [
+    {
+      "name": "シタデルアンリ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/180/"
+    },
+    {
+      "name": "ジャンジャックデサリーヌ",
+      "kind": "person",
+      "source": "https://whc.unesco.org/en/list/180/"
+    },
+    {
+      "name": "ノアイユ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/assistances/supporting-the-community-of-artists-and-artisans-of-the-village-of-noailles-to-safeguard-the-intangible-cultural-heritage-of-metal-cutting-in-the-context-of-the-security-crisis-and-for-resilience-in-haiti-02049"
+    },
+    {
+      "name": "ネムールジャンバティスト",
+      "kind": "person",
+      "source": "https://communication.gouv.ht/in/invitation-a-la-presse/"
+    },
+    {
+      "name": "ジャクメル",
+      "kind": "place",
+      "source": "https://www.unesco.org/fr/creative-cities/jacmel"
+    },
+    {
+      "name": "フランケティエンヌ",
+      "kind": "person",
+      "source": "https://www.unesco.org/en/articles/franketienne-1936-2025-tireless-defender-haitian-culture-and-unesco-artist-peace"
+    },
+    {
+      "name": "マトゥー山地",
+      "kind": "place",
+      "source": "https://whc.unesco.org/fr/listesindicatives/6769/"
+    },
+    {
+      "name": "ラオット",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/la-hotte"
+    },
+    {
+      "name": "サンスーシ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/180/"
+    }
+  ],
+  "travel-hn": [
+    {
+      "name": "コパン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/129/"
+    },
+    {
+      "name": "サンボクリーク",
+      "kind": "place",
+      "source": "https://www.honduras.travel/en/beaches.php"
+    },
+    {
+      "name": "リオプラタノ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/196/"
+    },
+    {
+      "name": "フォンセカ湾",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/206/"
+    },
+    {
+      "name": "コマヤグア",
+      "kind": "place",
+      "source": "https://www.honduras.travel/en/gastronomy-and-culture.php"
+    },
+    {
+      "name": "テグシガルパ",
+      "kind": "place",
+      "source": "https://www.honduras.travel/en/gastronomy-and-culture.php"
+    },
+    {
+      "name": "チョルテカ川",
+      "kind": "place",
+      "source": "https://www.honduras.travel/en/gastronomy-and-culture.php"
+    }
+  ],
+  "travel-jm": [
+    {
+      "name": "キングストン",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/creative-cities/kingston"
+    },
+    {
+      "name": "ブルー山脈",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1356/"
+    },
+    {
+      "name": "ジョンクロウ山脈",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1356/"
+    },
+    {
+      "name": "ムーアタウン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/maroon-heritage-of-moore-town-00053"
+    },
+    {
+      "name": "ポートロイヤル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1595/"
+    },
+    {
+      "name": "ボストン",
+      "kind": "place",
+      "source": "https://www.visitjamaica.com/listing/boston/515/"
+    },
+    {
+      "name": "リオグランデ川",
+      "kind": "place",
+      "source": "https://www.visitjamaica.com/experiences/natural-wonders/waterfalls-rivers/rio-grande-jamaica/"
+    },
+    {
+      "name": "コックピット地方",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/6822/"
+    }
+  ],
+  "travel-mx": [
+    {
+      "name": "ミチョアカン",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/rl/traditional-mexican-cuisine-ancestral-ongoing-community-culture-the-milpa-system-00400"
+    },
+    {
+      "name": "ソチミルコ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/412/"
+    },
+    {
+      "name": "ハニツィオ島",
+      "kind": "place",
+      "source": "https://lugares.inah.gob.mx/es/node/4803"
+    },
+    {
+      "name": "パツクアロ湖",
+      "kind": "place",
+      "source": "https://lugares.inah.gob.mx/es/node/4803"
+    },
+    {
+      "name": "テオティワカン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/414/"
+    },
+    {
+      "name": "コクラ",
+      "kind": "place",
+      "source": "https://patrimoniomundialmexico.inah.gob.mx/uploads/pdf_publicaciones/2714310095.pdf"
+    },
+    {
+      "name": "ハリスコ州",
+      "kind": "place",
+      "source": "https://lugares.inah.gob.mx/es/node/6400"
+    },
+    {
+      "name": "チチェンイツァ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/483/"
+    },
+    {
+      "name": "ユカタン半島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/483/"
+    },
+    {
+      "name": "モンテアルバン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/415/"
+    },
+    {
+      "name": "テノチティトラン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/412/"
+    }
+  ],
+  "travel-ni": [
+    {
+      "name": "オメテペ島",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/ometepe-island"
+    },
+    {
+      "name": "マデラス火山",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/ometepe-island"
+    },
+    {
+      "name": "コンセプシオン火山",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/mab/ometepe-island"
+    },
+    {
+      "name": "レオンビエホ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/613/"
+    },
+    {
+      "name": "モモトンボ火山",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/613/"
+    },
+    {
+      "name": "ディリアンバ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/RL/el-gueguense-00111"
+    },
+    {
+      "name": "レオン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1236/"
+    },
+    {
+      "name": "ラグナデペルラス",
+      "kind": "place",
+      "source": "https://www.mapanicaragua.com/municipio-de-laguna-de-perlas/"
+    },
+    {
+      "name": "ブルーフィールズ",
+      "kind": "place",
+      "source": "https://www.mapanicaragua.com/municipio-de-bluefields/"
+    },
+    {
+      "name": "オリノコ",
+      "kind": "place",
+      "source": "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/10009.pdf"
+    },
+    {
+      "name": "ボサワス",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/links/mayangna"
+    }
+  ],
+  "travel-pa": [
+    {
+      "name": "ガトゥン湖",
+      "kind": "place",
+      "source": "https://pancanal.com/en/history-of-the-panama-canal/"
+    },
+    {
+      "name": "ガトゥン水門",
+      "kind": "place",
+      "source": "https://pancanal.com/preguntas-frecuentes/"
+    },
+    {
+      "name": "ラピンタダ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/34975.pdf"
+    },
+    {
+      "name": "パナマビエホ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5970/"
+    },
+    {
+      "name": "コイバ島",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1138/"
+    },
+    {
+      "name": "ポルトベロ",
+      "kind": "place",
+      "source": "https://ich.unesco.org/es/10b-lista-representativa-01013?call=slideshow&id=01383&include=slideshow_inc.php&mode=scroll"
+    },
+    {
+      "name": "コロン県",
+      "kind": "place",
+      "source": "https://ich.unesco.org/en/decisions/13.COM/10.B.28"
+    },
+    {
+      "name": "ダリエン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/159/"
+    },
+    {
+      "name": "ラビジャデロスサントス",
+      "kind": "place",
+      "source": "https://ich.unesco.org/doc/src/45911.pdf"
+    },
+    {
+      "name": "グナヤラ",
+      "kind": "place",
+      "source": "https://americanindian.si.edu/collections-search/object/NMAI_271032"
+    }
+  ],
+  "travel-kn": [
+    {
+      "name": "リアムイガ山",
+      "kind": "place",
+      "source": "https://www.gov.kn/wp-content/uploads/2024/05/St-Kitts-Nevis-Goals-VNR-Report-2023-Final-1.pdf"
+    },
+    {
+      "name": "ブラックロックス",
+      "kind": "place",
+      "source": "https://www.gov.kn/in-skn-10-fun-awe-inspiring-activities/"
+    },
+    {
+      "name": "ベルビュー",
+      "kind": "place",
+      "source": "https://www.gov.kn/in-skn-10-fun-awe-inspiring-activities/"
+    },
+    {
+      "name": "ブリムストーンヒル",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/910/"
+    },
+    {
+      "name": "バセテール",
+      "kind": "place",
+      "source": "https://www.gov.kn/in-skn-visit-basseterre-st-kitts-capital/"
+    },
+    {
+      "name": "インディペンデンス広場",
+      "kind": "place",
+      "source": "https://www.culture.gov.kn/wp-content/uploads/2019/09/2Heritage-Matters-julysept2019.pdf"
+    },
+    {
+      "name": "セントメアリー",
+      "kind": "place",
+      "source": "https://www.unesco.org/en/articles/accelerating-ecological-restoration-st-kitts-and-nevis"
+    },
+    {
+      "name": "ニューリバー農園",
+      "kind": "place",
+      "source": "https://www.nevisisland.com/things-to-do/activities/new-river-estate"
+    },
+    {
+      "name": "チャールズタウン",
+      "kind": "place",
+      "source": "https://www.nevisisland.com/things-to-do/activities/museum-of-nevis-history"
+    },
+    {
+      "name": "アレクサンダーハミルトン",
+      "kind": "person",
+      "source": "https://www.nps.gov/articles/000/alexander-hamilton.htm"
+    }
+  ],
+  "travel-lc": [
+    {
+      "name": "グロピトン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1161/"
+    },
+    {
+      "name": "プチピトン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1161/"
+    },
+    {
+      "name": "ピトンミタン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1161/"
+    },
+    {
+      "name": "ピトン",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1161/"
+    },
+    {
+      "name": "スフリエール",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1161/"
+    },
+    {
+      "name": "サルファースプリングス",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/list/1161/"
+    },
+    {
+      "name": "アンスラレー",
+      "kind": "place",
+      "source": "https://stlucia.org/en/blog/go-west-anse-la-raye-and-canaries-await-you/"
+    },
+    {
+      "name": "カストリーズ",
+      "kind": "place",
+      "source": "https://stlucia.org/en_uk/blog/how-saint-lucians-spend-the-weekend-from-friday-night-to-sunday-lunch-2/"
+    },
+    {
+      "name": "デレックウォルコット",
+      "kind": "person",
+      "source": "https://www.nobelprize.org/prizes/literature/1992/walcott/biographical/"
+    },
+    {
+      "name": "ショワズール",
+      "kind": "place",
+      "source": "https://stlucia.org/en/blog/choiseul-the-cradle-of-craft/"
+    },
+    {
+      "name": "ミレット",
+      "kind": "place",
+      "source": "https://www.stlucia.org/wp-content/uploads/2022/07/SLTA_Bird_Brochure_2019___1_.pdf"
+    },
+    {
+      "name": "デネリー",
+      "kind": "place",
+      "source": "https://www.govt.lc/news/creole-heritage-month-ends"
+    },
+    {
+      "name": "ラレスルス",
+      "kind": "place",
+      "source": "https://www.govt.lc/news/creole-heritage-month-ends"
+    },
+    {
+      "name": "バボノー",
+      "kind": "place",
+      "source": "https://www.govt.lc/news/creole-heritage-month-ends"
+    },
+    {
+      "name": "ラボー農園",
+      "kind": "place",
+      "source": "https://stlucia.org/en_uk/things-to-do/farm-to-table-tastings/"
+    }
+  ],
+  "travel-vc": [
+    {
+      "name": "トバゴケイズ",
+      "kind": "place",
+      "source": "https://www.gov.vc/index.php/media-center/2608-increased-vigilance-at-tobago-cays-marine-park"
+    },
+    {
+      "name": "ホースシュー礁",
+      "kind": "place",
+      "source": "https://www.gov.vc/index.php/media-center/2608-increased-vigilance-at-tobago-cays-marine-park"
+    },
+    {
+      "name": "マイロー島",
+      "kind": "place",
+      "source": "https://www.gov.vc/index.php/media-center/2608-increased-vigilance-at-tobago-cays-marine-park"
+    },
+    {
+      "name": "シャトーベレア",
+      "kind": "place",
+      "source": "https://agriculture.gov.vc/agriculture/images/stories/PDF_Documents/Agric_Info_July_December_2018.pdf"
+    },
+    {
+      "name": "ローズホール",
+      "kind": "place",
+      "source": "https://agriculture.gov.vc/agriculture/images/stories/PDF_Documents/Agric_Info_July_December_2018.pdf"
+    },
+    {
+      "name": "ベキア島",
+      "kind": "place",
+      "source": "https://tourism.gov.vc/tourism/index.php/44-culture-department/culture-administration/208-cultural-calendar"
+    },
+    {
+      "name": "ラスフリエール火山",
+      "kind": "place",
+      "source": "https://finance.gov.vc/finance/images/PDF/Full_Report_SVG_PDNA_Volcanic_Eruption.pdf"
+    },
+    {
+      "name": "キングスタウン",
+      "kind": "place",
+      "source": "https://nationalparks.gov.vc/nationalparks/images/brochures/Cruising_SVG.pdf"
+    },
+    {
+      "name": "シャーロット砦",
+      "kind": "place",
+      "source": "https://tourism.gov.vc/tourism/images/stories/PDF/Tourism_Highlight_Issue_1_1.pdf"
+    },
+    {
+      "name": "オウィア",
+      "kind": "place",
+      "source": "https://veep.gov.vc/veep/images/pdf/ESIA_for_London_Bridge_Final.pdf"
+    }
+  ],
+  "travel-tt": [
+    {
+      "name": "ポートオブスペイン",
+      "kind": "place",
+      "source": "https://www.nalis.gov.tt/resources/tt-content-guide/steelband/"
+    },
+    {
+      "name": "クイーンズパークサバンナ",
+      "kind": "place",
+      "source": "https://www.nalis.gov.tt/resources/tt-content-guide/steelband/"
+    },
+    {
+      "name": "メインリッジ",
+      "kind": "place",
+      "source": "https://whc.unesco.org/en/tentativelists/5646/"
+    },
+    {
+      "name": "カロニ湿地",
+      "kind": "place",
+      "source": "https://biodiversity.gov.tt/index.php/protected-areas-and-species/ramsar-sites/caroni-swamp.html"
+    },
+    {
+      "name": "ラブレア",
+      "kind": "place",
+      "source": "https://www.nalis.gov.tt/resources/tt-content-guide/towns-and-villages/towns-and-villages-j-r/"
+    },
+    {
+      "name": "ピッチ湖",
+      "kind": "place",
+      "source": "https://www.nalis.gov.tt/blog/winer-postcard-collection-the-la-brea-pitch-lake/"
+    },
+    {
+      "name": "ウォータールー",
+      "kind": "place",
+      "source": "https://www.nalis.gov.tt/blog/sewdass-sadhu-shiv-mandir-temple-in-the-sea/"
+    },
+    {
+      "name": "シウダスサドゥ",
+      "kind": "person",
+      "source": "https://www.nalis.gov.tt/blog/sewdass-sadhu-shiv-mandir-temple-in-the-sea/"
+    },
+    {
+      "name": "アルドウィンロバーツ",
+      "kind": "person",
+      "source": "https://library2.nalis.gov.tt/gsdl/cgi-bin/library.cgi?a=d&c=placesof&cl=CL2.4.18&d=HASH0132b23e81ce91198ebbd62b"
+    },
+    {
+      "name": "アリマ",
+      "kind": "place",
+      "source": "https://library2.nalis.gov.tt/gsdl/cgi-bin/library.cgi?a=d&c=placesof&cl=CL2.4.18&d=HASH0132b23e81ce91198ebbd62b"
+    },
+    {
+      "name": "エリックウィリアムズ",
+      "kind": "person",
+      "source": "https://www.nalis.gov.tt/resources/tt-content-guide/biographies/biographies-s-z/"
+    },
+    {
+      "name": "セントオーガスティン",
+      "kind": "place",
+      "source": "https://sta.uwi.edu/cru/about-us"
+    },
+    {
+      "name": "ブクー礁",
+      "kind": "place",
+      "source": "https://www.ima.gov.tt/wp-content/uploads/2023/09/IMA_RestorationGuide_Tobago-MARIN_Sept13.pdf"
+    },
+    {
+      "name": "ボンアコード潟",
+      "kind": "place",
+      "source": "https://www.ima.gov.tt/wp-content/uploads/2023/09/IMA_RestorationGuide_Tobago-MARIN_Sept13.pdf"
+    }
+  ],
+  "travel-us": [
+    {
+      "name": "イエローストーン",
+      "kind": "place",
+      "source": "https://www.nps.gov/yell/learn/historyculture/timeline.htm"
+    },
+    {
+      "name": "グランドキャニオン",
+      "kind": "place",
+      "source": "https://www.nps.gov/grca/learn/nature/grca-geology.htm"
+    },
+    {
+      "name": "コロラド川",
+      "kind": "place",
+      "source": "https://www.nps.gov/grca/learn/nature/grca-geology.htm"
+    },
+    {
+      "name": "ニューヨーク",
+      "kind": "place",
+      "source": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+    },
+    {
+      "name": "自由の女神像",
+      "kind": "place",
+      "source": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+    },
+    {
+      "name": "ニューオーリンズ",
+      "kind": "place",
+      "source": "https://www.nps.gov/jazz/learn/historyculture/jazz_history.htm"
+    },
+    {
+      "name": "ワシントン",
+      "kind": "place",
+      "source": "https://www.loc.gov/about/fascinating-facts"
+    },
+    {
+      "name": "モンゴメリー",
+      "kind": "place",
+      "source": "https://nmaahc.si.edu/explore/exhibitions/reconstruction/citizenship"
+    },
+    {
+      "name": "ローザ パークス",
+      "kind": "person",
+      "source": "https://nmaahc.si.edu/explore/exhibitions/reconstruction/citizenship"
+    },
+    {
+      "name": "サンフランシスコ",
+      "kind": "place",
+      "source": "https://www.nps.gov/places/000/why-is-the-golden-gate-bridge-orange.htm"
+    },
+    {
+      "name": "エリス島",
+      "kind": "place",
+      "source": "https://www.nps.gov/elis/learn/historyculture/places_immigration.htm"
+    },
+    {
+      "name": "キラウエア",
+      "kind": "place",
+      "source": "https://home.nps.gov/havo/learn/news/hawaii-volcanoes-national-park-fact-sheet.htm"
+    },
+    {
+      "name": "マウナロア",
+      "kind": "place",
+      "source": "https://home.nps.gov/havo/learn/news/hawaii-volcanoes-national-park-fact-sheet.htm"
+    }
+  ]
+}

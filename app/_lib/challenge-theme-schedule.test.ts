@@ -33,6 +33,22 @@ describe("weekly challenge theme schedule", () => {
     );
   });
 
+  test("schedules the added themes after the original eight and before typing tips", () => {
+    const firstMonday = Date.parse("2026-10-26T06:00:00+09:00");
+    const week = 7 * 24 * 60 * 60 * 1000;
+
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 8 * week))).toBe("communication-basics");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 21 * week))).toBe("photo-stickers");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 22 * week))).toBe("manga");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 37 * week))).toBe("travel-jp-hokkaido");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 278 * week))).toBe("diary");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 315 * week))).toBe("hot-springs");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 316 * week))).toBe("rice-side-dishes");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + 359 * week))).toBe("health-sciences");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + (challengeThemeIds.length - 1) * week))).toBe("typing-tips");
+    expect(getWeeklyChallengeThemeId(new Date(firstMonday + challengeThemeIds.length * week))).toBe("english-learning");
+  });
+
   test("reports the next local Monday at 06:00", () => {
     expect(getNextThemeChangeAt(new Date("2026-10-26T05:59:00+09:00")).toISOString()).toBe(
       "2026-10-25T21:00:00.000Z",

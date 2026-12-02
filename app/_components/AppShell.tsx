@@ -22,7 +22,7 @@ export function AppShell({ children, className, sessionOptions }: AppShellProps)
 
   return (
     <LocaleProvider language={session.settings.appLanguage} ready={session.settingsReady}>
-      <main data-app-shell className={cx(css(styles, "shell"), className)}>
+      {(language) => <main data-app-shell className={cx(css(styles, "shell"), className)}>
         <AppHeader
           bestPracticeRank={session.bestPracticeRank}
           bestPracticeScore={session.bestPracticeScore}
@@ -31,8 +31,10 @@ export function AppShell({ children, className, sessionOptions }: AppShellProps)
           soundSettings={session.settings}
         />
         <MobileViewportWarning />
-        {children(session)}
-      </main>
+        {children(language === session.settings.appLanguage ? session : {
+          ...session, settings: { ...session.settings, appLanguage: language },
+        })}
+      </main>}
     </LocaleProvider>
   );
 }

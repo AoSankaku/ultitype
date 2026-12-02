@@ -4,6 +4,7 @@ import { initialSettings, productionDurations } from "../_lib/constants";
 import type { ProductionModePlayability } from "../_lib/release-gates";
 import { ModeSelectScreen } from "./ModeSelectScreen";
 import { LocaleProvider } from "../_lib/i18n";
+import { loadLocaleCatalog } from "../_lib/locale-catalogs";
 import { appLanguageCodes, type AppLanguage } from "../_lib/locale-codes";
 import { translate } from "../_lib/locale-messages";
 
@@ -47,8 +48,9 @@ function renderModeSelectScreen({
 }
 
 describe("ModeSelectScreen", () => {
-  test("supports every UI locale while retaining English-only practice themes and routes", () => {
+  test("supports every UI locale while retaining English-only practice themes and routes", async () => {
     for (const language of appLanguageCodes) {
+      await loadLocaleCatalog(language);
       const markup = renderModeSelectScreen({ appLanguage: language, challengeLanguage: "en" });
       expect(markup).toContain(translate(language, "練習言語"));
       expect(markup).toContain(translate(language, "タイピングのコツ"));

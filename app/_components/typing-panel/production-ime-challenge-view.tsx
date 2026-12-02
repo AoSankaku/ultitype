@@ -1,6 +1,7 @@
 "use client";
 
-import type { JapaneseFuriganaEntry } from "@/src/lib/challenges";
+import type { JapaneseFuriganaEntry } from "@/src/lib/challenge-text";
+import type { ImeProductionScore } from "@/src/lib/typing";
 import { css } from "../../_lib/css-module";
 import styles from "../TypingPanel.module.css";
 import { useStableProductionImePromptScrollMarkerPosition } from "./production-ime-scroll";
@@ -10,6 +11,7 @@ export function ProductionImeChallengeView({
   display,
   furigana,
   input,
+  score,
   nextChallengeDisplay,
   nextChallengeFurigana,
   showDisplayText,
@@ -20,6 +22,7 @@ export function ProductionImeChallengeView({
   display: string;
   furigana: JapaneseFuriganaEntry[];
   input: string;
+  score?: ImeProductionScore | null;
   nextChallengeDisplay: string;
   nextChallengeFurigana: JapaneseFuriganaEntry[];
   showDisplayText: boolean;
@@ -27,7 +30,11 @@ export function ProductionImeChallengeView({
   showFuriganaMarker: boolean;
   showKanjiMarker: boolean;
 }) {
-  const scrollMarkerCharacterIndex = useStableProductionImePromptScrollMarkerPosition(input, display);
+  const scrollMarkerCharacterIndex = useStableProductionImePromptScrollMarkerPosition(
+    input,
+    display,
+    score,
+  );
 
   return (
     <div className={css(styles, "production-ime-layout")}>

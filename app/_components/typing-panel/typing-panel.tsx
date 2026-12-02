@@ -16,7 +16,7 @@ import { writeLocalStorageItem } from "../../_lib/browser-storage";
 import styles from "../TypingPanel.module.css";
 
 import { productionImeInputWidthStorageKey } from "./common";
-import { calculateCenteredProductionImeInputWidth, clampProductionImeInputWidth, shouldStickProductionImeInputToBottom } from "./ime-input";
+import { calculateCenteredProductionImeInputWidth, shouldStickProductionImeInputToBottom } from "./ime-input";
 import { createCompletedInputProgress, createInputProgress } from "./input-progress";
 import { ResultShareCard } from "./result-share-card";
 import { ChallengeAnalysis, ChallengeTip, CorrectionDebtIndicator, createTopDisplayMetrics, getSessionModeIcon } from "./session-summary";
@@ -37,6 +37,7 @@ export function TypingPanel({
   currentDisplay,
   currentFurigana,
   currentGuide,
+  currentImeScore,
   currentReading,
   currentRomajiTarget,
   currentRank,
@@ -145,7 +146,7 @@ export function TypingPanel({
   const productionImeLastKeyRef = useRef<string | null>(null);
   const productionImeResizeSessionRef = useRef<ProductionImeInputResizeSession | null>(null);
   const [productionImeInputWidth, setProductionImeInputWidth] = useProductionImeInputWidth(
-    isProductionImeOn, productionImeInputShellRef,
+    isProductionImeOn,
   );
   useDirectInputFocus({
     acceptsTextInput,
@@ -201,7 +202,7 @@ export function TypingPanel({
   }
 
   function handleImeInputChange(event: FormEvent<HTMLTextAreaElement>) {
-    onImeInput(event.currentTarget.value);
+    onImeInput(event.currentTarget.value, event.nativeEvent);
   }
 
   function handleImeCompositionEnd(event: CompositionEvent<HTMLTextAreaElement>) {
@@ -224,27 +225,6 @@ export function TypingPanel({
     }
 
     onImeKeyDown(event);
-  }
-
-  function handleProductionImeInputWidthCommit() {
-    if (!isProductionImeOn) {
-      return;
-    }
-
-    const shell = productionImeInputShellRef.current;
-    if (!shell) {
-      return;
-    }
-
-    const nextWidth = clampProductionImeInputWidth(shell.getBoundingClientRect().width);
-    if (nextWidth === null) {
-      return;
-    }
-
-    setProductionImeInputWidth((currentWidth) =>
-      currentWidth === nextWidth ? currentWidth : nextWidth,
-    );
-    writeLocalStorageItem(productionImeInputWidthStorageKey, String(nextWidth));
   }
 
   function handleProductionImeResizePointerDown(event: PointerEvent<HTMLButtonElement>) {
@@ -323,6 +303,7 @@ export function TypingPanel({
             currentDisplay={currentDisplay}
             currentFurigana={currentFurigana}
             currentGuide={currentGuide}
+            currentImeScore={currentImeScore}
             currentReading={currentReading}
             currentRomajiTarget={currentRomajiTarget}
             englishFontFamily={englishFontFamily}
@@ -391,7 +372,6 @@ export function TypingPanel({
             handleImeCompositionStart={handleImeCompositionStart}
             handleImeInputChange={handleImeInputChange}
             handleImeInputKeyDown={handleImeInputKeyDown}
-            handleProductionImeInputWidthCommit={handleProductionImeInputWidthCommit}
             handleProductionImeResizePointerDown={handleProductionImeResizePointerDown}
             handleProductionImeResizePointerMove={handleProductionImeResizePointerMove}
             handleProductionImeResizePointerUp={handleProductionImeResizePointerUp}
@@ -453,7 +433,6 @@ export function TypingPanel({
             handleImeCompositionStart={handleImeCompositionStart}
             handleImeInputChange={handleImeInputChange}
             handleImeInputKeyDown={handleImeInputKeyDown}
-            handleProductionImeInputWidthCommit={handleProductionImeInputWidthCommit}
             handleProductionImeResizePointerDown={handleProductionImeResizePointerDown}
             handleProductionImeResizePointerMove={handleProductionImeResizePointerMove}
             handleProductionImeResizePointerUp={handleProductionImeResizePointerUp}

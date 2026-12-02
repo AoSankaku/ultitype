@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "Natură și excursii"
   "健康・安全": "Sănătate și siguranță"
   "季節・行事": "Anotimpuri și evenimente"
+  challengeLoading: "Se încarcă textul provocării."
+  challengeLoadFailed: "Textul provocării nu a putut fi încărcat."
+  challengeLoadRetry: "Încearcă din nou"

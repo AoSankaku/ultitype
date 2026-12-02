@@ -19,7 +19,7 @@ import {
   targetDisplayElementOptions,
   topDisplayMetricOptions,
 } from "../../_lib/constants";
-import { clampInteger } from "../../_lib/challenge-utils";
+import { clampInteger } from "../../_lib/challenge-utils-core";
 import type { AppSettings, NextChallengePreviewMode, TargetDisplayElementId } from "../../_lib/types";
 import styles from "../SettingsScreen.module.css";
 

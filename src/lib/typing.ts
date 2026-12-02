@@ -525,7 +525,14 @@ export function countShortestRomajiKeystrokes(source: string) {
     specialSelections: {},
   });
 
-  return target.tokens.reduce((sum, token) => sum + token.preferred.length, 0);
+  return target.tokens.reduce((sum, token) => sum + getMinimumRomajiTokenLength(token), 0);
+}
+
+function getMinimumRomajiTokenLength(token: RomajiInputToken) {
+  return token.accepted.reduce(
+    (minimum, option) => Math.min(minimum, option.length),
+    token.preferred.length,
+  );
 }
 
 export function countPreferredRomajiProgressKeystrokes(
@@ -540,11 +547,11 @@ export function countPreferredRomajiProgressKeystrokes(
 
   const completedKeystrokes = shortestTarget.tokens
     .slice(0, progress.completedTokens)
-    .reduce((sum, token) => sum + token.preferred.length, 0);
+    .reduce((sum, token) => sum + getMinimumRomajiTokenLength(token), 0);
   const currentToken = shortestTarget.tokens[progress.currentTokenIndex];
   const currentKeystrokes =
     progress.currentOption && currentToken
-      ? Math.min(progress.currentOptionOffset, currentToken.preferred.length)
+      ? Math.min(progress.currentOptionOffset, getMinimumRomajiTokenLength(currentToken))
       : 0;
 
   return completedKeystrokes + currentKeystrokes;
@@ -1157,8 +1164,7 @@ export function calculateMetrics(input: MetricsInput): Metrics {
       : input.characterAttempts === 0
         ? 1
         : clamp(input.correctCharacters / input.characterAttempts, 0, 1);
-  const paceMs = calculateAverage(input.intervals);
-  const consistency = calculateConsistency(input.intervals);
+  const { paceMs, consistency } = getCachedIntervalMetrics(input.intervals);
   const flowMultiplier = input.useFlowMultiplier ? consistency : 1;
   const scoreMultiplier = input.scoreMultiplier ?? 1;
   const score =
@@ -1314,20 +1320,26 @@ export type ImeProductionScore = {
   targetLength: number;
 };
 
-type ImeProductionScoreCell = {
-  cost: number;
-  correct: number;
-};
+function countMixedImeProductionPunctuationMistake(input: string) {
+  let hasJapanesePunctuation = false;
+  let hasWesternPunctuation = false;
+  const characters = Array.from(input);
 
-function getBetterImeProductionScoreCell(
-  current: ImeProductionScoreCell | null,
-  candidate: ImeProductionScoreCell,
-) {
-  if (current === null || candidate.cost < current.cost) {
-    return candidate;
+  for (let index = 0; index < characters.length; index += 1) {
+    const character = characters[index];
+    if (character === "、" || character === "。") {
+      hasJapanesePunctuation = true;
+    } else if ([",", ".", "，", "．"].includes(character)) {
+      const previous = characters[index - 1] ?? "";
+      const next = characters[index + 1] ?? "";
+      if (/\p{N}/u.test(previous) && /\p{N}/u.test(next)) {
+        continue;
+      }
+      hasWesternPunctuation = true;
+    }
   }
 
-  return current;
+  return hasJapanesePunctuation && hasWesternPunctuation ? 1 : 0;
 }
 
 function getMinimumImeProductionPrefixLength(inputCharacters: string[], targetCharacters: string[]) {
@@ -1347,27 +1359,8 @@ function getMinimumImeProductionPrefixLength(inputCharacters: string[], targetCh
   return minimumPrefixLength;
 }
 
-function normalizeImeProductionPunctuationCharacter(character: string) {
-  return normalizeJapanesePunctuation(character);
-}
-
 function normalizeImeProductionPunctuationCharacters(characters: string[]) {
-  return characters.map((character) => normalizeImeProductionPunctuationCharacter(character));
-}
-
-function countMixedImeProductionPunctuationMistake(characters: string[]) {
-  let hasJapanesePunctuation = false;
-  let hasWesternPunctuation = false;
-
-  for (const character of characters) {
-    if (character === "、" || character === "。") {
-      hasJapanesePunctuation = true;
-    } else if ([",", ".", "，", "．"].includes(character)) {
-      hasWesternPunctuation = true;
-    }
-  }
-
-  return hasJapanesePunctuation && hasWesternPunctuation ? 1 : 0;
+  return characters.map((character) => normalizeJapanesePunctuation(character));
 }
 
 export function scoreImeProductionInput(
@@ -1380,72 +1373,79 @@ export function scoreImeProductionInput(
   const inputCharacters = normalizeImeProductionPunctuationCharacters(rawInputCharacters);
   const targetCharacters = normalizeImeProductionPunctuationCharacters(rawTargetCharacters);
   const mixedPunctuationMistake =
-    countMixedImeProductionPunctuationMistake(rawInputCharacters);
+    countMixedImeProductionPunctuationMistake(input);
   const inputLength = inputCharacters.length;
   const targetLength = targetCharacters.length;
-  const minimumPrefixLength = options.forceComplete
-    ? targetLength
-    : getMinimumImeProductionPrefixLength(inputCharacters, targetCharacters);
-
-  const rows = inputLength + 1;
-  const columns = targetLength + 1;
-  const table: ImeProductionScoreCell[][] = Array.from({ length: rows }, () =>
-    Array.from({ length: columns }, () => ({ cost: 0, correct: 0 })),
+  const minimumTargetPrefix = Math.min(
+    inputLength,
+    getMinimumImeProductionPrefixLength(inputCharacters, targetCharacters),
   );
+  let previousCosts = new Uint32Array(targetLength + 1);
+  let currentCosts = new Uint32Array(targetLength + 1);
+  let previousCorrect = new Uint32Array(targetLength + 1);
+  let currentCorrect = new Uint32Array(targetLength + 1);
 
-  for (let inputIndex = 1; inputIndex <= inputLength; inputIndex += 1) {
-    table[inputIndex][0] = { cost: inputIndex, correct: 0 };
+  for (let targetIndex = 0; targetIndex <= targetLength; targetIndex += 1) {
+    previousCosts[targetIndex] = targetIndex;
   }
 
-  for (let targetIndex = 1; targetIndex <= targetLength; targetIndex += 1) {
-    table[0][targetIndex] = { cost: targetIndex, correct: 0 };
-  }
-
   for (let inputIndex = 1; inputIndex <= inputLength; inputIndex += 1) {
+    currentCosts[0] = inputIndex;
+    currentCorrect[0] = 0;
+
     for (let targetIndex = 1; targetIndex <= targetLength; targetIndex += 1) {
-      const charactersMatch =
-        inputCharacters[inputIndex - 1] === targetCharacters[targetIndex - 1];
-      let bestCell = getBetterImeProductionScoreCell(null, {
-        cost: table[inputIndex - 1][targetIndex - 1].cost + (charactersMatch ? 0 : 1),
-        correct: table[inputIndex - 1][targetIndex - 1].correct + (charactersMatch ? 1 : 0),
-      });
-      bestCell = getBetterImeProductionScoreCell(bestCell, {
-        cost: table[inputIndex - 1][targetIndex].cost + 1,
-        correct: table[inputIndex - 1][targetIndex].correct,
-      });
-      bestCell = getBetterImeProductionScoreCell(bestCell, {
-        cost: table[inputIndex][targetIndex - 1].cost + 1,
-        correct: table[inputIndex][targetIndex - 1].correct,
-      });
-      table[inputIndex][targetIndex] = bestCell;
+      const charactersMatch = inputCharacters[inputIndex - 1] === targetCharacters[targetIndex - 1];
+      let bestCost = previousCosts[targetIndex - 1]! + (charactersMatch ? 0 : 1);
+      let bestCorrect = previousCorrect[targetIndex - 1]! + (charactersMatch ? 1 : 0);
+
+      const deletionCost = previousCosts[targetIndex]! + 1;
+      const deletionCorrect = previousCorrect[targetIndex]!;
+      if (deletionCost < bestCost) {
+        bestCost = deletionCost;
+        bestCorrect = deletionCorrect;
+      }
+
+      const insertionCost = currentCosts[targetIndex - 1]! + 1;
+      const insertionCorrect = currentCorrect[targetIndex - 1]!;
+      if (insertionCost < bestCost) {
+        bestCost = insertionCost;
+        bestCorrect = insertionCorrect;
+      }
+
+      currentCosts[targetIndex] = bestCost;
+      currentCorrect[targetIndex] = bestCorrect;
     }
+
+    [previousCosts, currentCosts] = [currentCosts, previousCosts];
+    [previousCorrect, currentCorrect] = [currentCorrect, previousCorrect];
   }
 
-  let completedTargetLength = minimumPrefixLength;
-  let bestResult = table[inputLength][completedTargetLength];
+  let completedTargetLength = options.forceComplete ? targetLength : minimumTargetPrefix;
+  let bestCost = previousCosts[completedTargetLength]!;
+  let bestCorrect = previousCorrect[completedTargetLength]!;
+  const firstTargetIndex = options.forceComplete ? targetLength : minimumTargetPrefix;
 
-  if (!options.forceComplete) {
-    for (
-      let targetIndex = minimumPrefixLength + 1;
-      targetIndex <= targetLength;
-      targetIndex += 1
+  for (let targetIndex = firstTargetIndex; targetIndex <= targetLength; targetIndex += 1) {
+    const candidateCost = previousCosts[targetIndex]!;
+    const candidateCorrect = previousCorrect[targetIndex]!;
+    if (
+      candidateCost < bestCost ||
+      (candidateCost === bestCost && candidateCorrect > bestCorrect) ||
+      (candidateCost === bestCost && candidateCorrect === bestCorrect && targetIndex < completedTargetLength)
     ) {
-      const candidate = table[inputLength][targetIndex];
-      if (candidate.cost < bestResult.cost) {
-        completedTargetLength = targetIndex;
-        bestResult = candidate;
-      }
+      completedTargetLength = targetIndex;
+      bestCost = candidateCost;
+      bestCorrect = candidateCorrect;
     }
   }
 
   return {
     completedTargetLength,
-    correctCharacters: bestResult.correct,
+    correctCharacters: bestCorrect,
     inputLength,
     isComplete: completedTargetLength === targetLength,
     mistakes:
-      Math.max(inputLength, completedTargetLength) -
-      bestResult.correct +
+      bestCost +
       mixedPunctuationMistake,
     targetLength,
   };
@@ -1464,6 +1464,22 @@ function calculateAverage(values: number[]): number {
   }
 
   return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+const intervalMetricsCache = new WeakMap<number[], { paceMs: number; consistency: number }>();
+
+function getCachedIntervalMetrics(intervals: number[]) {
+  const cached = intervalMetricsCache.get(intervals);
+  if (cached) {
+    return cached;
+  }
+
+  const metrics = {
+    paceMs: calculateAverage(intervals),
+    consistency: calculateConsistency(intervals),
+  };
+  intervalMetricsCache.set(intervals, metrics);
+  return metrics;
 }
 
 function calculateConsistency(intervals: number[]): number {

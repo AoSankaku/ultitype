@@ -2,6 +2,11 @@ import { spawnSync } from "node:child_process";
 import { describe, expect, test } from "bun:test";
 
 type LifecycleResult = {
+  bestPracticeScore?: number;
+  productionUnlocked?: boolean;
+  physicalKeystrokes?: number;
+  pastePrevented?: boolean;
+  startedAt?: number | null;
   centerScrollLifecycle?: {
     actualDisplays: string[];
     previewMatchesActual: boolean[];
@@ -156,6 +161,28 @@ function runFixture(
 }
 
 describe("useTypingSession timeout lifecycle", () => {
+  test("uses the retirement timestamp and leaves best scores and unlocks to completed sessions", () => {
+    const result = runFixture("early-retire");
+    expect(result.finishReason).toBe("retired");
+    expect(result.session.keysPerSecond).toBe(10);
+    expect(result.session.score).toBe(4820);
+    expect(result.bestPracticeScore).toBe(0);
+    expect(result.productionUnlocked).toBe(false);
+  });
+
+  test("finishes at the deadline even when the display clock has not caught up", () => {
+    const result = runFixture("late-key");
+    expect(result.finishReason).toBe("completed");
+    expect(result.physicalKeystrokes).toBe(1);
+    expect(result.session.keysPerSecond).toBeCloseTo(1 / 120);
+  });
+
+  test("rejects clipboard events and the associated IME input mutation", () => {
+    const result = runFixture("ime-paste");
+    expect(result.pastePrevented).toBe(true);
+    expect(result.input).toBe("");
+    expect(result.startedAt).toBeNull();
+  });
   test("recovers direct keyboard capture from Mozc composition and scores the physical key once", () => {
     const result = runFixture("direct-ime-recovery");
     const recovery = result.directKeyRecovery!;

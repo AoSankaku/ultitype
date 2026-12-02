@@ -46,6 +46,16 @@ html[data-locale-pending="true"] [data-app-shell] {
   visibility: hidden;
 }
 
+.locale-reload {
+  display: none;
+  text-align: center;
+}
+
+html[data-locale-pending="true"] .locale-reload,
+html[data-locale-load-failed] .locale-reload {
+  display: block;
+}
+
 * {
   box-sizing: border-box;
 }

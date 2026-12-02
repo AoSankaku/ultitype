@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "自然与出游"
   "健康・安全": "健康与安全"
   "季節・行事": "季节与活动"
+  challengeLoading: "正在加载题目。"
+  challengeLoadFailed: "无法加载题目。"
+  challengeLoadRetry: "重试"

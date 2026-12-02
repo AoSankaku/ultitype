@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "Thiên nhiên và dã ngoại"
   "健康・安全": "Sức khỏe và an toàn"
   "季節・行事": "Mùa và sự kiện"
+  challengeLoading: "Đang tải nội dung thử thách."
+  challengeLoadFailed: "Không thể tải nội dung thử thách."
+  challengeLoadRetry: "Thử lại"

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { createJapaneseReadingGuideParts } from "@/src/lib/challenges";
+import { createJapaneseReadingGuideParts } from "@/src/lib/challenge-text";
 import { css } from "../../_lib/css-module";
 import type { EnSpaceDisplay } from "../../_lib/types";
 import { getVisibleSpaceCharacter } from "./direct-guide-characters";

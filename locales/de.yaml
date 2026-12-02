@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "Natur und Ausflüge"
   "健康・安全": "Gesundheit und Sicherheit"
   "季節・行事": "Jahreszeiten und Ereignisse"
+  challengeLoading: "Aufgabentext wird geladen."
+  challengeLoadFailed: "Aufgabentext konnte nicht geladen werden."
+  challengeLoadRetry: "Erneut versuchen"

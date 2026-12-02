@@ -20,7 +20,7 @@ import type {
   RefObject,
   CSSProperties,
 } from "react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   formatTimer,
   getRomajiInputProgress,
@@ -35,7 +35,7 @@ import {
   type JapaneseFuriganaEntry,
   createJapaneseReadingGuideParts,
   type JapaneseReadingGuidePart,
-} from "@/src/lib/challenges";
+} from "@/src/lib/challenge-text";
 import { css, cx } from "../../_lib/css-module";
 import { useI18n } from "../../_lib/i18n";
 import {
@@ -161,7 +161,11 @@ export function ChallengeAnalysis({
   const correctnessEmptyLabel =
     acceptsTextInput && input.length > 0 ? t("課題終了まで非表示") : t("入力待ち");
   const speedMetric = getSpeedMetric(metrics.keysPerSecond);
-  const driftMs = getAverageAbsoluteDrift(stats.keyStabilityHistory, metrics.paceMs);
+  const driftMs = useMemo(
+    () => getAverageAbsoluteDrift(stats.keyStabilityHistory, metrics.paceMs),
+    [stats.keyStabilityHistory, metrics.paceMs],
+  );
+  const recentSamples = stats.keyStabilityHistory.slice(-48);
 
   return (
     <section className={css(styles, "challenge-analysis")} aria-label={t("Live Analysis")}>
@@ -206,10 +210,10 @@ export function ChallengeAnalysis({
           </div>
         </div>
         <div className={css(styles, "stability-mini-chart")} aria-label={t("打鍵間隔の安定度グラフ")}>
-          {stats.keyStabilityHistory.slice(-48).length === 0 ? (
+          {recentSamples.length === 0 ? (
             <span className={css(styles, "analysis-empty")}>{t("入力待ち")}</span>
           ) : (
-            stats.keyStabilityHistory.slice(-48).map((sample) => (
+            recentSamples.map((sample) => (
               <span
                 className={getStabilityBarClass(sample, metrics.paceMs)}
                 key={sample.id}
@@ -383,15 +387,19 @@ export function getDirectCorrectnessTiles(
 }
 
 export function getAverageAbsoluteDrift(history: KeyStabilitySample[], averageMs: number) {
-  const intervals = history
-    .map((sample) => sample.intervalMs)
-    .filter((interval): interval is number => interval !== null);
-
-  if (intervals.length === 0 || averageMs === 0) {
+  if (averageMs === 0) {
     return 0;
   }
 
-  return intervals.reduce((sum, interval) => sum + Math.abs(interval - averageMs), 0) / intervals.length;
+  let sum = 0;
+  let count = 0;
+  for (const { intervalMs } of history) {
+    if (intervalMs !== null) {
+      sum += Math.abs(intervalMs - averageMs);
+      count += 1;
+    }
+  }
+  return count > 0 ? sum / count : 0;
 }
 
 export function getStabilityBarClass(sample: KeyStabilitySample, averageMs: number) {

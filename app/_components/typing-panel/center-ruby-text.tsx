@@ -5,7 +5,7 @@ import {
   createJapaneseReadingGuideParts,
   type JapaneseFuriganaEntry,
   type JapaneseReadingGuidePart,
-} from "@/src/lib/challenges";
+} from "@/src/lib/challenge-text";
 import { css } from "../../_lib/css-module";
 import styles from "../TypingPanel.module.css";
 import {

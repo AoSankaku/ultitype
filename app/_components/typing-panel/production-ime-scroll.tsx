@@ -28,6 +28,7 @@ import {
   formatTimer,
   getRomajiInputProgress,
   scoreImeProductionInput,
+  type ImeProductionScore,
   type Metrics,
   type Rank,
   type RomajiInputTarget,
@@ -38,7 +39,7 @@ import {
   type JapaneseFuriganaEntry,
   createJapaneseReadingGuideParts,
   type JapaneseReadingGuidePart,
-} from "@/src/lib/challenges";
+} from "@/src/lib/challenge-text";
 import { css, cx } from "../../_lib/css-module";
 import {
   getRandomPostSessionTip,
@@ -73,20 +74,24 @@ import styles from "../TypingPanel.module.css";
 import { productionImePromptScrollLeadCharacters } from "./common";
 import { ProductionImePromptScrollMarkerState, StableProductionImePromptScrollMarkerInput } from "./types";
 
-export function calculateProductionImePromptScrollMarkerPosition(input: string, target: string) {
+export function calculateProductionImePromptScrollMarkerPosition(
+  input: string,
+  target: string,
+  score?: ImeProductionScore | null,
+) {
   const targetCharacters = Array.from(target);
   if (Array.from(input).length === 0 || targetCharacters.length === 0) {
     return null;
   }
 
-  const score = scoreImeProductionInput(input, target);
-  if (!isReliableProductionImePromptScrollScore(score)) {
+  const inputScore = score ?? scoreImeProductionInput(input, target);
+  if (!isReliableProductionImePromptScrollScore(inputScore)) {
     return null;
   }
 
   return Math.min(
     targetCharacters.length - 1,
-    score.completedTargetLength + productionImePromptScrollLeadCharacters,
+    inputScore.completedTargetLength + productionImePromptScrollLeadCharacters,
   );
 }
 
@@ -99,7 +104,7 @@ export function isReliableProductionImePromptScrollScore(score: {
     return false;
   }
 
-  const maxStableMistakes = Math.max(4, Math.ceil(score.inputLength * 0.45));
+  const maxStableMistakes = Math.max(3, Math.ceil(score.inputLength * 0.3));
   return score.mistakes <= maxStableMistakes;
 }
 
@@ -131,10 +136,14 @@ export function stabilizeProductionImePromptScrollMarkerPosition({
   };
 }
 
-export function useStableProductionImePromptScrollMarkerPosition(input: string, target: string) {
+export function useStableProductionImePromptScrollMarkerPosition(
+  input: string,
+  target: string,
+  score?: ImeProductionScore | null,
+) {
   const markerStateRef = useRef<ProductionImePromptScrollMarkerState | null>(null);
   const inputLength = Array.from(input).length;
-  const nextMarker = calculateProductionImePromptScrollMarkerPosition(input, target);
+  const nextMarker = calculateProductionImePromptScrollMarkerPosition(input, target, score);
   const stableState = stabilizeProductionImePromptScrollMarkerPosition({
     display: target,
     input,

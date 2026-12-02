@@ -27,7 +27,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <p className="locale-reload"><a href="" lang="ja">再読み込み</a> / <a href="" lang="en">Reload</a></p>
+        {children}
+      </body>
     </html>
   );
 }

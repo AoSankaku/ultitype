@@ -26,7 +26,6 @@ type TypingInputFieldProps = {
   handleImeCompositionStart: (event: CompositionEvent<HTMLTextAreaElement>) => void;
   handleImeInputChange: (event: FormEvent<HTMLTextAreaElement>) => void;
   handleImeInputKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
-  handleProductionImeInputWidthCommit: () => void;
   handleProductionImeResizePointerDown: (event: PointerEvent<HTMLButtonElement>) => void;
   handleProductionImeResizePointerMove: (event: PointerEvent<HTMLButtonElement>) => void;
   handleProductionImeResizePointerUp: (event: PointerEvent<HTMLButtonElement>) => void;
@@ -47,7 +46,6 @@ handleImeCompositionEnd,
 handleImeCompositionStart,
 handleImeInputChange,
 handleImeInputKeyDown,
-handleProductionImeInputWidthCommit,
 handleProductionImeResizePointerDown,
 handleProductionImeResizePointerMove,
 handleProductionImeResizePointerUp,
@@ -74,7 +72,6 @@ onPreventDirectTextInput,
           onCompositionStart={handleImeCompositionStart}
           onDrop={onPreventDirectTextInput}
           onKeyDown={handleImeInputKeyDown}
-          onKeyUp={handleProductionImeInputWidthCommit}
           onPaste={onPreventDirectTextInput}
           placeholder={
             startedAt
@@ -113,9 +110,6 @@ onPreventDirectTextInput,
       onCompositionStart={handleImeCompositionStart}
       onDrop={onPreventDirectTextInput}
       onKeyDown={handleImeInputKeyDown}
-      onKeyUp={isProductionImeOn ? handleProductionImeInputWidthCommit : undefined}
-      onPointerUp={isProductionImeOn ? handleProductionImeInputWidthCommit : undefined}
-      onBlur={isProductionImeOn ? handleProductionImeInputWidthCommit : undefined}
       onPaste={onPreventDirectTextInput}
       placeholder={
         startedAt

@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "Alam dan jalan-jalan"
   "健康・安全": "Kesehatan dan keselamatan"
   "季節・行事": "Musim dan acara"
+  challengeLoading: "Memuat teks tantangan."
+  challengeLoadFailed: "Teks tantangan tidak dapat dimuat."
+  challengeLoadRetry: "Coba lagi"

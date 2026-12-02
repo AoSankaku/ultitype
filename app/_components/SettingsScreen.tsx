@@ -11,7 +11,7 @@ import {
   Sun,
   Trash2,
 } from "lucide-react";
-import { clampInteger } from "../_lib/challenge-utils";
+import { clampInteger } from "../_lib/challenge-utils-core";
 import { appLanguages } from "../_lib/locale-catalogs";
 import { isAppLanguage } from "../_lib/locale-codes";
 import { css } from "../_lib/css-module";

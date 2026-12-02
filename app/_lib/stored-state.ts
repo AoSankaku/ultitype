@@ -8,12 +8,26 @@ import {
   storageKey,
   topDisplayMetricOptions,
 } from "./constants";
-import { modes } from "@/src/lib/typing";
+import {
+  modes,
+  specialRomajiVariantOptions,
+  standardRomajiVariantOptions,
+  type RomajiInputPreset,
+  type RomajiVariantSelection,
+} from "@/src/lib/typing";
 import { normalizeAppLanguage } from "./locale-codes";
 import type { AppSettings, LocalDataClearScope, StoredSession, StoredState } from "./types";
+import {
+  getBrowserLocalStorage,
+  removeLocalStorageItems,
+  runWithLocalStorageLock,
+  writeLocalStorageItem,
+} from "./browser-storage";
 
 let cachedStoredState: StoredState | null = null;
 let hasUnpersistedStoredState = false;
+const pendingStoredStateUpdates: Array<(current: StoredState) => StoredState> = [];
+const storedStateListeners = new Set<(state: StoredState) => void>();
 
 type LegacyAppSettings = Partial<AppSettings> & {
   furiganaFontSize?: number;
@@ -32,9 +46,97 @@ export function cacheStoredState(storedState: StoredState, persisted?: boolean) 
   if (persisted !== undefined) hasUnpersistedStoredState = !persisted;
 }
 
+export function subscribeStoredStateUpdates(listener: (state: StoredState) => void) {
+  storedStateListeners.add(listener);
+  return () => { storedStateListeners.delete(listener); };
+}
+
+export function publishStoredState(storedState: StoredState, persisted: boolean) {
+  cacheStoredState(storedState, persisted);
+  for (const listener of storedStateListeners) listener(storedState);
+}
+
 export function resetStoredStateCache() {
   cachedStoredState = null;
   hasUnpersistedStoredState = false;
+  pendingStoredStateUpdates.length = 0;
+}
+
+export async function persistStoredStateUpdate(
+  update: (current: StoredState) => StoredState,
+): Promise<{ state: StoredState; persisted: boolean }> {
+  function retainInMemory() {
+    const state = update(getInitialStoredState());
+    pendingStoredStateUpdates.push(update);
+    publishStoredState(state, false);
+    return { state, persisted: false };
+  }
+
+  const storage = getBrowserLocalStorage();
+  if (!storage) return retainInMemory();
+
+  const persist = () => {
+    let raw: string | null;
+    try {
+      raw = storage.getItem(storageKey);
+    } catch {
+      return retainInMemory();
+    }
+
+    const state = update(applyPendingStoredStateUpdates(normalizeExternalStoredState(raw)));
+    const persisted = writeLocalStorageItem(storageKey, JSON.stringify(state));
+    if (persisted) {
+      clearPendingStoredStateUpdates();
+    } else {
+      pendingStoredStateUpdates.push(update);
+    }
+    publishStoredState(state, persisted);
+    return { state, persisted };
+  };
+
+  try {
+    return await runWithLocalStorageLock(storageKey, persist);
+  } catch {
+    return retainInMemory();
+  }
+}
+
+export function cacheExternalStoredState(storedState: StoredState) {
+  const state = applyPendingStoredStateUpdates(storedState);
+  cacheStoredState(state, pendingStoredStateUpdates.length === 0);
+  return state;
+}
+
+export function clearPendingStoredStateUpdates() {
+  pendingStoredStateUpdates.length = 0;
+}
+
+export function clearAllStoredData() {
+  return runWithLocalStorageLock(storageKey, () => {
+    clearPendingStoredStateUpdates();
+    const removed = removeLocalStorageItems((key) => key.startsWith("ultitype:"));
+    if (!removed) pendingStoredStateUpdates.push(() => initialStoredState);
+    publishStoredState(initialStoredState, removed);
+  });
+}
+
+export function applyPendingStoredStateUpdates(storedState: StoredState) {
+  return pendingStoredStateUpdates.reduce(
+    (state, update) => update(state),
+    storedState,
+  );
+}
+
+export function normalizeExternalStoredState(rawValue: string | null) {
+  if (rawValue === null) {
+    return initialStoredState;
+  }
+
+  try {
+    return normalizeStoredState(JSON.parse(rawValue));
+  } catch {
+    return initialStoredState;
+  }
 }
 
 export function createClearedStoredState(
@@ -77,6 +179,16 @@ export function normalizeAppSettings(settings: AppSettings): AppSettings {
     showHiraganaInputProgress:
       settings.showHiraganaDisplay && settings.showHiraganaInputProgress,
     romajiMarkerMode: normalizeRomajiMarkerMode(settings.romajiMarkerMode),
+    romajiInputPreset: normalizeRomajiInputPreset(settings.romajiInputPreset),
+    romajiInputSelections: normalizeRomajiSelections(
+      settings.romajiInputSelections,
+      standardRomajiVariantOptions,
+    ) as AppSettings["romajiInputSelections"],
+    specialRomajiInputSelections: normalizeRomajiSelections(
+      settings.specialRomajiInputSelections,
+      specialRomajiVariantOptions,
+    ) as AppSettings["specialRomajiInputSelections"],
+    sokuonInput: normalizeSokuonInput(settings.sokuonInput),
     japaneseFontFamily: normalizeJapaneseFontFamily(settings.japaneseFontFamily),
     englishFontFamily: normalizeEnglishFontFamily(settings.englishFontFamily),
     kanjiFontSize: normalizeFontSize(settings.kanjiFontSize, initialSettings.kanjiFontSize),
@@ -204,6 +316,9 @@ export function normalizeStoredState(storedState: unknown) {
         storedSettings?.showRomajiMarker ?? initialSettings.showRomajiMarker,
       romajiMarkerMode:
         storedSettings?.romajiMarkerMode ?? initialSettings.romajiMarkerMode,
+      romajiInputPreset:
+        storedSettings?.romajiInputPreset ?? initialSettings.romajiInputPreset,
+      romajiInputSelections: storedSettings?.romajiInputSelections ?? {},
       japaneseFontFamily:
         storedSettings?.japaneseFontFamily ?? initialSettings.japaneseFontFamily,
       englishFontFamily:
@@ -274,8 +389,7 @@ export function normalizeStoredState(storedState: unknown) {
         storedSettings?.specialRomajiInputPreset ??
         (storedSettings?.allowSplitSpecialYoon ? "split" : initialSettings.specialRomajiInputPreset),
       specialRomajiInputSelections:
-        storedSettings?.specialRomajiInputSelections ??
-        initialSettings.specialRomajiInputSelections,
+        storedSettings?.specialRomajiInputSelections ?? {},
       topDisplayMetricIds:
         storedSettings?.topDisplayMetricIds ?? [...defaultTopDisplayMetricIds],
       targetDisplayOrder:
@@ -288,10 +402,7 @@ export function normalizeStoredState(storedState: unknown) {
       accuracyRetireBorderPercent:
         storedSettings?.accuracyRetireBorderPercent ??
         initialSettings.accuracyRetireBorderPercent,
-      sokuonInput: {
-        ...initialSettings.sokuonInput,
-        ...storedSettings?.sokuonInput,
-      },
+      sokuonInput: normalizeSokuonInput(storedSettings?.sokuonInput),
     }),
   };
 }
@@ -398,6 +509,89 @@ function normalizeRomajiMarkerMode(value: AppSettings["romajiMarkerMode"]) {
     : initialSettings.romajiMarkerMode;
 }
 
+function normalizeRomajiInputPreset(value: unknown): RomajiInputPreset {
+  return value === "hepburn" || value === "shortest" || value === "custom"
+    ? value
+    : initialSettings.romajiInputPreset;
+}
+
+function normalizeRomajiSelections(
+  value: unknown,
+  options: readonly { id: string; alternatives: readonly string[] }[],
+): Record<string, RomajiVariantSelection> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    return {};
+  }
+
+  const optionsById = new Map(options.map((option) => [option.id, option]));
+  const selections: Record<string, RomajiVariantSelection> = {};
+  for (const [id, rawSelection] of Object.entries(value)) {
+    const option = optionsById.get(id);
+    if (
+      !option ||
+      rawSelection === null ||
+      typeof rawSelection !== "object" ||
+      Array.isArray(rawSelection)
+    ) {
+      continue;
+    }
+
+    const selection = rawSelection as Partial<RomajiVariantSelection>;
+    const accepted = Array.isArray(selection.accepted)
+      ? selection.accepted.filter(
+          (item): item is string =>
+            typeof item === "string" && option.alternatives.includes(item),
+        )
+      : [];
+    const preferred =
+      typeof selection.preferred === "string" && option.alternatives.includes(selection.preferred)
+        ? selection.preferred
+        : accepted[0];
+
+    if (!preferred) {
+      continue;
+    }
+
+    selections[id] = {
+      accepted: accepted.includes(preferred) ? accepted : [...accepted, preferred],
+      preferred,
+    };
+  }
+
+  return selections;
+}
+
+function normalizeSokuonInput(value: unknown): AppSettings["sokuonInput"] {
+  const validIds = new Set(["ltsu", "xtsu", "ltu", "xtu"]);
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    return { ...initialSettings.sokuonInput };
+  }
+
+  const selection = value as Partial<AppSettings["sokuonInput"]>;
+  const accepted = Array.isArray(selection.accepted)
+    ? selection.accepted.filter(
+        (item): item is AppSettings["sokuonInput"]["preferred"] =>
+          typeof item === "string" && validIds.has(item),
+      )
+    : [];
+  const preferred =
+    typeof selection.preferred === "string" && validIds.has(selection.preferred)
+      ? selection.preferred as AppSettings["sokuonInput"]["preferred"]
+      : accepted[0];
+
+  if (!preferred) {
+    return { ...initialSettings.sokuonInput };
+  }
+
+  return {
+    allowSplit: typeof selection.allowSplit === "boolean"
+      ? selection.allowSplit
+      : initialSettings.sokuonInput.allowSplit,
+    accepted: accepted.includes(preferred) ? accepted : [...accepted, preferred],
+    preferred,
+  };
+}
+
 function normalizeJapaneseFontFamily(value: unknown) {
   if (value === "kosugi-maru") {
     return "noto-serif-jp";
@@ -469,28 +663,5 @@ export function readStoredState(
   } catch {
     return getInitialStoredState();
   }
-  if (!raw) {
-    return initialStoredState;
-  }
-
-  try {
-    return normalizeStoredState(JSON.parse(raw));
-  } catch {
-    try {
-      storage.removeItem(storageKey);
-    } catch {
-      // Storage may be readable but deny deletion. The in-memory fallback still works.
-    }
-    return initialStoredState;
-  }
-}
-
-export function shouldPersistStoredState({
-  hasLoadedStoredState,
-  skipNextPersist,
-}: {
-  hasLoadedStoredState: boolean;
-  skipNextPersist: boolean;
-}) {
-  return hasLoadedStoredState && !skipNextPersist;
+  return normalizeExternalStoredState(raw);
 }

@@ -28,6 +28,7 @@ import {
   scoreImeProductionInput,
   type Metrics,
   type Rank,
+  type ImeProductionScore,
   type RomajiInputTarget,
   type TypingMode,
 } from "@/src/lib/typing";
@@ -36,7 +37,7 @@ import {
   type JapaneseFuriganaEntry,
   createJapaneseReadingGuideParts,
   type JapaneseReadingGuidePart,
-} from "@/src/lib/challenges";
+} from "@/src/lib/challenge-text";
 import { css, cx } from "../../_lib/css-module";
 import {
   getRandomPostSessionTip,
@@ -88,6 +89,7 @@ export type TypingPanelProps = {
   currentDisplay: string;
   currentFurigana: JapaneseFuriganaEntry[];
   currentGuide: string;
+  currentImeScore?: ImeProductionScore | null;
   currentReading: string;
   currentRomajiTarget: RomajiInputTarget | null;
   currentRank: Rank;
@@ -167,7 +169,7 @@ export type TypingPanelProps = {
   onBackToModeSelect: () => void;
   onImeCompositionEnd: (input: string) => void;
   onImeCompositionStart: (input: string) => void;
-  onImeInput: (input: string) => void;
+  onImeInput: (input: string, nativeEvent?: Event) => void;
   onImeKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
   onPrepareSession: () => void;
   onPreventDirectTextInput: (event: BlockableTextEvent) => void;

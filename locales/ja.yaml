@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "自然・お出かけ"
   "健康・安全": "健康・安全"
   "季節・行事": "季節・行事"
+  challengeLoading: "課題文を読み込み中です。"
+  challengeLoadFailed: "課題文を読み込めませんでした。"
+  challengeLoadRetry: "再試行"

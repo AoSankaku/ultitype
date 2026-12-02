@@ -15,7 +15,7 @@ import {
   type JapaneseFuriganaEntry,
   createJapaneseReadingGuideParts,
   type JapaneseReadingGuidePart,
-} from "@/src/lib/challenges";
+} from "@/src/lib/challenge-text";
 import { css, cx } from "../../_lib/css-module";
 import {
   getRandomPostSessionTip,

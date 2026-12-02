@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import {
   getBrowserLocalStorage, readLocalStorageItem, writeLocalStorageItem, removeLocalStorageItems,
+  runWithLocalStorageLock,
 } from "./browser-storage";
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
@@ -50,6 +51,21 @@ describe("optional browser storage", () => {
     expect(readLocalStorageItem("ultitype:width")).toBe("640");
     expect(removeLocalStorageItems((key) => key.startsWith("ultitype:") && key !== "ultitype:v0")).toBe(true);
     expect([...values.entries()]).toEqual([["unrelated", "keep"], ["ultitype:v0", "state"]]);
+  });
+
+  test("serializes fallback mutations that target the same storage key", async () => {
+    const order: number[] = [];
+    await Promise.all([
+      runWithLocalStorageLock("ultitype:state", async () => {
+        await Promise.resolve();
+        order.push(1);
+      }),
+      runWithLocalStorageLock("ultitype:state", () => {
+        order.push(2);
+      }),
+    ]);
+
+    expect(order).toEqual([1, 2]);
   });
 
   test("works without a browser during server rendering", () => {

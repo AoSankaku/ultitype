@@ -1,4 +1,4 @@
-import type { JapaneseFuriganaEntry } from "@/src/lib/challenges";
+import type { JapaneseFuriganaEntry } from "@/src/lib/challenge-text";
 
 export type CenterScrollChallenge = {
   display: string;

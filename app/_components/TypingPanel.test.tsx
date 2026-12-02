@@ -2147,6 +2147,21 @@ describe("TypingPanel", () => {
     expect(markup).toContain('<p class="display-text production-long-display-text">hello world</p>');
   });
 
+  test("keeps Japanese IME prompts visible when the kanji display is hidden", () => {
+    const markup = renderTypingPanel({
+      challengeLanguage: "ja",
+      currentDisplay: "調査用の課題文",
+      currentReading: "ちょうさようのかだいぶん",
+      mode: modes.find((mode) => mode.id === "production-ime-on")!,
+      showKanjiDisplay: false,
+      showHiraganaDisplay: true,
+    });
+
+    expect(markup).toContain(
+      '<p class="display-text production-long-display-text">調査用の課題文</p>',
+    );
+  });
+
   test("highlights the hiragana reading with the current romaji progress", () => {
     const romajiTarget = createRomajiInputTarget("kai", {
       allowSplitYoon: true,

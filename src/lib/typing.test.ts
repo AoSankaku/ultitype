@@ -178,6 +178,8 @@ describe("calculateMetrics", () => {
 
   test("counts production romaji estimates with the shortest accepted spelling", () => {
     expect(countShortestRomajiKeystrokes("shi^teita")).toBe(8);
+    expect(countShortestRomajiKeystrokes("jajujo")).toBe(6);
+    expect(countShortestRomajiKeystrokes("diwo")).toBe(4);
   });
 
   test("caps production romaji progress at the shortest spelling while a longer variant is typed", () => {
@@ -195,6 +197,23 @@ describe("calculateMetrics", () => {
     expect(countPreferredRomajiProgressKeystrokes(target, shortestTarget, "s")).toBe(1);
     expect(countPreferredRomajiProgressKeystrokes(target, shortestTarget, "sh")).toBe(2);
     expect(countPreferredRomajiProgressKeystrokes(target, shortestTarget, "shi")).toBe(2);
+  });
+
+  test("counts short accepted romaji variants for completed and partial tokens", () => {
+    const target = createRomajiInputTarget("jajujo", {
+      allowSplitYoon: true,
+      preset: "hepburn",
+      selections: {},
+    });
+    const shortestTarget = createRomajiInputTarget("jajujo", {
+      allowSplitYoon: true,
+      preset: "shortest",
+      selections: {},
+    });
+
+    expect(countPreferredRomajiProgressKeystrokes(target, shortestTarget, "ja")).toBe(2);
+    expect(countPreferredRomajiProgressKeystrokes(target, shortestTarget, "jaj")).toBe(3);
+    expect(countPreferredRomajiProgressKeystrokes(target, shortestTarget, "jajujo")).toBe(6);
   });
 });
 
@@ -356,11 +375,28 @@ describe("IME submission matching", () => {
     });
   });
 
+  test("does not treat numeric decimal marks as mixed sentence punctuation", () => {
+    expect(scoreImeProductionInput("約29.5日かかる。", "約29.5日かかる。", {
+      forceComplete: true,
+    })).toMatchObject({
+      correctCharacters: 10,
+      mistakes: 0,
+    });
+  });
+
   test("counts transposed IME text by the involved character range", () => {
     expect(scoreImeProductionInput("にも瞬間", "瞬間にも")).toMatchObject({
       completedTargetLength: 4,
       correctCharacters: 0,
       mistakes: 4,
+    });
+  });
+
+  test("scores an adjacent IME typo as a substitution instead of distant omissions", () => {
+    expect(scoreImeProductionInput("Adb", "Advanced typing is not only a contest.")).toMatchObject({
+      completedTargetLength: 2,
+      correctCharacters: 2,
+      mistakes: 1,
     });
   });
 

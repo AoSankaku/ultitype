@@ -7,11 +7,10 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import mockJapaneseText from "@/src/lib/challenge-data/_mock/ja-mock.txt" with { type: "text" };
 import {
   createJapaneseDirectChallenges,
-  directLongChallenges,
   parseJapaneseChallengeText,
-} from "@/src/lib/challenges";
+} from "@/src/lib/challenge-text";
 import { createRomajiInputTarget, getRank, modes } from "@/src/lib/typing";
-import { removeRomajiVisualSpaces } from "../_lib/challenge-utils";
+import { removeRomajiVisualSpaces } from "../_lib/challenge-utils-core";
 import { collectCenterScrollChallenges, centerScrollContextMaximumChallenges } from "../_lib/center-scroll-context";
 import { css } from "../_lib/css-module";
 import { initialStats } from "../_lib/constants";
@@ -38,8 +37,6 @@ const mockChallenge =
 
 const mockChallenges = createJapaneseDirectChallenges(parseJapaneseChallengeText(mockJapaneseText));
 const availableMockChallenges = mockChallenges.length > 0 ? mockChallenges : [mockChallenge];
-const availableLongPreviewChallenges =
-  directLongChallenges.length > 0 ? directLongChallenges : availableMockChallenges;
 const productionImeOffMode = modes.find((mode) => mode.id === "production-ime-off")!;
 
 type StickyPreviewLayout = {
@@ -154,6 +151,7 @@ export function InputScreenSettingsScreen({
   const [mockElapsedMs, setMockElapsedMs] = useState(initialMockElapsedMs);
   const [mockPlaybackMode, setMockPlaybackMode] = useState<"slow" | "fast" | "paused">("slow");
   const [previewLength, setPreviewLength] = useState<"short" | "long">("short");
+  const [longPreviewChallenges, setLongPreviewChallenges] = useState<ReturnType<typeof createJapaneseDirectChallenges> | null>(null);
   const isMockPaused = mockPlaybackMode === "paused";
   const currentKeysPerSecond = mockPlaybackMode === "fast" ? 10 : 5;
   const mockSpeedMultiplier = mockPlaybackMode === "fast" ? 2 : 1;
@@ -161,8 +159,34 @@ export function InputScreenSettingsScreen({
     height: null,
     scale: 1,
   });
+  useEffect(() => {
+    if (previewLength !== "long" || longPreviewChallenges) {
+      return;
+    }
+
+    let isCurrentRequest = true;
+    void import("@/src/lib/challenge-data/ja-production.txt")
+      .then(({ default: source }) => {
+        if (isCurrentRequest) {
+          const challenges = createJapaneseDirectChallenges(parseJapaneseChallengeText(source));
+          setLongPreviewChallenges(challenges.length > 0 ? challenges : availableMockChallenges);
+        }
+      })
+      .catch(() => {
+        if (isCurrentRequest) {
+          setLongPreviewChallenges(availableMockChallenges);
+        }
+      });
+
+    return () => {
+      isCurrentRequest = false;
+    };
+  }, [longPreviewChallenges, previewLength]);
+
   const previewChallenges =
-    previewLength === "long" ? availableLongPreviewChallenges : availableMockChallenges;
+    previewLength === "long"
+      ? longPreviewChallenges ?? availableMockChallenges
+      : availableMockChallenges;
   const mockChallengeItems = previewChallenges.map((challenge) => {
     const romajiSource = challenge.romajiSource ?? challenge.input;
     const romajiTarget = createRomajiInputTarget(romajiSource, {

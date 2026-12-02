@@ -450,3 +450,6 @@ messages:
   "自然・お出かけ": "자연과 나들이"
   "健康・安全": "건강과 안전"
   "季節・行事": "계절과 행사"
+  challengeLoading: "문제 문장을 불러오는 중입니다."
+  challengeLoadFailed: "문제 문장을 불러오지 못했습니다."
+  challengeLoadRetry: "다시 시도"

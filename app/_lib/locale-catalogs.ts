@@ -1,40 +1,46 @@
 import ja from "@/locales/ja.yaml";
 import en from "@/locales/en.yaml";
-import zhCN from "@/locales/zh-CN.yaml";
-import zhTW from "@/locales/zh-TW.yaml";
-import zhHK from "@/locales/zh-HK.yaml";
-import hi from "@/locales/hi.yaml";
-import es from "@/locales/es.yaml";
-import fr from "@/locales/fr.yaml";
-import de from "@/locales/de.yaml";
-import ptBR from "@/locales/pt-BR.yaml";
-import ptPT from "@/locales/pt-PT.yaml";
-import ru from "@/locales/ru.yaml";
-import ar from "@/locales/ar.yaml";
-import id from "@/locales/id.yaml";
-import ko from "@/locales/ko.yaml";
-import vi from "@/locales/vi.yaml";
-import tr from "@/locales/tr.yaml";
-import it from "@/locales/it.yaml";
-import pl from "@/locales/pl.yaml";
-import cs from "@/locales/cs.yaml";
-import ms from "@/locales/ms.yaml";
-import ro from "@/locales/ro.yaml";
-import { appLanguageCodes, type AppLanguage } from "./locale-codes";
+import { appLanguageCodes, getAppDirection, type AppLanguage } from "./locale-codes";
 
-// Bundled synchronously: switching locale never waits on a request or displays fallback copy.
 export type LocaleCatalog = {
   meta: { code: string; name: string; direction: "ltr" | "rtl" };
   messages: Record<string, string>;
 };
 
-export const localeCatalogs: Record<AppLanguage, LocaleCatalog> = {
-  ja, en, "zh-CN": zhCN, "zh-TW": zhTW, "zh-HK": zhHK, hi, es, fr, de,
-  "pt-BR": ptBR, "pt-PT": ptPT, ru, ar, id, ko, vi, tr, it, pl, cs, ms, ro,
+const catalogs: Partial<Record<AppLanguage, LocaleCatalog>> = { ja, en };
+const pendingCatalogs = new Map<AppLanguage, Promise<LocaleCatalog>>();
+
+export function getLocaleCatalog(language: AppLanguage) {
+  return catalogs[language];
+}
+
+export function loadLocaleCatalog(language: AppLanguage): Promise<LocaleCatalog> {
+  const catalog = getLocaleCatalog(language);
+  if (catalog) return Promise.resolve(catalog);
+
+  const pending = pendingCatalogs.get(language);
+  if (pending) return pending;
+
+  const request = (import(`../../locales/${language}.yaml`) as Promise<{ default: LocaleCatalog }>)
+    .then(({ default: loaded }) => {
+      catalogs[language] = loaded;
+      return loaded;
+    })
+    .finally(() => pendingCatalogs.delete(language));
+  pendingCatalogs.set(language, request);
+  return request;
+}
+
+const nativeLanguageNames: Record<AppLanguage, string> = {
+  ja: "日本語", en: "English", "zh-CN": "简体中文（中国）", "zh-TW": "繁體中文（台灣）",
+  "zh-HK": "繁體中文（香港）", hi: "हिन्दी", es: "Español", fr: "Français", de: "Deutsch",
+  "pt-BR": "Português (Brasil)", "pt-PT": "Português (Portugal)", ru: "Русский", ar: "العربية",
+  id: "Bahasa Indonesia", ko: "한국어", vi: "Tiếng Việt", tr: "Türkçe", it: "Italiano",
+  pl: "Polski", cs: "Čeština", ms: "Bahasa Melayu", ro: "Română",
 };
 
 export const appLanguages = appLanguageCodes.map(code => ({
   code,
-  name: localeCatalogs[code].meta.name,
-  direction: localeCatalogs[code].meta.direction,
+  name: nativeLanguageNames[code],
+  direction: getAppDirection(code),
 }));

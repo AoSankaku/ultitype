@@ -1,14 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import { initialStoredState } from "./constants";
+import { createRomajiInputTarget } from "@/src/lib/typing";
 import { appLanguageCodes } from "./locale-codes";
 import {
   cacheStoredState,
   createClearedStoredState,
   getInitialStoredState,
   normalizeStoredState,
+  persistStoredStateUpdate,
   readStoredState,
   resetStoredStateCache,
-  shouldPersistStoredState,
 } from "./stored-state";
 
 describe("stored state persistence", () => {
@@ -37,6 +38,33 @@ describe("stored state persistence", () => {
       normalizeStoredState({ settings: { ...initialStoredState.settings, appLanguage: "xx" as never } })
         .settings.appLanguage,
     ).toBe("ja");
+  });
+
+  test("recovers malformed saved romaji selections before creating a target", () => {
+    const stored = normalizeStoredState({
+      settings: {
+        romajiInputPreset: "custom",
+        romajiInputSelections: { shi: { preferred: "shi" } },
+        specialRomajiInputPreset: "custom",
+        specialRomajiInputSelections: { ye: { accepted: null, preferred: "invalid" } },
+        sokuonInput: { accepted: null, preferred: "invalid", allowSplit: "yes" },
+      },
+    });
+
+    expect(() => createRomajiInputTarget("shi", {
+      preset: stored.settings.romajiInputPreset,
+      selections: stored.settings.romajiInputSelections,
+      allowSplitYoon: stored.settings.allowSplitYoon,
+      specialPreset: stored.settings.specialRomajiInputPreset,
+      specialSelections: stored.settings.specialRomajiInputSelections,
+      sokuon: stored.settings.sokuonInput,
+    })).not.toThrow();
+    expect(stored.settings.romajiInputSelections.shi).toEqual({
+      accepted: ["shi"],
+      preferred: "shi",
+    });
+    expect(stored.settings.specialRomajiInputSelections).toEqual({});
+    expect(stored.settings.sokuonInput).toEqual(initialStoredState.settings.sokuonInput);
   });
 
   test("drops invalid history records while preserving valid and legacy sessions", () => {
@@ -86,11 +114,13 @@ describe("stored state persistence", () => {
     }
   });
 
-  test("recovers corrupt JSON even if removing the corrupt value fails", () => {
+  test("uses defaults for corrupt JSON without removing the storage key", () => {
+    let removed = false;
     expect(readStoredState({
       getItem: () => "{invalid-json",
-      removeItem() { throw new Error("delete unavailable"); },
+      removeItem() { removed = true; },
     })).toEqual(initialStoredState);
+    expect(removed).toBe(false);
   });
 
   test("prefers unsaved in-memory changes over stale readable storage after navigation", () => {
@@ -119,31 +149,6 @@ describe("stored state persistence", () => {
     expect(normalizeStoredState([])).toEqual(initialStoredState);
   });
 
-  test("does not persist the initial state before storage hydration finishes", () => {
-    expect(
-      shouldPersistStoredState({
-        hasLoadedStoredState: false,
-        skipNextPersist: false,
-      }),
-    ).toBe(false);
-  });
-
-  test("persists after hydration unless the next persist was explicitly skipped", () => {
-    expect(
-      shouldPersistStoredState({
-        hasLoadedStoredState: true,
-        skipNextPersist: false,
-      }),
-    ).toBe(true);
-
-    expect(
-      shouldPersistStoredState({
-        hasLoadedStoredState: true,
-        skipNextPersist: true,
-      }),
-    ).toBe(false);
-  });
-
   test("reuses the last loaded state while the next route hydrates storage", () => {
     resetStoredStateCache();
 
@@ -156,6 +161,139 @@ describe("stored state persistence", () => {
     cacheStoredState(loadedState);
 
     expect(getInitialStoredState()).toEqual(loadedState);
+  });
+
+  test("applies a stored-state update to the latest value instead of a stale snapshot", async () => {
+    const previousWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+    const values = new Map<string, string>([[
+      "ultitype:v0",
+      JSON.stringify({
+        ...initialStoredState,
+        bestPracticeScore: 8800,
+        sessions: [validSession],
+      }),
+    ]]);
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        localStorage: {
+          getItem: (key: string) => values.get(key) ?? null,
+          setItem: (key: string, value: string) => values.set(key, value),
+          removeItem: (key: string) => values.delete(key),
+        },
+      },
+    });
+
+    try {
+      const result = await persistStoredStateUpdate((current) => ({
+        ...current,
+        settings: { ...current.settings, soundVolume: 0.2 },
+      }));
+      expect(result.persisted).toBe(true);
+      expect(result.state.bestPracticeScore).toBe(8800);
+      expect(result.state.sessions).toEqual([validSession]);
+      expect(result.state.settings.soundVolume).toBe(0.2);
+      expect(JSON.parse(values.get("ultitype:v0")!).bestPracticeScore).toBe(8800);
+    } finally {
+      resetStoredStateCache();
+      if (previousWindow) Object.defineProperty(globalThis, "window", previousWindow);
+      else Reflect.deleteProperty(globalThis, "window");
+    }
+  });
+
+  test("retains each result once while storage is unreadable and recovers malformed JSON", async () => {
+    const previousWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+    let raw = "{malformed";
+    let state: "blocked" | "unreadable" | "available" = "blocked";
+    const storage = {
+      getItem: () => {
+        if (state === "unreadable") throw new Error("Read blocked");
+        return raw;
+      },
+      setItem: (_key: string, value: string) => { raw = value; },
+    };
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        get localStorage() {
+          if (state === "blocked") throw new Error("Storage blocked");
+          return storage;
+        },
+      },
+    });
+
+    try {
+      const append = (current: typeof initialStoredState) => ({ ...current, sessions: [validSession, ...current.sessions] });
+      expect((await persistStoredStateUpdate(append)).state.sessions).toHaveLength(1);
+      state = "unreadable";
+      expect((await persistStoredStateUpdate(append)).state.sessions).toHaveLength(2);
+      state = "available";
+      const { persisted } = await persistStoredStateUpdate(append);
+      expect(persisted).toBe(true);
+      expect(JSON.parse(raw).sessions).toHaveLength(3);
+    } finally {
+      resetStoredStateCache();
+      if (previousWindow) Object.defineProperty(globalThis, "window", previousWindow);
+      else Reflect.deleteProperty(globalThis, "window");
+    }
+  });
+
+  test("reapplies a failed in-memory update to the latest storage snapshot on retry", async () => {
+    const previousWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+    const previousNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+    const latestState = {
+      ...initialStoredState,
+      bestPracticeScore: 8800,
+      sessions: [validSession],
+    };
+    const values = new Map<string, string>([["ultitype:v0", JSON.stringify(latestState)]]);
+    let failNextWrite = true;
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        localStorage: {
+          getItem: (key: string) => values.get(key) ?? null,
+          setItem: (key: string, value: string) => {
+            if (failNextWrite) {
+              failNextWrite = false;
+              throw new DOMException("Full", "QuotaExceededError");
+            }
+            values.set(key, value);
+          },
+          removeItem: (key: string) => values.delete(key),
+        },
+      },
+    });
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { locks: { request: () => Promise.reject(new Error("lock unavailable")) } },
+    });
+
+    try {
+      const updateSound = (current: typeof initialStoredState) => ({
+        ...current,
+        settings: { ...current.settings, soundVolume: 0.2 },
+      });
+      const failed = await persistStoredStateUpdate(updateSound);
+      expect(failed.persisted).toBe(false);
+      expect(failed.state.settings.soundVolume).toBe(0.2);
+
+      const retried = await persistStoredStateUpdate((current) => ({
+        ...current,
+        bestProductionScore: 4200,
+      }));
+      expect(retried.persisted).toBe(true);
+      expect(retried.state.settings.soundVolume).toBe(0.2);
+      expect(retried.state.bestPracticeScore).toBe(8800);
+      expect(retried.state.bestProductionScore).toBe(4200);
+      expect(retried.state.sessions).toEqual([validSession]);
+    } finally {
+      resetStoredStateCache();
+      if (previousWindow) Object.defineProperty(globalThis, "window", previousWindow);
+      else Reflect.deleteProperty(globalThis, "window");
+      if (previousNavigator) Object.defineProperty(globalThis, "navigator", previousNavigator);
+      else Reflect.deleteProperty(globalThis, "navigator");
+    }
   });
 
   test("clears only user data while preserving settings", () => {

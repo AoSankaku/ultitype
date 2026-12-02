@@ -475,3 +475,6 @@ messages:
   "自然・お出かけ": "Nature and outings"
   "健康・安全": "Health and safety"
   "季節・行事": "Seasons and events"
+  challengeLoading: "Loading challenge text."
+  challengeLoadFailed: "Could not load the challenge text."
+  challengeLoadRetry: "Retry"

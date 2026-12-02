@@ -16,6 +16,7 @@ type TypingTargetViewProps = Pick<
   | "currentDisplay"
   | "currentFurigana"
   | "currentGuide"
+  | "currentImeScore"
   | "currentReading"
   | "currentRomajiTarget"
   | "englishFontFamily"
@@ -83,6 +84,7 @@ export function TypingTargetView({
   currentDisplay,
   currentFurigana,
   currentGuide,
+  currentImeScore,
   currentReading,
   currentRomajiTarget,
   englishFontFamily,
@@ -218,9 +220,10 @@ export function TypingTargetView({
           display={currentDisplay}
           furigana={currentFurigana}
           input={scoringInput}
+          score={currentImeScore ?? null}
           nextChallengeDisplay={nextChallengeDisplay}
           nextChallengeFurigana={nextChallengeFurigana}
-          showDisplayText={showDisplayText}
+          showDisplayText={showDisplayText || challengeLanguage === "ja"}
           showFurigana={showFuriganaDisplay}
           showFuriganaMarker={showFuriganaMarker}
           showKanjiMarker={showKanjiMarker}

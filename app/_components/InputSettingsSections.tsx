@@ -4,7 +4,7 @@ import {
   type SokuonInputId,
 } from "@/src/lib/typing";
 import { topDisplayMetricOptions } from "../_lib/constants";
-import { clampInteger } from "../_lib/challenge-utils";
+import { clampInteger } from "../_lib/challenge-utils-core";
 import type { AppSettings, TargetDisplayElementId } from "../_lib/types";
 import { MarginBottomSettingKey, FontSizeSettingKey, LineHeightSettingKey, SpecialRomajiOption, StandardRomajiOption } from "./input-settings/types";
 export { commitNumberControlDraft, shouldPropagateNumberControlDraft } from "./input-settings/number-control";

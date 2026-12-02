@@ -14,10 +14,9 @@ import {
 import {
   type DirectChallenge,
   createJapaneseReadingGuideParts,
-  englishLongChallenges,
   kanaReadingToRomaji,
-} from "@/src/lib/challenges";
-import { getChallengeTheme } from "@/src/lib/challenge-themes";
+} from "@/src/lib/challenge-text";
+import { challengeThemeCatalog } from "@/src/lib/challenge-theme-catalog";
 import {
   type ModeId,
   type RomajiInputTarget,
@@ -26,7 +25,6 @@ import {
   calculatePureCharacterAccuracy,
   countPreferredRomajiProgressKeystrokes,
   countShortestRomajiKeystrokes,
-  countCorrectDirectCharacters,
   createRomajiInputTarget,
   getRomajiInputProgress,
   getRank,
@@ -34,6 +32,7 @@ import {
   isProductionUnlocked,
   modes,
   scoreImeProductionInput,
+  type ImeProductionScore,
   shouldAcceptTextInput,
   type Metrics,
 } from "@/src/lib/typing";
@@ -45,11 +44,17 @@ import {
 } from "./constants";
 import {
   cacheStoredState,
+  cacheExternalStoredState,
+  clearAllStoredData,
+  clearPendingStoredStateUpdates,
   createClearedStoredState,
   getInitialStoredState,
+  normalizeExternalStoredState,
   normalizeAppSettings,
+  persistStoredStateUpdate,
+  publishStoredState,
+  subscribeStoredStateUpdates,
   readStoredState,
-  shouldPersistStoredState,
 } from "./stored-state";
 import {
   ALPHA_PRODUCTION_LOCK_MESSAGE,
@@ -60,10 +65,11 @@ import {
 import {
   createOrderedIndexes,
   createShuffledIndexes,
-  getDirectChallenges,
   getModeChallengeIndex,
   getNextModeChallengeIndex,
-} from "./challenge-utils";
+  getChallengeCount,
+} from "./challenge-utils-core";
+import { loadChallengeCollection } from "./challenge-runtime-loader";
 import type {
   AppSettings,
   ChallengeLanguage,
@@ -84,7 +90,10 @@ import {
 } from "./challenge-theme-schedule";
 import { useChallengeTheme } from "./use-challenge-theme";
 import { getFinishSoundKind, useTypingSounds } from "./typing-sounds";
-import { getBrowserLocalStorage, removeLocalStorageItems, writeLocalStorageItem } from "./browser-storage";
+import {
+  getBrowserLocalStorage,
+  removeLocalStorageItems,
+} from "./browser-storage";
 import { clearPracticeLanguagePreference, readPracticeLanguage, rememberPracticeLanguage } from "./practice-language";
 import { getResultChallengeTheme } from "./result-challenge-theme";
 import { isDirectInputCompositionActive, restoreDirectInputFocus } from "./direct-input-focus";
@@ -455,13 +464,14 @@ export function calculateCurrentImeMetricDeltas({
   currentDisplay,
   currentReading,
   input,
+  score = scoreImeProductionInput(input, currentDisplay),
 }: {
   challengeLanguage: ChallengeLanguage;
   currentDisplay: string;
   currentReading: string;
   input: string;
+  score?: ImeProductionScore;
 }) {
-  const score = scoreImeProductionInput(input, currentDisplay);
   const targetLength = Array.from(currentDisplay).length;
   const kanaCharacters = getCurrentKanaCharacters({
     challengeLanguage,
@@ -576,6 +586,14 @@ export function shouldAcceptImeTextInputChange({
   return acceptsTextInput && imeEmptyEnterDebt <= 0;
 }
 
+function isBulkTextInsertion(type: string, nativeEvent?: Event) {
+  return type === "paste" || type === "drop" ||
+    (nativeEvent !== undefined && "inputType" in nativeEvent &&
+      (nativeEvent.inputType === "insertFromPaste" ||
+        nativeEvent.inputType === "insertFromPasteAsQuotation" ||
+        nativeEvent.inputType === "insertFromDrop"));
+}
+
 export function shouldSubmitImeProductionInputOnEnter({
   input,
   target,
@@ -641,10 +659,10 @@ export function useTypingSession({
   const initialChallengeLanguage = requestedChallengeLanguage ?? "ja";
   const themeSelection = useChallengeTheme();
   const initialPracticeChallengeOrder = createOrderedIndexes(
-    getDirectChallenges(initialChallengeLanguage, "practice", themeSelection.selectedThemeId).length,
+    getChallengeCount(initialChallengeLanguage, "practice"),
   );
   const initialProductionChallengeOrder = createOrderedIndexes(
-    getDirectChallenges(initialChallengeLanguage, "production", themeSelection.selectedThemeId).length,
+    getChallengeCount(initialChallengeLanguage, "production"),
   );
   const [stored, setStored] = useState<StoredState>(getInitialStoredState);
   const [modeId, setModeId] = useState<ModeId>(initialModeId);
@@ -657,6 +675,12 @@ export function useTypingSession({
   const [productionDuration, setProductionDuration] =
     useState<ProductionDuration>(initialProductionDuration);
   const [challengeIndex, setChallengeIndex] = useState(0);
+  const [challengeCollection, setChallengeCollection] = useState<{
+    key: string;
+    challenges: DirectChallenge[];
+  } | null>(null);
+  const [challengeLoadFailureKey, setChallengeLoadFailureKey] = useState<string | null>(null);
+  const [challengeLoadAttempt, setChallengeLoadAttempt] = useState(0);
   const [practiceChallengeOrder, setPracticeChallengeOrder] = useState(
     () => initialPracticeChallengeOrder,
   );
@@ -674,7 +698,7 @@ export function useTypingSession({
   const [previousDirectChallenges, setPreviousDirectChallenges] = useState<PreviousDirectChallengeSnapshot[]>([]);
   const previousDirectChallenge = previousDirectChallenges.at(-1) ?? null;
   const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(Date.now);
   const [isFinished, setIsFinished] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const [finishReason, setFinishReason] = useState<FinishReason | null>(null);
@@ -688,18 +712,45 @@ export function useTypingSession({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const escapeRetirePressCountRef = useRef(0);
   const hasFinishedSessionRef = useRef(false);
-  const skipNextPersistRef = useRef(false);
+  const storedUpdateRevisionRef = useRef(0);
+  const pendingStoredUpdatesRef = useRef(0);
   const initialTypingSessionPreparedRef = useRef(false);
   const playTypingSound = useTypingSounds(stored.settings);
 
   const mode = modes.find((item) => item.id === modeId) ?? modes[0];
   const acceptsTextInput = shouldAcceptTextInput(mode);
   const durationSeconds = mode.group === "production" ? productionDuration : mode.durationSeconds;
-  const elapsedSeconds = startedAt ? Math.min((now - startedAt) / 1000, durationSeconds) : 0;
+  const elapsedSeconds = getSessionElapsedSeconds(now);
   const remainingSeconds = durationSeconds - elapsedSeconds;
   const productionUnlocked = isProductionUnlocked(stored.bestPracticeScore);
-  const directChallenges = getDirectChallenges(challengeLanguage, mode.group, activeChallengeThemeId);
-  const activeChallengeTheme = getChallengeTheme(activeChallengeThemeId);
+  const challengeCollectionKey = `${challengeLanguage}:${mode.group}:${activeChallengeThemeId}`;
+  const isProductionBlocked =
+    mode.group === "production" &&
+    !canPlayProductionMode({ modeId: mode.id as ProductionModeId, unlocked: productionUnlocked });
+  const shouldLoadChallengeCollection =
+    screen === "typing" &&
+    !isProductionBlocked &&
+    themeSelection.isReady &&
+    (challengeLanguage !== "ja" ||
+      startedAt !== null ||
+      activeChallengeThemeId === themeSelection.selectedThemeId);
+  const hasResolvedChallengeTheme =
+    challengeLanguage !== "ja" ||
+    startedAt !== null ||
+    activeChallengeThemeId === themeSelection.selectedThemeId;
+  const challengeDataReady =
+    screen !== "typing" ||
+    isProductionBlocked ||
+    (themeSelection.isReady &&
+      hasResolvedChallengeTheme &&
+      challengeCollection?.key === challengeCollectionKey);
+  const challengeLoadFailed = challengeLoadFailureKey === challengeCollectionKey;
+  const directChallenges = challengeCollection?.key === challengeCollectionKey
+    ? challengeCollection.challenges
+    : [];
+  const activeChallengeTheme = challengeThemeCatalog.find(
+    ({ id }) => id === activeChallengeThemeId,
+  );
   const directChallengeOrder =
     mode.group === "practice" ? practiceChallengeOrder : productionChallengeOrder;
   const nextDirectChallengeOrder =
@@ -725,9 +776,7 @@ export function useTypingSession({
     nextDirectChallengeOrder,
   );
   const nextDirectChallenge = directChallenges[nextDirectChallengeIndex] ?? null;
-  const imeChallenges = challengeLanguage === "ja"
-    ? activeChallengeTheme.longChallenges
-    : englishLongChallenges;
+  const imeChallenges = directChallenges;
   const currentImeChallenge = imeChallenges[directChallengeIndex];
   const nextImeChallenge = imeChallenges[nextDirectChallengeIndex];
   const currentImeDisplay = typeof currentImeChallenge === "string"
@@ -934,7 +983,7 @@ export function useTypingSession({
     language: ChallengeLanguage = challengeLanguage,
     themeId: ChallengeThemeId = activeChallengeThemeId,
   ) {
-    const nextOrder = createShuffledIndexes(getDirectChallenges(language, "practice", themeId).length);
+    const nextOrder = createShuffledIndexes(getChallengeCount(language, "practice"));
 
     setPracticeChallengeOrder(nextOrder);
     setNextPracticeChallengeOrder(
@@ -946,7 +995,7 @@ export function useTypingSession({
     language: ChallengeLanguage = challengeLanguage,
     themeId: ChallengeThemeId = activeChallengeThemeId,
   ) {
-    const nextOrder = createShuffledIndexes(getDirectChallenges(language, "production", themeId).length);
+    const nextOrder = createShuffledIndexes(getChallengeCount(language, "production"));
 
     setProductionChallengeOrder(nextOrder);
     setNextProductionChallengeOrder(
@@ -1003,27 +1052,34 @@ export function useTypingSession({
     setChallengeIndex(nextChallengeIndex);
   }
 
-  const currentImeScore = mode.requiresIme
-    ? scoreImeProductionInput(
-        getScoredImeProductionInput({
-          committedInputBeforeComposition,
-          input,
-        }),
-        currentDisplay,
-      )
-    : null;
   const scoringInput = getScoredImeProductionInput({
     committedInputBeforeComposition,
     input,
   });
-  const currentImeMetricDeltas = mode.requiresIme && !isFinished
-    ? calculateCurrentImeMetricDeltas({
+  const currentImeScore = useMemo(
+    () => mode.requiresIme ? scoreImeProductionInput(scoringInput, currentDisplay) : null,
+    [currentDisplay, mode.requiresIme, scoringInput],
+  );
+  const currentImeMetricDeltas = useMemo(
+    () => mode.requiresIme && !isFinished
+      ? calculateCurrentImeMetricDeltas({
         challengeLanguage,
         currentDisplay,
         currentReading,
         input: scoringInput,
+        score: currentImeScore ?? undefined,
       })
-    : null;
+      : null,
+    [
+      challengeLanguage,
+      currentDisplay,
+      currentImeScore,
+      currentReading,
+      isFinished,
+      mode.requiresIme,
+      scoringInput,
+    ],
+  );
   const currentKanaCharacters = mode.requiresIme
     ? (currentImeMetricDeltas?.kanaCharacters ?? 0)
     : getCurrentKanaCharacters({
@@ -1037,26 +1093,33 @@ export function useTypingSession({
       });
   const currentPromptCharacters = currentImeMetricDeltas?.promptCharacters ?? 0;
 
+  function getSessionElapsedSeconds(timestamp: number) {
+    return startedAt === null ? 0 : Math.max(0, Math.min((timestamp - startedAt) / 1000, durationSeconds));
+  }
+
+  function calculateSessionMetrics(elapsedSeconds: number) {
+    return calculateMetrics({
+      elapsedSeconds,
+      keystrokes: stats.keystrokes + (currentImeMetricDeltas?.keystrokes ?? 0),
+      kanaCharacters: stats.kanaCharacters + currentKanaCharacters,
+      promptCharacters: stats.promptCharacters + currentPromptCharacters,
+      characterAttempts:
+        stats.characterAttempts + (currentImeMetricDeltas?.characterAttempts ?? 0),
+      correctCharacters:
+        stats.correctCharacters + (currentImeMetricDeltas?.correctCharacters ?? 0),
+      mistakes: stats.mistakes + (currentImeMetricDeltas?.mistakes ?? 0),
+      intervals: stats.intervals,
+      accuracyExponent: mode.accuracyExponent,
+      accuracyCalculation: mode.requiresIme ? "pure-characters" : "correct-characters",
+      scoreMultiplier: mode.scoreMultiplier,
+      scoreDurationSeconds:
+        stored.settings.rankCalculationMode === "actual" ? durationSeconds : undefined,
+      useFlowMultiplier: mode.id === "practice-flow",
+    });
+  }
+
   const metrics = useMemo(
-    () =>
-      calculateMetrics({
-        elapsedSeconds,
-        keystrokes: stats.keystrokes + (currentImeMetricDeltas?.keystrokes ?? 0),
-        kanaCharacters: stats.kanaCharacters + currentKanaCharacters,
-        promptCharacters: stats.promptCharacters + currentPromptCharacters,
-        characterAttempts:
-          stats.characterAttempts + (currentImeMetricDeltas?.characterAttempts ?? 0),
-        correctCharacters:
-          stats.correctCharacters + (currentImeMetricDeltas?.correctCharacters ?? 0),
-        mistakes: stats.mistakes + (currentImeMetricDeltas?.mistakes ?? 0),
-        intervals: stats.intervals,
-        accuracyExponent: mode.accuracyExponent,
-        accuracyCalculation: mode.requiresIme ? "pure-characters" : "correct-characters",
-        scoreMultiplier: mode.scoreMultiplier,
-        scoreDurationSeconds:
-          stored.settings.rankCalculationMode === "actual" ? durationSeconds : undefined,
-        useFlowMultiplier: mode.id === "practice-flow",
-      }),
+    () => calculateSessionMetrics(elapsedSeconds),
     [
       durationSeconds,
       elapsedSeconds,
@@ -1074,21 +1137,13 @@ export function useTypingSession({
 
   const visibleMetrics = finishedMetrics ?? metrics;
   const currentRank = getRank(visibleMetrics.score);
-  const currentCorrect = currentImeScore
-    ? currentImeScore.correctCharacters
-    : countCorrectDirectCharacters(input, currentInputTarget);
   const currentAccuracy =
     currentImeScore
       ? calculatePureCharacterAccuracy(
           currentImeScore.completedTargetLength,
           currentImeScore.mistakes,
         )
-      : input.length > 0
-        ? currentCorrect / input.length
-        : 1;
-  const isProductionBlocked =
-    mode.group === "production" &&
-    !canPlayProductionMode({ modeId: mode.id as ProductionModeId, unlocked: productionUnlocked });
+      : metrics.accuracy;
   const productionBlockReason = currentProductionPlayable
     ? "本番モードは仮レーティング A0 以上で解放されます。"
     : ALPHA_PRODUCTION_LOCK_MESSAGE;
@@ -1110,7 +1165,65 @@ export function useTypingSession({
     cacheStoredState(nextStored);
     setStored(nextStored);
     setHasLoadedStoredState(true);
+
+    const syncStored = (state: StoredState) => {
+      if (pendingStoredUpdatesRef.current === 0) setStored(state);
+    };
+    const unsubscribe = subscribeStoredStateUpdates(syncStored);
+    const handleStorage = (event: StorageEvent) => {
+      const storage = getBrowserLocalStorage();
+      if (!storage || (event.storageArea && event.storageArea !== storage) ||
+          (event.key !== storageKey && event.key !== null)) {
+        return;
+      }
+
+      try {
+        const raw = storage.getItem(storageKey);
+        if (raw === null) clearPendingStoredStateUpdates();
+        syncStored(cacheExternalStoredState(normalizeExternalStoredState(raw)));
+      } catch {
+        // Storage may become unavailable while another tab is writing.
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      unsubscribe();
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!shouldLoadChallengeCollection || !themeSelection.isReady) {
+      return;
+    }
+
+    let isCurrentRequest = true;
+    setChallengeLoadFailureKey(null);
+    void loadChallengeCollection(challengeLanguage, mode.group, activeChallengeThemeId)
+      .then((challenges) => {
+        if (isCurrentRequest) {
+          setChallengeCollection({ key: challengeCollectionKey, challenges });
+        }
+      })
+      .catch(() => {
+        if (isCurrentRequest) {
+          setChallengeLoadFailureKey(challengeCollectionKey);
+        }
+      });
+
+    return () => {
+      isCurrentRequest = false;
+    };
+  }, [
+    activeChallengeThemeId,
+    challengeCollectionKey,
+    challengeLanguage,
+    challengeLoadAttempt,
+    mode.group,
+    shouldLoadChallengeCollection,
+    themeSelection.isReady,
+  ]);
 
   useEffect(() => {
     if (requestedChallengeLanguage) {
@@ -1129,12 +1242,8 @@ export function useTypingSession({
     }
 
     const nextThemeId = themeSelection.selectedThemeId;
-    const nextPracticeOrder = createShuffledIndexes(
-      getDirectChallenges("ja", "practice", nextThemeId).length,
-    );
-    const nextProductionOrder = createShuffledIndexes(
-      getDirectChallenges("ja", "production", nextThemeId).length,
-    );
+    const nextPracticeOrder = createShuffledIndexes(getChallengeCount("ja", "practice"));
+    const nextProductionOrder = createShuffledIndexes(getChallengeCount("ja", "production"));
     setActiveChallengeThemeId(nextThemeId);
     setChallengeIndex(0);
     setPreviousDirectChallenges([]);
@@ -1152,23 +1261,6 @@ export function useTypingSession({
     startedAt,
     themeSelection.selectedThemeId,
   ]);
-
-  useEffect(() => {
-    if (
-      !shouldPersistStoredState({
-        hasLoadedStoredState,
-        skipNextPersist: skipNextPersistRef.current,
-      })
-    ) {
-      if (skipNextPersistRef.current) {
-        skipNextPersistRef.current = false;
-      }
-      return;
-    }
-
-    const persisted = writeLocalStorageItem(storageKey, JSON.stringify(stored));
-    cacheStoredState(stored, persisted);
-  }, [hasLoadedStoredState, stored]);
 
   useEffect(() => {
     if (!hasLoadedStoredState) return;
@@ -1224,7 +1316,7 @@ export function useTypingSession({
   });
 
   useEffect(() => {
-    if (screen !== "typing" || acceptsTextInput || isProductionBlocked) {
+    if (screen !== "typing" || !challengeDataReady || acceptsTextInput || isProductionBlocked) {
       return;
     }
 
@@ -1256,6 +1348,10 @@ export function useTypingSession({
   }
 
   function prepareSession() {
+    if (!challengeDataReady || challengeLoadFailed) {
+      return;
+    }
+
     const nextThemeId = challengeLanguage === "ja"
       ? themeSelection.selectedThemeId
       : activeChallengeThemeId;
@@ -1316,12 +1412,17 @@ export function useTypingSession({
     escapeRetirePressCountRef.current = 0;
   }
 
-  function finishSession(reason: FinishReason = "completed") {
+  function finishSession(requestedReason: FinishReason = "completed") {
     if (hasFinishedSessionRef.current || isFinished) {
       return;
     }
 
     hasFinishedSessionRef.current = true;
+    const finishedTimestamp = Date.now();
+    const finalElapsedSeconds = getSessionElapsedSeconds(finishedTimestamp);
+    const reason = finalElapsedSeconds >= durationSeconds ? "completed" : requestedReason;
+    const finalMetrics = calculateSessionMetrics(finalElapsedSeconds);
+    setNow(finishedTimestamp);
     if (acceptsTextInput) {
       setStats((previous) =>
         finalizeTimedOutImeProductionStats({
@@ -1334,14 +1435,13 @@ export function useTypingSession({
       );
       setImeEmptyEnterDebt(0);
     }
-    const finishedTimestamp = Date.now();
     setIsFinished(true);
     setFinishedAt(finishedTimestamp);
     setFinishReason(reason);
 
     const sessionMetrics: Metrics = {
-      ...metrics,
-      score: reason === "retired" ? applyAutoRetireScorePenalty(metrics.score) : metrics.score,
+      ...finalMetrics,
+      score: reason === "retired" ? applyAutoRetireScorePenalty(finalMetrics.score) : finalMetrics.score,
     };
     setFinishedMetrics(sessionMetrics);
     const sessionRank = getRank(sessionMetrics.score);
@@ -1367,14 +1467,14 @@ export function useTypingSession({
       createdAt: new Date(finishedTimestamp).toISOString(),
     };
 
-    setStored((previous) => ({
+    updateStored((previous) => ({
       settings: previous.settings,
       bestPracticeScore:
-        mode.group === "practice"
+        reason === "completed" && mode.group === "practice"
           ? Math.max(previous.bestPracticeScore, sessionMetrics.score)
           : previous.bestPracticeScore,
       bestProductionScore:
-        mode.group === "production"
+        reason === "completed" && mode.group === "production"
           ? Math.max(previous.bestProductionScore, sessionMetrics.score)
           : previous.bestProductionScore,
       sessions: [session, ...previous.sessions].slice(0, 8),
@@ -1383,6 +1483,17 @@ export function useTypingSession({
 
   function finishTimedOutSession() {
     finishSession();
+  }
+
+  function isSessionClosedForInput() {
+    if (isFinished || hasFinishedSessionRef.current) {
+      return true;
+    }
+    if (startedAt !== null && getSessionElapsedSeconds(Date.now()) >= durationSeconds) {
+      finishTimedOutSession();
+      return true;
+    }
+    return false;
   }
 
   function selectMode(nextModeId: ModeId) {
@@ -1433,7 +1544,7 @@ export function useTypingSession({
   }
 
   function updateSettings(nextSettings: Partial<AppSettings>) {
-    setStored((previous) => ({
+    updateStored((previous) => ({
       ...previous,
       settings: normalizeAppSettings({
         ...previous.settings,
@@ -1443,7 +1554,6 @@ export function useTypingSession({
   }
 
   function clearLocalData(scope: LocalDataClearScope = "all") {
-    const removed = removeUltitypeLocalStorage(scope);
     const resetThemeId = scope === "user-data"
       ? themeSelection.selectedThemeId
       : getWeeklyChallengeThemeId(new Date(Date.now()));
@@ -1453,16 +1563,38 @@ export function useTypingSession({
       clearPracticeLanguagePreference();
     }
 
-    skipNextPersistRef.current = scope === "all" && removed;
-    const nextStored = createClearedStoredState(stored, scope);
-    cacheStoredState(nextStored, scope === "all" ? removed : undefined);
-    setStored(nextStored);
+    if (scope === "all") {
+      storedUpdateRevisionRef.current += 1;
+      const nextStored = createClearedStoredState(stored, "all");
+      publishStoredState(nextStored, false);
+      setStored(nextStored);
+      void clearAllStoredData();
+    } else {
+      removeUltitypeLocalStorage(scope);
+      updateStored((previous) => createClearedStoredState(previous, scope));
+    }
+
     setModeId("practice-accuracy");
     const nextLanguage = scope === "user-data" ? challengeLanguage : "ja";
     setChallengeLanguage(nextLanguage);
     setProductionDuration(300);
     resetSession(nextLanguage, resetThemeId);
     setScreen("mode-select");
+  }
+
+  function updateStored(update: (current: StoredState) => StoredState) {
+    const revision = ++storedUpdateRevisionRef.current;
+    pendingStoredUpdatesRef.current += 1;
+    setStored(update);
+
+    void persistStoredStateUpdate(update).then(({ state, persisted }) => {
+      pendingStoredUpdatesRef.current -= 1;
+      if (revision !== storedUpdateRevisionRef.current) {
+        return;
+      }
+
+      setStored(persisted ? readStoredState(getBrowserLocalStorage()) : state);
+    });
   }
 
   function recordKey(
@@ -1533,7 +1665,7 @@ export function useTypingSession({
   }
 
   function handleDirectKeyDown(event: DirectKeyEvent) {
-    if (acceptsTextInput || isFinished || isDirectInputShortcut(event)) {
+    if (acceptsTextInput || isDirectInputShortcut(event) || isSessionClosedForInput()) {
       return;
     }
 
@@ -1656,7 +1788,7 @@ export function useTypingSession({
   }
 
   function handleImeKeyDown(event: ReactKeyboardEvent<HTMLTextAreaElement>) {
-    if (!acceptsTextInput || isFinished) {
+    if (!acceptsTextInput || isSessionClosedForInput()) {
       return;
     }
 
@@ -1778,12 +1910,15 @@ export function useTypingSession({
     advanceChallenge();
   }
 
-  function handleImeInput(nextInput: string) {
+  function handleImeInput(nextInput: string, nativeEvent?: Event) {
     if (
+      isBulkTextInsertion("input", nativeEvent) ||
       !shouldAcceptImeTextInputChange({
         acceptsTextInput,
         imeEmptyEnterDebt,
-      })
+      }) ||
+      isSessionClosedForInput() ||
+      nextInput.length > currentDisplay.length * 2
     ) {
       return;
     }
@@ -1808,7 +1943,7 @@ export function useTypingSession({
   }
 
   function handleImeCompositionStart(currentInput: string) {
-    if (!acceptsTextInput || imeEmptyEnterDebt > 0) {
+    if (!acceptsTextInput || imeEmptyEnterDebt > 0 || isSessionClosedForInput()) {
       return;
     }
 
@@ -1816,6 +1951,9 @@ export function useTypingSession({
   }
 
   function handleImeCompositionEnd(nextInput: string) {
+    if (!acceptsTextInput || isSessionClosedForInput()) {
+      return;
+    }
     setCommittedInputBeforeComposition(null);
     handleImeInput(nextInput);
   }
@@ -1827,13 +1965,15 @@ export function useTypingSession({
       | CompositionEvent<HTMLTextAreaElement>
       | DragEvent<HTMLTextAreaElement>,
   ) {
-    if (!acceptsTextInput) {
+    if (!acceptsTextInput || isBulkTextInsertion(event.type, event.nativeEvent)) {
       event.preventDefault();
     }
   }
 
   return {
     settingsReady: hasLoadedStoredState,
+    challengeDataReady,
+    challengeLoadFailed,
     bestPracticeRank,
     bestProductionRank,
     challengeLanguage,
@@ -1958,6 +2098,10 @@ export function useTypingSession({
     metrics: visibleMetrics,
     stats,
     changeChallengeLanguage,
+    retryChallengeLoad: () => {
+      setChallengeLoadFailureKey(null);
+      setChallengeLoadAttempt((attempt) => attempt + 1);
+    },
     selectChallengeTheme,
     clearLocalData,
     selectMode,

@@ -102,6 +102,14 @@
   padding: 18px;
 }
 
+.challengeDataStatus {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
 .practicePanel.directPanel {
   min-height: auto;
 }

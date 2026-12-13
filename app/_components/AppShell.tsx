@@ -19,22 +19,39 @@ type AppShellProps = {
 
 export function AppShell({ children, className, sessionOptions }: AppShellProps) {
   const session = useTypingSession(sessionOptions);
+  const isZenDimmed =
+    session.screen === "typing" &&
+    session.typingPanelProps.startedAt !== null &&
+    !session.typingPanelProps.isFinished &&
+    session.settings.typingLayoutMode === "focus";
 
   return (
     <LocaleProvider language={session.settings.appLanguage} ready={session.settingsReady}>
-      {(language) => <main data-app-shell className={cx(css(styles, "shell"), className)}>
-        <AppHeader
-          bestPracticeRank={session.bestPracticeRank}
-          bestPracticeScore={session.bestPracticeScore}
-          bestProductionRank={session.bestProductionRank}
-          bestProductionScore={session.bestProductionScore}
-          soundSettings={session.settings}
-        />
-        <MobileViewportWarning />
-        {children(language === session.settings.appLanguage ? session : {
-          ...session, settings: { ...session.settings, appLanguage: language },
-        })}
-      </main>}
+      {(language) => (
+        <main
+          data-app-shell
+          data-zen-active={isZenDimmed ? "true" : undefined}
+          className={cx(css(styles, "shell"), className)}
+        >
+          <AppHeader
+            bestPracticeRank={session.bestPracticeRank}
+            bestPracticeScore={session.bestPracticeScore}
+            bestProductionRank={session.bestProductionRank}
+            bestProductionScore={session.bestProductionScore}
+            isZenDimmed={isZenDimmed}
+            soundSettings={session.settings}
+          />
+          <MobileViewportWarning />
+          {children(
+            language === session.settings.appLanguage
+              ? session
+              : {
+                  ...session,
+                  settings: { ...session.settings, appLanguage: language },
+                },
+          )}
+        </main>
+      )}
     </LocaleProvider>
   );
 }

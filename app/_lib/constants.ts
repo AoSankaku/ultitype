@@ -228,6 +228,8 @@ export const initialSettings: AppSettings = {
   consecutiveMistypeRetireCount: 0,
   accuracyRetireBorderPercent: 0,
   theme: "dark",
+  visualStyle: "chronograph",
+  typingLayoutMode: "focus",
   soundVolume: 0.7,
   typingSoundEnabled: true,
   uiSoundEnabled: true,

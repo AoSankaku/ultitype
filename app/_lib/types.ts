@@ -12,6 +12,8 @@ export type ChallengeLanguage = "ja" | "en";
 export type { AppLanguage } from "./locale-codes";
 import type { AppLanguage } from "./locale-codes";
 export type Theme = "dark" | "light";
+export type VisualStyle = "chronograph" | "editorial" | "monolith";
+export type TypingLayoutMode = "focus" | "telemetry";
 export type StrictMistakeDisplayMode = "overwrite" | "insert" | "none";
 export type RomajiMarkerMode = "character" | "token";
 export type JapaneseFontFamily =
@@ -113,6 +115,8 @@ export type AppSettings = {
   consecutiveMistypeRetireCount: number;
   accuracyRetireBorderPercent: number;
   theme: Theme;
+  visualStyle: VisualStyle;
+  typingLayoutMode: TypingLayoutMode;
   soundVolume: number;
   typingSoundEnabled: boolean;
   uiSoundEnabled: boolean;

@@ -276,6 +276,8 @@ export function normalizeAppSettings(settings: AppSettings): AppSettings {
     topDisplayMetricIds: normalizeTopDisplayMetricIds(settings.topDisplayMetricIds),
     targetDisplayOrder: normalizeTargetDisplayOrder(settings.targetDisplayOrder),
     enSpaceDisplay: normalizeEnSpaceDisplay(settings.enSpaceDisplay),
+    visualStyle: normalizeVisualStyle(settings.visualStyle),
+    typingLayoutMode: normalizeTypingLayoutMode(settings.typingLayoutMode),
   };
 }
 
@@ -396,6 +398,10 @@ export function normalizeStoredState(storedState: unknown) {
         storedSettings?.targetDisplayOrder ?? [...defaultTargetDisplayOrder],
       enSpaceDisplay:
         storedSettings?.enSpaceDisplay ?? initialSettings.enSpaceDisplay,
+      visualStyle:
+        storedSettings?.visualStyle ?? initialSettings.visualStyle,
+      typingLayoutMode:
+        storedSettings?.typingLayoutMode ?? initialSettings.typingLayoutMode,
       consecutiveMistypeRetireCount:
         storedSettings?.consecutiveMistypeRetireCount ??
         initialSettings.consecutiveMistypeRetireCount,
@@ -614,6 +620,18 @@ function normalizeEnSpaceDisplay(value: AppSettings["enSpaceDisplay"]) {
   return value === "glyph" || value === "underscore" || value === "box"
     ? value
     : initialSettings.enSpaceDisplay;
+}
+
+function normalizeVisualStyle(value: AppSettings["visualStyle"]) {
+  return value === "chronograph" || value === "editorial" || value === "monolith"
+    ? value
+    : initialSettings.visualStyle;
+}
+
+function normalizeTypingLayoutMode(value: AppSettings["typingLayoutMode"]) {
+  return value === "focus" || value === "telemetry"
+    ? value
+    : initialSettings.typingLayoutMode;
 }
 
 function getLegacyFuriganaFontScale(settings: LegacyAppSettings | undefined, kanjiFontSize: number) {

@@ -478,3 +478,18 @@ messages:
   challengeLoading: "Loading challenge text."
   challengeLoadFailed: "Could not load the challenge text."
   challengeLoadRetry: "Retry"
+  外観スタイル: Visual style
+  配色と質感のスタイルを切り替える: Switch the color palette and surface style.
+  クロノグラフ: Chronograph
+  インク＆ペーパー: Ink & Paper
+  ソフト・モノリス: Soft Monolith
+  タイピング表示モード: Typing display mode
+  入力中は集中表示を基本とし、配信・分析用にライブ計測の常時表示へ切り替えられます。: Use focus view by default during typing, or switch to a live telemetry view
+    for streaming and analysis.
+  フォーカス: Focus
+  配信・計測: Telemetry
+  フォーカスモード: Focus mode
+  配信・計測モード: Telemetry mode
+  フォーカスモードへ切替: Switch to Focus mode
+  配信・計測モードへ切替: Switch to Telemetry mode
+  すべて: All

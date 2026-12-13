@@ -21,7 +21,8 @@ messages:
   練習画面のモックを見ながら入力方式と表示を調整する: Eingabe und Anzeige mit einer Übungsvorschau anpassen
   開く: Öffnen
   サウンド: Klang
-  タイプ音とUI/結果音の音量、カテゴリ別のON/OFFを調整します。: Lautstärke für Tipp-, Oberflächen- und Ergebnisklänge anpassen und Kategorien ein- oder ausschalten.
+  タイプ音とUI/結果音の音量、カテゴリ別のON/OFFを調整します。: Lautstärke für Tipp-, Oberflächen- und
+    Ergebnisklänge anpassen und Kategorien ein- oder ausschalten.
   音量: Lautstärke
   タイプ音: Tippgeräusche
   UI/結果音: Oberflächen- und Ergebnisklänge
@@ -41,14 +42,16 @@ messages:
   0% で無効: 0 % deaktiviert diese Option
   その他の設定: Weitere Einstellungen
   次の課題の表示文字数: Länge der Vorschau auf den nächsten Text
-  短文練習モードで次に出る課題文の冒頭を表示する。0文字で非表示: Zeigt den Anfang des nächsten Textes während der Kurztextübung. Mit 0 wird sie ausgeblendet.
+  短文練習モードで次に出る課題文の冒頭を表示する。0文字で非表示: Zeigt den Anfang des nächsten Textes während
+    der Kurztextübung. Mit 0 wird sie ausgeblendet.
   文字: Zeichen
   次の課題の表示文字数を調整: Vorschau-Länge anpassen
   次の課題の表示文字数を増やす: Vorschau verlängern
   次の課題の表示文字数を減らす: Vorschau verkürzen
   危険な操作: Kritische Aktionen
   データと設定を消去: Daten und Einstellungen löschen
-  ユーザーデータだけの削除、設定だけの初期化、またはその両方を選ぶ: Wähle, ob du Nutzerdaten löschen, Einstellungen zurücksetzen oder beides möchtest.
+  ユーザーデータだけの削除、設定だけの初期化、またはその両方を選ぶ: Wähle, ob du Nutzerdaten löschen,
+    Einstellungen zurücksetzen oder beides möchtest.
   ユーザーデータ: Nutzerdaten
   設定を初期化: Einstellungen zurücksetzen
   両方: Beides
@@ -56,20 +59,26 @@ messages:
   設定をすべて初期値に戻します。スコアと履歴は残します。よろしいですか？: Alle Einstellungen zurücksetzen, Punktzahlen und Verlauf behalten?
   スコア、履歴、設定をすべて削除します。よろしいですか？: Alle Punktzahlen, den Verlauf und die Einstellungen löschen?
   アプリの表示言語: Oberflächensprache
-  画面に表示する言語を選択します。練習する言語はモード選択画面で変更できます。: Wähle die Oberflächensprache. Die Übungssprache lässt sich im Modusauswahlbildschirm ändern.
+  画面に表示する言語を選択します。練習する言語はモード選択画面で変更できます。: Wähle die Oberflächensprache. Die
+    Übungssprache lässt sich im Modusauswahlbildschirm ändern.
   日本語: Japanisch
   English: Englisch
   ダーク: Dunkel
   ライト: Hell
   この画面幅はサポート対象外です: Diese Bildschirmbreite wird nicht unterstützt
-  UltiType は 520px 以上のデスクトップ画面向けです。現在の表示ではデスクトップ向けレイアウトを維持します。: UltiType ist für Desktopbildschirme ab 520 px ausgelegt. Bei der aktuellen Größe bleibt das Desktoplayout bestehen.
+  UltiType は 520px 以上のデスクトップ画面向けです。現在の表示ではデスクトップ向けレイアウトを維持します。:
+    UltiType ist für Desktopbildschirme ab 520 px ausgelegt. Bei der aktuellen
+    Größe bleibt das Desktoplayout bestehen.
   以後表示しない: Nicht mehr anzeigen
   警告を閉じる: Hinweis schließen
   ランク到達状況: Rangfortschritt
   スコア計算式: Punktformel
   基本のスコア計算式: Grundformel
   打鍵/秒 × 1000 × 正確率^モード係数 × 補正: Anschläge/s × 1000 × Genauigkeit^Modusfaktor × Modifikator
-  正確率は正しく入力した文字数 ÷ 入力を試みた文字数です。均等モードのみ、打鍵間隔の安定度が補正として加わります。: Genauigkeit ist die Zahl korrekter Zeichen geteilt durch die Zahl der Eingabeversuche. Nur im Modus Gleichmäßigkeit fließt die Tastenrhythmusstabilität als Modifikator ein.
+  正確率は正しく入力した文字数 ÷ 入力を試みた文字数です。均等モードのみ、打鍵間隔の安定度が補正として加わります。: Genauigkeit ist die
+    Zahl korrekter Zeichen geteilt durch die Zahl der Eingabeversuche. Nur im
+    Modus Gleichmäßigkeit fließt die Tastenrhythmusstabilität als Modifikator
+    ein.
   正確率係数: Genauigkeitsfaktor
   補正: Modifikator
   安定度: Stabilität
@@ -104,7 +113,8 @@ messages:
   まだ保存されたセッションはありません。: Es wurden noch keine Sitzungen gespeichert.
   Recent Sessions: Letzte Sitzungen
   ランク: Rang
-  500点未満はランクなし、500点から G0 が始まり、基準スコアはランクごとに90点ずつ上がります。: Unter 500 Punkten gibt es keinen Rang. G0 beginnt bei 500 und jeder Rang steigt um 90 Punkte.
+  500点未満はランクなし、500点から G0 が始まり、基準スコアはランクごとに90点ずつ上がります。: Unter 500 Punkten gibt es
+    keinen Rang. G0 beginnt bei 500 und jeder Rang steigt um 90 Punkte.
   入力待ち: Warten auf Eingabe
   課題終了まで非表示: Bis zum Ende des Textes ausgeblendet
   正誤率: Genauigkeit
@@ -142,8 +152,10 @@ messages:
   resize typing input: Tippfeldgröße ändern
   Rank hidden for the first 30 seconds: Rang in den ersten 30 Sekunden ausgeblendet
   タイピング: Tippen
-  速度だけじゃない。精度と安定性まで、次の一打へ。: "Es geht nicht nur um Tempo: Jeder Anschlag zählt für Genauigkeit und Rhythmus."
-  速さだけじゃない。精度と安定性まで、次の一打へ。: "Es geht nicht nur um Tempo: Jeder Anschlag zählt für Genauigkeit und Rhythmus."
+  速度だけじゃない。精度と安定性まで、次の一打へ。: "Es geht nicht nur um Tempo: Jeder Anschlag zählt für
+    Genauigkeit und Rhythmus."
+  速さだけじゃない。精度と安定性まで、次の一打へ。: "Es geht nicht nur um Tempo: Jeder Anschlag zählt für
+    Genauigkeit und Rhythmus."
   Tips: Tipps
   typing practice: Tippen üben
   Live Analysis: Live-Analyse
@@ -154,41 +166,55 @@ messages:
   Share APIが使えないため、画像を保存して投稿文をコピーしました。: Share API nicht verfügbar. Bild gespeichert und Beitragstext kopiert.
   "{service}を開きます。画像はPNG保存から添付してください。": "{service} wird geöffnet. PNG-Bild speichern und dem Beitrag anhängen."
   "{service}を開きました。投稿画面にリザルト画像を貼り付けてください。": "{service} wurde geöffnet. Füge das Ergebnisbild in den Beitrag ein."
-  "{service}を開き、リザルト画像を保存しました。投稿画面で添付してください。": "{service} wurde geöffnet und das Ergebnisbild gespeichert. Hänge es an den Beitrag an."
+  "{service}を開き、リザルト画像を保存しました。投稿画面で添付してください。": "{service} wurde geöffnet und das
+    Ergebnisbild gespeichert. Hänge es an den Beitrag an."
   投稿テンプレートをコピーしました。: Beitragsvorlage kopiert.
   投稿テンプレートをコピーできませんでした。: Beitragsvorlage konnte nicht kopiert werden.
   SNS用リザルト画像: Ergebnisbild für soziale Netzwerke
   share.imageDescription: Ergebnisbild für {theme}. Rang {rank}, {score} Punkte
   文言をコピー: Text kopieren
-  各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Die Beitragsvorlage ist in den Veröffentlichungsfenstern der Netzwerke bereits eingetragen. Bild einfügen oder bei nicht unterstützten Browsern speichern und anhängen.
+  各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Die Beitragsvorlage ist
+    in den Veröffentlichungsfenstern der Netzwerke bereits eingetragen. Bild
+    einfügen oder bei nicht unterstützten Browsern speichern und anhängen.
   pre-session tip: Tipp vor der Sitzung
   post-session tip: Tipp nach der Sitzung
   本番モードは開始後の入力だけを採点します。: Im Wertungsmodus zählen nur Eingaben nach dem Start.
   本番モードは仮レーティング A0 以上で解放されます。: Der Wertungsmodus wird ab dem vorläufigen Rang A0 freigeschaltet.
   IMEあり本番では行を課題と一致させてから Enter で提出します。: Im IME-Wertungsmodus die Zeile an den Text anpassen und mit Enter absenden.
-  500点未満は NR、500点以上は G0、以降は90点ごとにランクが上がります。: "Unter 500 Punkten: kein Rang; G0 beginnt bei 500. Danach steigt der Rang alle 90 Punkte."
+  500点未満は NR、500点以上は G0、以降は90点ごとにランクが上がります。: "Unter 500 Punkten: kein Rang; G0
+    beginnt bei 500. Danach steigt der Rang alle 90 Punkte."
   練習モードの仮レーティングは、本番モード解放の条件として使われます。: Der vorläufige Übungsrang schaltet den Wertungsmodus frei.
   次の課題プレビューは設定画面で表示方式と長さを変更できます。: Vorschauart und Länge des nächsten Textes in den Einstellungen ändern.
-  正確無比とIMEあり本番では、ミスをBackspaceで戻すまで先に進めません。: In Präzision und IME-Wertung Fehler mit Backspace korrigieren, bevor es weitergeht.
+  正確無比とIMEあり本番では、ミスをBackspaceで戻すまで先に進めません。: In Präzision und IME-Wertung Fehler
+    mit Backspace korrigieren, bevor es weitergeht.
   自動リタイアは、設定から有効にできます。: Den automatischen Abbruch in den Einstellungen aktivieren.
   自分の「つまづきパターン」を理解するのが、成長に不可欠です。: Die eigenen Fehlermuster zu verstehen, ist wichtig für den Fortschritt.
-  たいてい、他人より自分自身と競争するほうが良い結果が出ます。: Meistens bringt es bessere Ergebnisse, sich mit sich selbst statt mit anderen zu messen.
+  たいてい、他人より自分自身と競争するほうが良い結果が出ます。: Meistens bringt es bessere Ergebnisse, sich mit
+    sich selbst statt mit anderen zu messen.
   楽だからといって「エンジニア座り」をしていると、腰を壊すので気をつけましょう。: Eine bequeme, aber gekrümmte Sitzhaltung kann dem Rücken schaden.
-  最高のパフォーマンスを出したいときは、まず机から離れ、爪の長さを確認するといいかも。: Für beste Leistung kurz vom Schreibtisch wegtreten und die Fingernägel prüfen.
+  最高のパフォーマンスを出したいときは、まず机から離れ、爪の長さを確認するといいかも。: Für beste Leistung kurz vom
+    Schreibtisch wegtreten und die Fingernägel prüfen.
   肩と手首の力を抜き、キーを押す力を必要最小限にすると次の入力が軽くなります。: Schultern und Handgelenke entspannen. Tasten nur so fest wie nötig drücken.
-  焦るより、遅くても正確にやるほうがすべてのモードでスコアが伸びます。: In jedem Modus verbessert Genauigkeit die Punktzahl mehr als schnelles Tippen mit Fehlern.
+  焦るより、遅くても正確にやるほうがすべてのモードでスコアが伸びます。: In jedem Modus verbessert Genauigkeit die
+    Punktzahl mehr als schnelles Tippen mit Fehlern.
   1日に長時間練習しすぎないようにしましょう。腱鞘炎になります。: Nicht zu lange am Stück üben, um Sehnenreizungen zu vermeiden.
-  英文はだいぶ日本語文と感覚が違います。分けて練習しましょう。: Englisch und Japanisch tippen sich sehr unterschiedlich. Übe beide Sprachen getrennt.
+  英文はだいぶ日本語文と感覚が違います。分けて練習しましょう。: Englisch und Japanisch tippen sich sehr
+    unterschiedlich. Übe beide Sprachen getrennt.
   一瞬一瞬のブーストよりも、安定してスラスラ打てるほうがスコアが伸びます。: Ein gleichmäßiger Rhythmus bringt mehr als kurze Geschwindigkeitsschübe.
-  単語で反射神経を競わず、長文で実力を磨くのがオススメ。: Mit langen Texten Fähigkeiten aufbauen statt einzelne Wörter als Reaktionstest tippen.
+  単語で反射神経を競わず、長文で実力を磨くのがオススメ。: Mit langen Texten Fähigkeiten aufbauen statt
+    einzelne Wörter als Reaktionstest tippen.
   文字をうったら、すぐにホームポジションに戻しましょう。: Nach jedem Anschlag die Finger zur Grundstellung zurückführen.
   打鍵中、手元を絶対に見てはいけません。絶対です。: Beim Tippen nicht auf die Hände schauen. Wirklich nicht.
   できるだけ、毎日練習しましょう。それが最短ルートです。: Wenn möglich täglich üben. Das ist der schnellste Weg zum Fortschritt.
-  ずっと練習をするより、実用もするほうが伸びやすくなります。: Übung und alltägliches Schreiben abwechseln, um leichter Fortschritte zu machen.
-  ミスしたキー単体よりも、ミスした組み合わせを見つける方が役に立つかも。: Es kann hilfreicher sein, fehleranfällige Tastenkombinationen zu finden als einzelne Tasten zu untersuchen.
+  ずっと練習をするより、実用もするほうが伸びやすくなります。: Übung und alltägliches Schreiben abwechseln, um
+    leichter Fortschritte zu machen.
+  ミスしたキー単体よりも、ミスした組み合わせを見つける方が役に立つかも。: Es kann hilfreicher sein, fehleranfällige
+    Tastenkombinationen zu finden als einzelne Tasten zu untersuchen.
   常に先読みを意識してみよう。: Beim Tippen versuchen, einige Wörter vorauszulesen.
-  高速化とは、文字を速く打つことではなく、迷う時間を減らすこと。: Schneller werden heißt weniger zögern, nicht nur die Finger schneller zu bewegen.
-  「ci」や「le」など、早く打てる別ルートも無理のない範囲で試してみよう。: Wenn es sich gut anfühlt, alternative Eingabefolgen wie „ci“ oder „le“ ausprobieren.
+  高速化とは、文字を速く打つことではなく、迷う時間を減らすこと。: Schneller werden heißt weniger zögern, nicht
+    nur die Finger schneller zu bewegen.
+  「ci」や「le」など、早く打てる別ルートも無理のない範囲で試してみよう。: Wenn es sich gut anfühlt, alternative
+    Eingabefolgen wie „ci“ oder „le“ ausprobieren.
   入力画面設定: Einstellungen des Eingabebildschirms
   画面設定: Anzeigeeinstellungen
   入力画面のプレビュー: Vorschau des Eingabebildschirms
@@ -206,15 +232,18 @@ messages:
   ローマ字・英語課題文に使うGoogle Fonts: Google Fonts für Romaji und englische Texte
   英語フォント: Englische Schriftart
   入力画面の表示順: Reihenfolge der Elemente auf dem Eingabebildschirm
-  ドラッグで入力画面の行順を変更する。非表示中の項目も順序を保持する: Zeilen per Ziehen neu anordnen. Ausgeblendete Elemente behalten ihre Position.
+  ドラッグで入力画面の行順を変更する。非表示中の項目も順序を保持する: Zeilen per Ziehen neu anordnen. Ausgeblendete
+    Elemente behalten ihre Position.
   表示中: Sichtbar
   非表示中: Ausgeblendet
   上部表示情報: Anzeige oben
   表示する情報: Anzuzeigende Informationen
-  残り時間を外しても、残り時間バーは表示されます。: Der Balken für die Restzeit bleibt auch sichtbar, wenn die Restzeit ausgeblendet ist.
+  残り時間を外しても、残り時間バーは表示されます。: Der Balken für die Restzeit bleibt auch sichtbar, wenn
+    die Restzeit ausgeblendet ist.
   入力方式: Eingabemethode
   ローマ字入力法: Romaji-Eingabemethode
-  許容する派生と、ガイドで優先表示する表記を選ぶ: Akzeptierte Varianten und bevorzugte Schreibweise für die Anleitung auswählen.
+  許容する派生と、ガイドで優先表示する表記を選ぶ: Akzeptierte Varianten und bevorzugte Schreibweise für
+    die Anleitung auswählen.
   すべて分割: Alle getrennt
   すべて統合: Alle kombiniert
   個別設定: Benutzerdefiniert
@@ -222,18 +251,21 @@ messages:
   最短優先: Kürzeste Schreibweise bevorzugen
   促音入力: Sokuon-Eingabe
   促音入力候補: Akzeptierte Sokuon-Eingaben
-  「っ」の子音重複と ltsu / xtsu / ltu / xtu の扱いを選ぶ: Festlegen, wie Doppelkonsonanten und ltsu / xtsu / ltu / xtu für っ behandelt werden.
+  「っ」の子音重複と ltsu / xtsu / ltu / xtu の扱いを選ぶ: Festlegen, wie Doppelkonsonanten und
+    ltsu / xtsu / ltu / xtu für っ behandelt werden.
   促音分割を許可: Getrennte Sokuon-Eingabe erlauben
   表示: Bevorzugte Schreibweise
   一般拗音分割入力: Getrennte Eingabe gängiger Yōon erlauben
   「きゃ」を kya だけでなく kila / kixa でも入力できるようにする: きゃ kann dann neben kya auch als kila oder kixa eingegeben werden.
   特殊拗音入力法: Spezielle Yōon-Eingabemethode
-  出現頻度の低い外来語カナを統合形で打つか、分割形で打つかを選ぶ: Festlegen, ob seltenere Lehnwort-Kana kombiniert oder getrennt eingegeben werden.
+  出現頻度の低い外来語カナを統合形で打つか、分割形で打つかを選ぶ: Festlegen, ob seltenere Lehnwort-Kana
+    kombiniert oder getrennt eingegeben werden.
   ローマ字: Romaji
   ローマ字マーカー: Romaji-Markierung
   入力中の位置をローマ字表示に下線で表示する。ON推奨: "Aktuelle Position in der Romaji-Anleitung unterstreichen. Empfohlen: ein."
   ローマ字マーカー単位: Einheit der Romaji-Markierung
-  ローマ字の現在位置を1文字ずつ表示するか、su や shi などの発音単位で表示するかを選ぶ: Festlegen, ob die Markierung zeichenweise oder nach Lauten wie su oder shi weitergeht.
+  ローマ字の現在位置を1文字ずつ表示するか、su や shi などの発音単位で表示するかを選ぶ: Festlegen, ob die Markierung
+    zeichenweise oder nach Lauten wie su oder shi weitergeht.
   文字単位: Nach Zeichen
   発音単位: Nach Laut
   ローマ字の課題文の文字サイズ: Schriftgröße des Romaji-Textes
@@ -267,7 +299,8 @@ messages:
   挿入: Einfügen
   何もしない: Nichts tun
   ランク算出方式: Rangberechnung
-  タイピング中のランク表示に使うスコアの算出方式を選びます。: Festlegen, wie der während der Eingabe angezeigte Rangpunktestand berechnet wird.
+  タイピング中のランク表示に使うスコアの算出方式を選びます。: Festlegen, wie der während der Eingabe angezeigte
+    Rangpunktestand berechnet wird.
   予測値（変動方式）: Hochrechnung (ändert sich während der Sitzung)
   実値（加点方式）: Tatsächlich (hinzugefügte Punkte)
   漢字: Kanji
@@ -345,7 +378,8 @@ messages:
   （今週）: " (diese Woche)"
   日常・趣味: Alltag und Hobbys
   国内旅行: Reisen in Japan
-  Alpha版では本番モードは開発中のためプレイできません。: Wertungsmodi sind noch in Entwicklung und in dieser Alpha-Version nicht verfügbar.
+  Alpha版では本番モードは開発中のためプレイできません。: Wertungsmodi sind noch in Entwicklung und in
+    dieser Alpha-Version nicht verfügbar.
   国内旅行・都道府県: Reisen in Japan · Präfekturen
   国外旅行・ヨーロッパ: Auslandsreisen · Europa
   国外旅行・アフリカ: Auslandsreisen · Afrika
@@ -360,16 +394,19 @@ messages:
   仮レーティング A0 以上で解放: Wird ab einer vorläufigen Übungswertung von A0 freigeschaltet
   正確無比: Präzision
   精度: Genauigkeit
-  ミス後は Backspace で修正。正確率の重みが最も高い練習。: Fehler mit Backspace korrigieren. In diesem Modus zählt Genauigkeit am meisten.
+  ミス後は Backspace で修正。正確率の重みが最も高い練習。: Fehler mit Backspace korrigieren. In diesem
+    Modus zählt Genauigkeit am meisten.
   行雲流水: Fluss
   安定: Rhythmus
-  自然な揺れを許容し、打鍵リズムの安定度をスコアに乗算する練習。: Gleichmäßigen Tipprhythmus üben. Seine Beständigkeit multipliziert die Punktzahl.
+  自然な揺れを許容し、打鍵リズムの安定度をスコアに乗算する練習。: Gleichmäßigen Tipprhythmus üben. Seine
+    Beständigkeit multipliziert die Punktzahl.
   音速打破: Geschwindigkeit
   速度: Geschwindigkeit
   正確率の重みを軽くし、速度の限界を測る練習。: Tempo mit geringerer Gewichtung der Genauigkeit testen.
   本番 IMEなし: Wertung · IME aus
   本番: Wertung
-  時間を決めて行う本番測定。変換なしで長文を連続処理する。: Zeitlich begrenzte Wertung. Lange Texte ohne IME-Konvertierung fortlaufend eingeben.
+  時間を決めて行う本番測定。変換なしで長文を連続処理する。: Zeitlich begrenzte Wertung. Lange Texte ohne
+    IME-Konvertierung fortlaufend eingeben.
   本番 IMEあり: Wertung · IME an
   行単位で課題と一致させて Enter で提出する。: Text mit dem IME abgleichen und zum Absenden Enter drücken.
   英語学習: Englisch lernen
@@ -453,3 +490,18 @@ messages:
   challengeLoading: "Aufgabentext wird geladen."
   challengeLoadFailed: "Aufgabentext konnte nicht geladen werden."
   challengeLoadRetry: "Erneut versuchen"
+  外観スタイル: Visueller Stil
+  配色と質感のスタイルを切り替える: Farbpalette und Oberflächenstil wechseln.
+  クロノグラフ: Chronograph
+  インク＆ペーパー: Tinte & Papier
+  ソフト・モノリス: Soft-Monolith
+  タイピング表示モード: Tipp-Anzeigemodus
+  入力中は集中表示を基本とし、配信・分析用にライブ計測の常時表示へ切り替えられます。: Standardmäßig ablenkungsfreie Fokusansicht nutzen oder für Streaming und
+    Analyse auf Live-Telemetrie umschalten.
+  フォーカス: Fokus
+  配信・計測: Telemetrie
+  フォーカスモード: Fokusmodus
+  配信・計測モード: Telemetriemodus
+  フォーカスモードへ切替: Zum Fokusmodus wechseln
+  配信・計測モードへ切替: Zum Telemetriemodus wechseln
+  すべて: Alle

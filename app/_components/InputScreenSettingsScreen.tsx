@@ -2,7 +2,7 @@
 
 import { useI18n } from "../_lib/i18n";
 
-import { ArrowLeft, FastForward, MonitorCog, Pause, Play, Wrench } from "lucide-react";
+import { ArrowLeft, FastForward, Pause, Play, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import mockJapaneseText from "@/src/lib/challenge-data/_mock/ja-mock.txt" with { type: "text" };
 import {
@@ -10,14 +10,25 @@ import {
   parseJapaneseChallengeText,
 } from "@/src/lib/challenge-text";
 import { createRomajiInputTarget, getRank, modes } from "@/src/lib/typing";
-import { removeRomajiVisualSpaces } from "../_lib/challenge-utils-core";
 import { collectCenterScrollChallenges, centerScrollContextMaximumChallenges } from "../_lib/center-scroll-context";
 import { css } from "../_lib/css-module";
 import { initialStats } from "../_lib/constants";
 import type { AppSettings } from "../_lib/types";
 import { InputSettingsSections } from "./InputSettingsSections";
+import {
+  calculateAnimatedMockChallengeProgress,
+  calculateAnimatedMockInputProgress,
+  calculateStickyPreviewScale,
+  initialMockElapsedMs,
+} from "./input-settings/preview-helpers";
 import { TypingPanel } from "./TypingPanel";
 import styles from "./SettingsScreen.module.css";
+
+export {
+  calculateAnimatedMockChallengeProgress,
+  calculateAnimatedMockInputProgress,
+  calculateStickyPreviewScale,
+};
 
 type InputScreenSettingsScreenProps = {
   settings: AppSettings;
@@ -44,101 +55,6 @@ type StickyPreviewLayout = {
   scale: number;
 };
 
-const mockInputCharactersPerSecond = 5;
-const initialMockElapsedMs = 1400;
-
-export function calculateStickyPreviewScale(contentHeight: number, viewportHeight: number) {
-  if (contentHeight <= 0 || viewportHeight <= 0) {
-    return 1;
-  }
-
-  const maxHeight = viewportHeight * 0.5;
-  return contentHeight > maxHeight ? maxHeight / contentHeight : 1;
-}
-
-export function calculateAnimatedMockInputProgress(
-  guide: string,
-  elapsedMs: number,
-  charactersPerSecond = mockInputCharactersPerSecond,
-) {
-  const target = removeRomajiVisualSpaces(guide);
-
-  if (!target) {
-    return {
-      completedPrompts: 0,
-      input: "",
-      targetLength: 0,
-    };
-  }
-
-  const typedCharacters = Math.max(0, Math.floor((elapsedMs / 1000) * charactersPerSecond));
-
-  return {
-    completedPrompts: Math.floor(typedCharacters / target.length),
-    input: target.slice(0, typedCharacters % target.length),
-    targetLength: target.length,
-  };
-}
-
-export function calculateAnimatedMockChallengeProgress(
-  guides: string[],
-  elapsedMs: number,
-  charactersPerSecond = mockInputCharactersPerSecond,
-) {
-  const targets = guides.map((guide) => removeRomajiVisualSpaces(guide));
-  const totalTargetLength = targets.reduce((total, target) => total + target.length, 0);
-
-  if (targets.length === 0 || totalTargetLength === 0) {
-    return {
-      completedPrompts: 0,
-      currentChallengeIndex: 0,
-      input: "",
-      nextChallengeIndex: 0,
-      previousChallengeIndex: null as number | null,
-      targetLength: 0,
-    };
-  }
-
-  const typedCharacters = Math.max(0, Math.floor((elapsedMs / 1000) * charactersPerSecond));
-  const completedCycles = Math.floor(typedCharacters / totalTargetLength);
-  let remainingCharacters = typedCharacters % totalTargetLength;
-  let completedPromptsInCycle = 0;
-  let currentChallengeIndex = 0;
-
-  for (let index = 0; index < targets.length; index += 1) {
-    const targetLength = targets[index]?.length ?? 0;
-
-    if (targetLength <= remainingCharacters) {
-      remainingCharacters -= targetLength;
-      completedPromptsInCycle += 1;
-      continue;
-    }
-
-    currentChallengeIndex = index;
-    break;
-  }
-
-  if (completedPromptsInCycle >= targets.length) {
-    currentChallengeIndex = 0;
-    completedPromptsInCycle = 0;
-    remainingCharacters = 0;
-  }
-
-  const completedPrompts = completedCycles * targets.length + completedPromptsInCycle;
-
-  return {
-    completedPrompts,
-    currentChallengeIndex,
-    input: (targets[currentChallengeIndex] ?? "").slice(0, remainingCharacters),
-    nextChallengeIndex: (currentChallengeIndex + 1) % targets.length,
-    previousChallengeIndex:
-      completedPrompts > 0
-        ? (currentChallengeIndex - 1 + targets.length) % targets.length
-        : null,
-    targetLength: targets[currentChallengeIndex]?.length ?? 0,
-  };
-}
-
 export function InputScreenSettingsScreen({
   settings,
   onBack,
@@ -151,6 +67,7 @@ export function InputScreenSettingsScreen({
   const [mockElapsedMs, setMockElapsedMs] = useState(initialMockElapsedMs);
   const [mockPlaybackMode, setMockPlaybackMode] = useState<"slow" | "fast" | "paused">("slow");
   const [previewLength, setPreviewLength] = useState<"short" | "long">("short");
+  const [activeCategoryTab, setActiveCategoryTab] = useState<"all" | "top-display" | "input-method" | "input-screen">("all");
   const [longPreviewChallenges, setLongPreviewChallenges] = useState<ReturnType<typeof createJapaneseDirectChallenges> | null>(null);
   const isMockPaused = mockPlaybackMode === "paused";
   const currentKeysPerSecond = mockPlaybackMode === "fast" ? 10 : 5;
@@ -328,10 +245,6 @@ export function InputScreenSettingsScreen({
     <section className={css(styles, "settings-screen input-screen-settings-screen")} aria-label={t("入力画面設定")}>
       <div className={css(styles, "settings-head")}>
         <div>
-          <div className={css(styles, "panel-heading")}>
-            <MonitorCog size={18} />
-            <span>{t("画面設定")}</span>
-          </div>
           <h2>{t("入力画面設定")}</h2>
         </div>
         <button className={css(styles, "icon-button")} onClick={onBack} title={t("戻る")} type="button">
@@ -460,6 +373,8 @@ export function InputScreenSettingsScreen({
               strictMistakeInput=""
               topDisplayMetricIds={settings.topDisplayMetricIds}
               enSpaceDisplay={settings.enSpaceDisplay}
+              theme={settings.theme}
+              visualStyle={settings.visualStyle}
               onBackToModeSelect={() => undefined}
               onImeCompositionEnd={() => undefined}
               onImeCompositionStart={() => undefined}
@@ -471,10 +386,35 @@ export function InputScreenSettingsScreen({
             />
           </div>
         </div>
+        <div className={css(styles, "studio-category-tabs")} role="tablist" aria-label={t("入力画面設定")}>
+          {(
+            [
+              { id: "all", label: "すべて" },
+              { id: "top-display", label: "上部表示情報" },
+              { id: "input-method", label: "入力方式" },
+              { id: "input-screen", label: "入力画面" },
+            ] as const
+          ).map((tab) => (
+            <button
+              aria-selected={activeCategoryTab === tab.id}
+              className={css(styles, "studio-tab", activeCategoryTab === tab.id ? "selected" : "")}
+              key={tab.id}
+              onClick={() => setActiveCategoryTab(tab.id)}
+              role="tab"
+              type="button"
+            >
+              {t(tab.label)}
+            </button>
+          ))}
+        </div>
       </section>
 
       <div className={css(styles, "settings-list")}>
-        <InputSettingsSections settings={settings} onChange={onChange} />
+        <InputSettingsSections
+          activeCategory={activeCategoryTab}
+          settings={settings}
+          onChange={onChange}
+        />
       </div>
     </section>
   );

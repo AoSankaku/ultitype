@@ -66,7 +66,10 @@ import type {
   RuntimeStats,
   StrictMistakeDisplayMode,
   TargetDisplayElementId,
+  Theme,
   TopDisplayMetricId,
+  TypingLayoutMode,
+  VisualStyle,
 } from "../../_lib/types";
 import styles from "../TypingPanel.module.css";
 import type { CenterScrollContext } from "../../_lib/center-scroll-context";
@@ -166,6 +169,10 @@ export type TypingPanelProps = {
   topDisplayMetricIds: TopDisplayMetricId[];
   targetDisplayOrder: TargetDisplayElementId[];
   enSpaceDisplay: EnSpaceDisplay;
+  theme?: Theme;
+  visualStyle?: VisualStyle;
+  typingLayoutMode?: TypingLayoutMode;
+  onChangeTypingLayoutMode?: (mode: TypingLayoutMode) => void;
   onBackToModeSelect: () => void;
   onImeCompositionEnd: (input: string) => void;
   onImeCompositionStart: (input: string) => void;

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Star } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { css } from "../_lib/css-module";
 import { AppShell } from "../_components/AppShell";
 import { RankGuide } from "../_components/RankGuide";
@@ -13,16 +13,15 @@ export default function RanksPage() {
   return (
     <AppShell className={css(styles, "rank-guide-page")}>
       {(session) => (
-        <>
+        <div className={css(styles, "rank-guide-container")}>
           <header className={css(styles, "rank-guide-page-head")}>
             <div>
-              <div className={css(styles, "panel-heading")}>
-                <Star size={18} fill="currentColor" />
-                <span>{translate(session.settings.appLanguage, "ランクガイド")}</span>
-              </div>
-                <h1>{translate(session.settings.appLanguage, "ランクガイド")}</h1>
+              <h1>{translate(session.settings.appLanguage, "ランクガイド")}</h1>
               <p>
-                {translate(session.settings.appLanguage, "500点未満はランクなし、500点から G0 が始まり、基準スコアはランクごとに90点ずつ上がります。")}
+                {translate(
+                  session.settings.appLanguage,
+                  "500点未満はランクなし、500点から G0 が始まり、基準スコアはランクごとに90点ずつ上がります。",
+                )}
               </p>
             </div>
             <SelectSoundLink
@@ -32,11 +31,11 @@ export default function RanksPage() {
               soundKind="back"
               title={translate(session.settings.appLanguage, "戻る")}
             >
-              <ArrowLeft size={20} />
+              <ArrowLeft size={18} />
             </SelectSoundLink>
           </header>
           <RankGuide />
-        </>
+        </div>
       )}
     </AppShell>
   );

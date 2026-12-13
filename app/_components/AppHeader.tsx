@@ -15,6 +15,7 @@ type AppHeaderProps = {
   bestPracticeScore: number;
   bestProductionRank: Rank;
   bestProductionScore: number;
+  isZenDimmed?: boolean;
   soundSettings: SoundSettings;
 };
 
@@ -23,6 +24,7 @@ export function AppHeader({
   bestPracticeScore,
   bestProductionRank,
   bestProductionScore,
+  isZenDimmed = false,
   soundSettings,
 }: AppHeaderProps) {
   const { t } = useI18n();
@@ -30,35 +32,41 @@ export function AppHeader({
     bestProductionScore > bestPracticeScore ? bestProductionRank : bestPracticeRank;
 
   return (
-    <header className={css(styles, "app-header")} aria-label={t("UltiType header")}>
+    <header
+      className={css(styles, "app-header", isZenDimmed ? "zen-dimmed" : "")}
+      aria-label={t("UltiType header")}
+    >
       <div className={css(styles, "brand-block")}>
-        <div className={css(styles, "brand-title")}>
-          <h1>UltiType</h1>
-          <span className={css(styles, "app-version")}>{APP_VERSION_LABEL}</span>
-        </div>
-        <p>{t("Typing practice and rating")}</p>
+        <SelectSoundLink
+          className={css(styles, "brand-link")}
+          href="/"
+          soundSettings={soundSettings}
+        >
+          <span className={css(styles, "brand-mark")} aria-hidden="true" />
+          <span className={css(styles, "brand-title")}>
+            <h1>UltiType</h1>
+            <span className={css(styles, "app-version")}>{APP_VERSION_LABEL}</span>
+          </span>
+        </SelectSoundLink>
       </div>
-      <div className={css(styles, "header-status")}>
-        <div className={css(styles, "rank-strip")} aria-label={t("saved ratings")}>
-          <RankBadge label={t("仮")} rank={bestPracticeRank.label} score={bestPracticeScore} />
-          <RankBadge label={t("本")} rank={bestProductionRank.label} score={bestProductionScore} />
-        </div>
-        <div className={css(styles, "header-actions")} aria-label={t("settings")}>
-          <SelectSoundLink
-            aria-label={t("ランクガイド（現在 {rank}）", { rank: bestOverallRank.label })}
-            className={css(styles, "rank-guide-link")}
-            href="/ranks"
-            soundSettings={soundSettings}
-            title={t("ランクガイド")}
-          >
-            <Star size={18} fill="currentColor" />
-            <RankBadgeCanvas
-              className={css(styles, "rank-link-canvas")}
-              height={28}
-              rank={bestOverallRank.label}
-              width={58}
-            />
-          </SelectSoundLink>
+
+      <nav className={css(styles, "header-status")} aria-label={t("settings")}>
+        <SelectSoundLink
+          aria-label={t("ランクガイド（現在 {rank}）", { rank: bestOverallRank.label })}
+          className={css(styles, "rank-guide-link")}
+          href="/ranks"
+          soundSettings={soundSettings}
+          title={t("ランクガイド")}
+        >
+          <span className={css(styles, "rank-strip")} aria-label={t("saved ratings")}>
+            <RankPill label={t("仮")} rank={bestPracticeRank.label} score={bestPracticeScore} />
+            <span className={css(styles, "rank-divider")} aria-hidden="true" />
+            <RankPill label={t("本")} rank={bestProductionRank.label} score={bestProductionScore} />
+          </span>
+          <Star size={14} className={css(styles, "rank-guide-star")} aria-hidden="true" />
+        </SelectSoundLink>
+
+        <div className={css(styles, "header-actions")}>
           <SelectSoundLink
             aria-label={t("ユーザー")}
             className={css(styles, "settings-button")}
@@ -66,7 +74,7 @@ export function AppHeader({
             soundSettings={soundSettings}
             title={t("ユーザー")}
           >
-            <UserRound size={18} />
+            <UserRound size={17} />
           </SelectSoundLink>
           <SelectSoundLink
             aria-label={t("設定")}
@@ -75,20 +83,25 @@ export function AppHeader({
             soundSettings={soundSettings}
             title={t("設定")}
           >
-            <Settings size={18} />
+            <Settings size={17} />
           </SelectSoundLink>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
 
-function RankBadge({ label, rank, score }: { label: string; rank: string; score: number }) {
+function RankPill({ label, rank, score }: { label: string; rank: string; score: number }) {
   return (
-    <div className={css(styles, "rank-badge")}>
-      <span>{label}</span>
-      <RankBadgeCanvas className={css(styles, "rank-badge-canvas")} rank={rank} />
+    <span className={css(styles, "rank-badge")}>
+      <span className={css(styles, "rank-badge-label")}>{label}</span>
+      <RankBadgeCanvas
+        className={css(styles, "rank-badge-canvas")}
+        height={24}
+        rank={rank}
+        width={52}
+      />
       <small>{Math.round(score).toLocaleString()}</small>
-    </div>
+    </span>
   );
 }

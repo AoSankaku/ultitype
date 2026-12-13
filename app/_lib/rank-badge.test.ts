@@ -3,101 +3,117 @@ import {
   getRankBadgeBorderWidth,
   getRankBadgeGlossAngleDegrees,
   getRankBadgeGlossBlur,
-  getRankBadgeTextStrokeWidth,
   getRankBadgeSpec,
   getRankBadgeTextFont,
+  getRankBadgeTextStrokeWidth,
 } from "./rank-badge";
 
 describe("getRankBadgeSpec", () => {
-  test("renders NR as a gray rounded badge with white text and no border", () => {
+  test("renders NR as a matte unranked pill", () => {
     expect(getRankBadgeSpec("NR")).toMatchObject({
-      borderColor: null,
-      fillColor: "#8a8a8a",
-      foregroundColor: "#ffffff",
       glossy: false,
-      shape: "round",
+      shape: "pill",
       text: "NR",
+      tier: "unranked",
     });
   });
 
-  test("renders G0 through S ranks as white round badges with colored borders", () => {
+  test("renders G through D ranks as entry pills with tier color accents", () => {
     expect(getRankBadgeSpec("G0")).toMatchObject({
-      borderColor: "#8a8a8a",
-      fillColor: "#ffffff",
-      foregroundColor: "#2a2a2a",
+      borderColor: "#8f98a6",
       glossy: false,
-      shape: "round",
+      shape: "pill",
       text: "G0",
+      tier: "entry",
+    });
+    expect(getRankBadgeSpec("D4")).toMatchObject({
+      borderColor: "#2ec468",
+      shape: "pill",
+      text: "D4",
+      tier: "entry",
     });
   });
 
-  test("adds a glossy treatment to S rank while keeping the round bordered badge", () => {
+  test("evolves C through A ranks into advanced plates", () => {
+    expect(getRankBadgeSpec("C2")).toMatchObject({
+      borderColor: "#388bff",
+      shape: "plate",
+      text: "C2",
+      tier: "advanced",
+    });
+    expect(getRankBadgeSpec("A0")).toMatchObject({
+      borderColor: "#ff5358",
+      shape: "plate",
+      text: "A0",
+      tier: "advanced",
+    });
+  });
+
+  test("elevates S ranks into glossy double-bezel gold medallions", () => {
     expect(getRankBadgeSpec("S3")).toMatchObject({
-      borderColor: "#c99018",
+      borderColor: "#e2b23c",
       borderGloss: true,
-      fillColor: "#ffffff",
-      foregroundColor: "#2a2a2a",
+      doubleBorder: true,
       glossy: true,
-      shape: "round",
+      shape: "medallion",
       text: "S3",
+      tier: "elite",
     });
   });
 
-  test("renders M0 through M19 as purple square badges", () => {
+  test("renders M0 through M59 as chamfered master crests across purple, dark-purple, and black bands", () => {
     expect(getRankBadgeSpec("M6")).toMatchObject({
-      borderColor: null,
       fillColor: "#7b3ff2",
       foregroundColor: "#ffffff",
       glossy: true,
-      shape: "square",
+      shape: "crest",
       text: "M6",
+      tier: "master",
     });
-  });
 
-  test("renders M20 through M59 as black-purple and black square badges", () => {
     expect(getRankBadgeSpec("M20")).toMatchObject({
-      borderColor: null,
-      fillColor: "#3f225e",
+      fillColor: "#422266",
       foregroundColor: "#ffffff",
       glossy: true,
-      shape: "square",
+      shape: "crest",
       text: "M20",
+      tier: "master",
     });
 
     expect(getRankBadgeSpec("M40")).toMatchObject({
-      borderColor: null,
-      fillColor: "#111111",
+      fillColor: "#14171d",
       foregroundColor: "#ffffff",
       glossy: true,
-      shape: "square",
+      shape: "crest",
       text: "M40",
+      tier: "master",
     });
   });
 
-  test("renders UM ranks as rainbow square badges with black text", () => {
+  test("renders UM ranks as prismatic rainbow crests with outlined dark text", () => {
     expect(getRankBadgeSpec("UM0")).toMatchObject({
-      borderColor: null,
-      foregroundColor: "#111111",
+      foregroundColor: "#111318",
       glossy: true,
       rainbow: true,
-      shape: "square",
+      shape: "crest",
       textStrokeColor: "#ffffff",
       text: "UM0",
+      tier: "ultimate",
     });
 
     expect(getRankBadgeSpec("UM42")).toMatchObject({
-      borderColor: null,
-      foregroundColor: "#111111",
+      foregroundColor: "#111318",
       glossy: true,
       rainbow: true,
-      shape: "square",
+      shape: "crest",
       textStrokeColor: "#ffffff",
       text: "UM42",
+      tier: "ultimate",
     });
   });
 
-  test("uses a heavier border for round bordered rank badges", () => {
-    expect(getRankBadgeBorderWidth(36)).toBeGreaterThanOrEqual(5);
+  test("scales badge border width cleanly by height", () => {
+    expect(getRankBadgeBorderWidth(36)).toBeGreaterThanOrEqual(3);
   });
 
   test("uses Quantico as the primary canvas font", () => {

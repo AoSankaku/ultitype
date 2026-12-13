@@ -91,6 +91,8 @@ describe("SettingsScreen", () => {
 
     expect(getCategoryItemLabels(markup, "screen-settings")).toEqual([
       "テーマ",
+      "外観スタイル",
+      "タイピング表示モード",
       "アプリの表示言語",
       "入力画面と入力方式",
     ]);
@@ -114,6 +116,23 @@ describe("SettingsScreen", () => {
 
     expect(screenMarkup).toContain('href="/settings/screen"');
     expect(screenMarkup).toContain("入力画面と入力方式");
+  });
+
+  test("offers visual style and typing layout mode choices under screen settings", () => {
+    const markup = renderSettingsScreen({
+      ...initialSettings,
+      visualStyle: "editorial",
+      typingLayoutMode: "telemetry",
+    });
+    const screenMarkup = getCategoryMarkup(markup, "screen-settings");
+
+    expect(screenMarkup).toContain('aria-label="外観スタイル"');
+    expect(screenMarkup).toContain("クロノグラフ");
+    expect(screenMarkup).toContain("インク＆ペーパー");
+    expect(screenMarkup).toContain("ソフト・モノリス");
+    expect(screenMarkup).toContain('aria-label="タイピング表示モード"');
+    expect(screenMarkup).toContain("フォーカス");
+    expect(screenMarkup).toContain("配信・計測");
   });
 
   test("offers an app language selector without changing the practice prompt language", () => {

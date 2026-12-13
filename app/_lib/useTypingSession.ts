@@ -1265,7 +1265,8 @@ export function useTypingSession({
   useEffect(() => {
     if (!hasLoadedStoredState) return;
     document.documentElement.dataset.theme = stored.settings.theme;
-  }, [hasLoadedStoredState, stored.settings.theme]);
+    document.documentElement.dataset.visualStyle = stored.settings.visualStyle;
+  }, [hasLoadedStoredState, stored.settings.theme, stored.settings.visualStyle]);
 
   useEffect(() => {
     if (
@@ -2084,6 +2085,11 @@ export function useTypingSession({
       strictMistakeInput: stats.mistakeInput,
       topDisplayMetricIds: stored.settings.topDisplayMetricIds,
       enSpaceDisplay: stored.settings.enSpaceDisplay,
+      theme: stored.settings.theme,
+      visualStyle: stored.settings.visualStyle,
+      typingLayoutMode: stored.settings.typingLayoutMode,
+      onChangeTypingLayoutMode: (typingLayoutMode: AppSettings["typingLayoutMode"]) =>
+        updateSettings({ typingLayoutMode }),
       onBackToModeSelect: returnToModeSelect,
       onImeInput: handleImeInput,
       onImeCompositionEnd: handleImeCompositionEnd,

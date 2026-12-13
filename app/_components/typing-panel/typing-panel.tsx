@@ -114,6 +114,10 @@ export function TypingPanel({
   topDisplayMetricIds,
   targetDisplayOrder,
   enSpaceDisplay,
+  theme = "dark",
+  visualStyle = "chronograph",
+  typingLayoutMode = "focus",
+  onChangeTypingLayoutMode,
   onBackToModeSelect,
   onImeCompositionEnd,
   onImeCompositionStart,
@@ -274,127 +278,146 @@ export function TypingPanel({
     writeLocalStorageItem(productionImeInputWidthStorageKey, String(nextWidth));
     event.currentTarget.releasePointerCapture(event.pointerId);
   }
+  const isZenRunning =
+    !isPreview && startedAt !== null && !isFinished && typingLayoutMode === "focus";
+
   return (
     <section
-      className={css(styles, "practice-panel", acceptsTextInput ? "ime-panel" : "direct-panel", isPreview ? "preview-panel" : "")}
+      className={css(
+        styles,
+        "practice-panel",
+        acceptsTextInput ? "ime-panel" : "direct-panel",
+        isPreview ? "preview-panel" : "",
+        typingLayoutMode === "telemetry" ? "telemetry-mode" : "focus-mode",
+        isZenRunning ? "zen-running" : "",
+        isFinished ? "session-finished" : "",
+      )}
       aria-label={t("typing practice")}
     >
-      <TypingPanelMeters progress={progress} topDisplayMetrics={topDisplayMetrics.map((metric) => ({ ...metric, label: t(metric.label) }))} />
-
       <TypingPanelHeader
         PrepareActionIcon={PrepareActionIcon}
         SessionModeIcon={SessionModeIcon}
+        isPreview={isPreview}
         onBackToModeSelect={handleBackToModeSelect}
+        onChangeTypingLayoutMode={onChangeTypingLayoutMode}
         onPrepareSession={onPrepareSession}
         onResetSession={onResetSession}
         scoreLabel={scoreLabel}
+        typingLayoutMode={typingLayoutMode}
         visibleModeLabel={visibleModeLabel}
         visiblePrepareActionTitle={visiblePrepareActionTitle}
         visibleRank={visibleRank}
       />
 
+      <TypingPanelMeters
+        progress={progress}
+        topDisplayMetrics={topDisplayMetrics.map((metric) => ({ ...metric, label: t(metric.label) }))}
+      />
+
       {isProductionBlocked ? (
         <LockedPanel productionBlockReason={t(productionBlockReason)} />
       ) : (
-        <>
-          <TypingTargetView
-            centerScrollContext={centerScrollContext}
-            challengeLanguage={challengeLanguage}
-            currentDisplay={currentDisplay}
-            currentFurigana={currentFurigana}
-            currentGuide={currentGuide}
-            currentImeScore={currentImeScore}
-            currentReading={currentReading}
-            currentRomajiTarget={currentRomajiTarget}
-            englishFontFamily={englishFontFamily}
-            furiganaFontScale={furiganaFontScale}
-            furiganaLineHeight={furiganaLineHeight}
-            furiganaMarginBottom={furiganaMarginBottom}
-            hiraganaFontSize={hiraganaFontSize}
-            hiraganaInputProgressFontSize={hiraganaInputProgressFontSize}
-            hiraganaInputProgressLineHeight={hiraganaInputProgressLineHeight}
-            hiraganaInputProgressMarginBottom={hiraganaInputProgressMarginBottom}
-            hiraganaLineHeight={hiraganaLineHeight}
-            hiraganaMarginBottom={hiraganaMarginBottom}
-            input={input}
-            inputProgress={inputProgress}
-            isProductionImeOn={isProductionImeOn}
-            japaneseFontFamily={japaneseFontFamily}
-            kanjiFontSize={kanjiFontSize}
-            kanjiInputProgressFontSize={kanjiInputProgressFontSize}
-            kanjiInputProgressLineHeight={kanjiInputProgressLineHeight}
-            kanjiInputProgressMarginBottom={kanjiInputProgressMarginBottom}
-            kanjiLineHeight={kanjiLineHeight}
-            kanjiMarginBottom={kanjiMarginBottom}
-            mistakeFlash={mistakeFlash}
-            mode={mode}
-            nextChallengeDisplay={nextChallengeDisplay}
-            nextChallengeFurigana={nextChallengeFurigana}
-            nextChallengeGuide={nextChallengeGuide}
-            nextChallengePreview={nextChallengePreview}
-            nextChallengePreviewMode={nextChallengePreviewMode}
-            nextChallengeReading={nextChallengeReading}
-            nextChallengeRomajiTarget={nextChallengeRomajiTarget}
-            previousChallengeDisplay={previousChallengeDisplay}
-            previousChallengeFurigana={previousChallengeFurigana}
-            previousChallengeGuide={previousChallengeGuide}
-            previousChallengeReading={previousChallengeReading}
-            previousInputProgress={previousInputProgress}
-            productionLongTextLineCount={productionLongTextLineCount}
-            productionLongTextLineHeight={productionLongTextLineHeight}
-            romajiFontSize={romajiFontSize}
-            romajiLineHeight={romajiLineHeight}
-            romajiMarginBottom={romajiMarginBottom}
-            romajiMarkerMode={romajiMarkerMode}
-            scoringInput={scoringInput}
-            showDisplayText={showDisplayText}
-            showFuriganaDisplay={showFuriganaDisplay}
-            showFuriganaMarker={showFuriganaMarker}
-            showHiraganaDisplay={showHiraganaDisplay}
-            showHiraganaInputProgress={showHiraganaInputProgress}
-            showHiraganaMarker={showHiraganaMarker}
-            showKanjiDisplay={showKanjiDisplay}
-            showKanjiInputProgress={showKanjiInputProgress}
-            showKanjiMarker={showKanjiMarker}
-            showRomajiMarker={showRomajiMarker}
-            stats={stats}
-            strictMistakeDisplayMode={strictMistakeDisplayMode}
-            strictMistakeInput={strictMistakeInput}
-            targetDisplayOrder={targetDisplayOrder}
-            enSpaceDisplay={enSpaceDisplay}
-          />
-
-          {isProductionImeOn ? (
-          <TypingInputField
-            acceptsTextInput={acceptsTextInput}
-            challengeLanguage={challengeLanguage}
-            handleImeCompositionEnd={handleImeCompositionEnd}
-            handleImeCompositionStart={handleImeCompositionStart}
-            handleImeInputChange={handleImeInputChange}
-            handleImeInputKeyDown={handleImeInputKeyDown}
-            handleProductionImeResizePointerDown={handleProductionImeResizePointerDown}
-            handleProductionImeResizePointerMove={handleProductionImeResizePointerMove}
-            handleProductionImeResizePointerUp={handleProductionImeResizePointerUp}
-            input={input}
-            inputRef={inputRef}
-            isFinished={isFinished}
-            isProductionImeOn={isProductionImeOn}
-            onPreventDirectTextInput={onPreventDirectTextInput}
-            productionImeInputShellRef={productionImeInputShellRef}
-            productionImeInputWidth={productionImeInputWidth}
-            startedAt={startedAt}
-          />
-          ) : null}
-
-          {!isFinished ? (
-            <ChallengeTip
-              completedPrompts={stats.completedPrompts}
-              isFinished={isFinished}
-              startedAt={startedAt}
+        <div className={css(styles, "typing-workspace")}>
+          <div className={css(styles, "typing-stage-column")}>
+            <TypingTargetView
+              centerScrollContext={centerScrollContext}
+              challengeLanguage={challengeLanguage}
+              currentDisplay={currentDisplay}
+              currentFurigana={currentFurigana}
+              currentGuide={currentGuide}
+              currentImeScore={currentImeScore}
+              currentReading={currentReading}
+              currentRomajiTarget={currentRomajiTarget}
+              englishFontFamily={englishFontFamily}
+              furiganaFontScale={furiganaFontScale}
+              furiganaLineHeight={furiganaLineHeight}
+              furiganaMarginBottom={furiganaMarginBottom}
+              hiraganaFontSize={hiraganaFontSize}
+              hiraganaInputProgressFontSize={hiraganaInputProgressFontSize}
+              hiraganaInputProgressLineHeight={hiraganaInputProgressLineHeight}
+              hiraganaInputProgressMarginBottom={hiraganaInputProgressMarginBottom}
+              hiraganaLineHeight={hiraganaLineHeight}
+              hiraganaMarginBottom={hiraganaMarginBottom}
+              input={input}
+              inputProgress={inputProgress}
+              isProductionImeOn={isProductionImeOn}
+              japaneseFontFamily={japaneseFontFamily}
+              kanjiFontSize={kanjiFontSize}
+              kanjiInputProgressFontSize={kanjiInputProgressFontSize}
+              kanjiInputProgressLineHeight={kanjiInputProgressLineHeight}
+              kanjiInputProgressMarginBottom={kanjiInputProgressMarginBottom}
+              kanjiLineHeight={kanjiLineHeight}
+              kanjiMarginBottom={kanjiMarginBottom}
+              mistakeFlash={mistakeFlash}
+              mode={mode}
+              nextChallengeDisplay={nextChallengeDisplay}
+              nextChallengeFurigana={nextChallengeFurigana}
+              nextChallengeGuide={nextChallengeGuide}
+              nextChallengePreview={nextChallengePreview}
+              nextChallengePreviewMode={nextChallengePreviewMode}
+              nextChallengeReading={nextChallengeReading}
+              nextChallengeRomajiTarget={nextChallengeRomajiTarget}
+              previousChallengeDisplay={previousChallengeDisplay}
+              previousChallengeFurigana={previousChallengeFurigana}
+              previousChallengeGuide={previousChallengeGuide}
+              previousChallengeReading={previousChallengeReading}
+              previousInputProgress={previousInputProgress}
+              productionLongTextLineCount={productionLongTextLineCount}
+              productionLongTextLineHeight={productionLongTextLineHeight}
+              romajiFontSize={romajiFontSize}
+              romajiLineHeight={romajiLineHeight}
+              romajiMarginBottom={romajiMarginBottom}
+              romajiMarkerMode={romajiMarkerMode}
+              scoringInput={scoringInput}
+              showDisplayText={showDisplayText}
+              showFuriganaDisplay={showFuriganaDisplay}
+              showFuriganaMarker={showFuriganaMarker}
+              showHiraganaDisplay={showHiraganaDisplay}
+              showHiraganaInputProgress={showHiraganaInputProgress}
+              showHiraganaMarker={showHiraganaMarker}
+              showKanjiDisplay={showKanjiDisplay}
+              showKanjiInputProgress={showKanjiInputProgress}
+              showKanjiMarker={showKanjiMarker}
+              showRomajiMarker={showRomajiMarker}
+              stats={stats}
+              strictMistakeDisplayMode={strictMistakeDisplayMode}
+              strictMistakeInput={strictMistakeInput}
+              targetDisplayOrder={targetDisplayOrder}
+              enSpaceDisplay={enSpaceDisplay}
             />
-          ) : null}
 
-          <CorrectionDebtIndicator debt={correctionDebt} />
+            {isProductionImeOn ? (
+              <TypingInputField
+                acceptsTextInput={acceptsTextInput}
+                challengeLanguage={challengeLanguage}
+                handleImeCompositionEnd={handleImeCompositionEnd}
+                handleImeCompositionStart={handleImeCompositionStart}
+                handleImeInputChange={handleImeInputChange}
+                handleImeInputKeyDown={handleImeInputKeyDown}
+                handleProductionImeResizePointerDown={handleProductionImeResizePointerDown}
+                handleProductionImeResizePointerMove={handleProductionImeResizePointerMove}
+                handleProductionImeResizePointerUp={handleProductionImeResizePointerUp}
+                input={input}
+                inputRef={inputRef}
+                isFinished={isFinished}
+                isProductionImeOn={isProductionImeOn}
+                onPreventDirectTextInput={onPreventDirectTextInput}
+                productionImeInputShellRef={productionImeInputShellRef}
+                productionImeInputWidth={productionImeInputWidth}
+                startedAt={startedAt}
+              />
+            ) : null}
+
+            {!isFinished ? (
+              <ChallengeTip
+                completedPrompts={stats.completedPrompts}
+                isFinished={isFinished}
+                startedAt={startedAt}
+              />
+            ) : null}
+
+            <CorrectionDebtIndicator debt={correctionDebt} />
+          </div>
 
           <ChallengeAnalysis
             acceptsTextInput={acceptsTextInput}
@@ -422,37 +445,37 @@ export function TypingPanel({
               mode={mode}
               rank={currentRank.label}
               stats={stats}
+              theme={theme}
+              visualStyle={visualStyle}
             />
           ) : null}
 
           {!isProductionImeOn ? (
-          <TypingInputField
-            acceptsTextInput={acceptsTextInput}
-            challengeLanguage={challengeLanguage}
-            handleImeCompositionEnd={handleImeCompositionEnd}
-            handleImeCompositionStart={handleImeCompositionStart}
-            handleImeInputChange={handleImeInputChange}
-            handleImeInputKeyDown={handleImeInputKeyDown}
-            handleProductionImeResizePointerDown={handleProductionImeResizePointerDown}
-            handleProductionImeResizePointerMove={handleProductionImeResizePointerMove}
-            handleProductionImeResizePointerUp={handleProductionImeResizePointerUp}
-            input={input}
-            inputRef={inputRef}
-            isFinished={isFinished}
-            isProductionImeOn={isProductionImeOn}
-            onPreventDirectTextInput={onPreventDirectTextInput}
-            productionImeInputShellRef={productionImeInputShellRef}
-            productionImeInputWidth={productionImeInputWidth}
-            startedAt={startedAt}
-          />
+            <TypingInputField
+              acceptsTextInput={acceptsTextInput}
+              challengeLanguage={challengeLanguage}
+              handleImeCompositionEnd={handleImeCompositionEnd}
+              handleImeCompositionStart={handleImeCompositionStart}
+              handleImeInputChange={handleImeInputChange}
+              handleImeInputKeyDown={handleImeInputKeyDown}
+              handleProductionImeResizePointerDown={handleProductionImeResizePointerDown}
+              handleProductionImeResizePointerMove={handleProductionImeResizePointerMove}
+              handleProductionImeResizePointerUp={handleProductionImeResizePointerUp}
+              input={input}
+              inputRef={inputRef}
+              isFinished={isFinished}
+              isProductionImeOn={isProductionImeOn}
+              onPreventDirectTextInput={onPreventDirectTextInput}
+              productionImeInputShellRef={productionImeInputShellRef}
+              productionImeInputWidth={productionImeInputWidth}
+              startedAt={startedAt}
+            />
           ) : null}
           {imeError ? <p className={css(styles, "error-line")}>{t(imeError)}</p> : null}
-        </>
+        </div>
       )}
 
-      <TypingPanelResultBand
-        finishReason={isFinished ? finishReason : null}
-      />
+      <TypingPanelResultBand finishReason={isFinished ? finishReason : null} />
     </section>
   );
 }

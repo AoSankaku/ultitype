@@ -1,25 +1,33 @@
-.sessionTitle {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-  margin-bottom: 0;
-  font-size: clamp(38px, 8vw, 88px);
-  line-height: 0.9;
-  letter-spacing: 0;
+/* ==========================================================================
+   Typing Panel — Focus Stage & Broadcast Telemetry Studio
+   ========================================================================== */
+
+.practicePanel {
+  display: grid;
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  gap: 16px;
+  border: 1px solid var(--stage-border, var(--line));
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-stage);
+  padding: 20px 24px 26px;
+  transition: border-color var(--duration-zen) ease;
 }
 
-.sessionTitle > span:not(.sessionModeSymbol):not(.sessionRankValue) {
-  color: var(--muted);
-  font-size: 18px;
-  font-weight: 700;
+.practicePanel.telemetryMode {
+  width: min(1360px, 100%);
+}
+
+.practicePanel.directPanel {
+  min-height: auto;
 }
 
 .previewPanel {
+  width: 100%;
   min-height: auto;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, transparent), transparent 44%),
-    var(--panel);
+  box-shadow: none;
+  padding: 16px 20px 20px;
 }
 
 .previewPanel .actions .iconButton:first-child {
@@ -33,7 +41,8 @@
   place-items: center;
   color: var(--warn);
   content: "X";
-  font-size: 19px;
+  font-size: 17px;
+  font-weight: 900;
   opacity: 0;
   transition: opacity 120ms ease;
 }
@@ -46,60 +55,9 @@
   opacity: 1;
 }
 
-.previewPanel .challengeAnalysis {
-  display: none;
-}
-
+.previewPanel .challengeAnalysis,
 .previewPanel .challengeTip {
   display: none;
-}
-
-.modeLabel {
-  margin: 0 0 6px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.sessionModeSymbol {
-  display: grid;
-  width: 0.92em;
-  height: 0.92em;
-  place-items: center;
-  border: 1px solid rgba(215, 255, 95, 0.24);
-  background: var(--panel-strong);
-  color: var(--accent);
-  font-size: inherit;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.sessionRankValue {
-  position: relative;
-  display: inline-block;
-  min-width: 3.3ch;
-  color: var(--text);
-  font-size: inherit;
-  font-weight: 900;
-  line-height: inherit;
-}
-
-.sessionRankValue.concealed {
-  color: var(--text);
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.practicePanel {
-  border: 1px solid var(--line);
-  background: rgba(25, 24, 20, 0.92);
-}
-
-.practicePanel {
-  min-height: 680px;
-  padding: 18px;
 }
 
 .challengeDataStatus {
@@ -107,163 +65,135 @@
   align-content: center;
   justify-items: center;
   gap: 16px;
+  min-height: 280px;
   text-align: center;
 }
 
-.practicePanel.directPanel {
-  min-height: auto;
-}
-
-.meterRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-  gap: 8px;
-}
-
-.metric {
-  min-height: 74px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  padding: 10px;
-}
-
-.metric span {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.metric strong {
-  display: block;
-  margin-top: 8px;
-  color: var(--text);
-  font-size: 28px;
-  line-height: 1;
-}
-
-.metric strong .metricSplitValue {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: baseline;
-  min-width: 3.9em;
-  width: max-content;
-  margin-inline: auto;
-  column-gap: 5px;
-  color: var(--text);
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-}
-
-.metric strong .metricSplitValue span {
-  display: block;
-  color: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-}
-
-.metric strong .metricSplitValue span:first-child {
-  text-align: right;
-}
-
-.metric strong .metricSplitValue span:last-child {
-  text-align: left;
-}
-
-.progressTrack {
-  height: 8px;
-  margin: 14px 0 20px;
-  overflow: hidden;
-  background: var(--surface-deep);
-}
-
-.progressTrack span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold));
-  transition: width 160ms linear;
-}
-
+/* ==========================================================================
+   Session Header (Slim Top Bar inside Stage)
+   ========================================================================== */
 .sessionHead {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
-  align-items: start;
-  margin-bottom: 24px;
+  transition: opacity var(--duration-zen) var(--ease-out-expo);
+}
+
+.zenRunning .sessionHead {
+  opacity: 0.36;
+}
+
+.zenRunning .sessionHead:hover,
+.zenRunning .sessionHead:focus-within {
+  opacity: 1;
+}
+
+.sessionIdentity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  min-width: 0;
+}
+
+.modeLabel {
+  margin: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sessionTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-numeric);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetryMode .sessionTitle {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+
+.sessionScoreValue,
+.sessionTitle > span:not(.sessionModeSymbol):not(.sessionRankValue) {
+  color: var(--muted);
+  font-family: var(--font-numeric);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sessionModeSymbol {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.sessionModeSymbol svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sessionRankValue {
+  position: relative;
+  display: inline-block;
+  min-width: 2.6ch;
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.sessionRankValue.concealed {
+  color: var(--muted);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .actions {
   display: flex;
-  gap: 8px;
-}
-
-.correctionDebt {
-  display: flex;
-  min-height: 60px;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 16px 0 0;
-  border: 1px solid rgba(255, 103, 95, 0.52);
-  background:
-    linear-gradient(90deg, rgba(255, 103, 95, 0.16), transparent),
-    var(--surface-deep);
-  padding: 12px 14px;
-  color: var(--warn);
-}
-
-.keycap {
-  flex: 0 0 auto;
-  border: 1px solid currentColor;
-  background: var(--surface);
-  padding: 5px 9px;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 900;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.debtCount {
-  flex: 0 0 auto;
-  font-size: 20px;
-  font-weight: 900;
-}
-
-.debtDots {
-  display: flex;
-  min-width: 0;
-  flex: 1;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.debtDots span {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
-  background: currentColor;
-}
-
-.debtDots em {
-  color: var(--muted);
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 900;
+  gap: 6px;
 }
 
 .iconButton {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
+  box-shadow: var(--shadow-control);
+  color: var(--muted);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.iconButton:hover,
+.iconButton:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--surface-active);
   color: var(--text);
+  outline: none;
 }
 
 .iconButton.primary {
@@ -272,16 +202,188 @@
   color: var(--ink);
 }
 
+.iconButton.primary:hover,
+.iconButton.primary:focus-visible {
+  filter: brightness(1.06);
+  color: var(--ink);
+}
+
+.layoutModeToggle {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-control);
+  color: var(--muted);
+  padding: 0 11px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.layoutModeToggle:hover,
+.layoutModeToggle:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--surface-active);
+  color: var(--text);
+  outline: none;
+}
+
+.layoutModeToggle.active {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Slim HUD Metrics & Chrono Progress Line
+   ========================================================================== */
+.hudBand {
+  display: grid;
+  gap: 10px;
+}
+
+.meterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  padding: 2px 0;
+}
+
+.metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.metric span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--soft);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.metric strong {
+  color: var(--text);
+  font-family: var(--font-numeric);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric strong .metricSplitValue {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: baseline;
+  column-gap: 4px;
+  color: var(--text);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.metric strong .metricSplitValue span {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.progressTrack {
+  height: 3px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--line-subtle);
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 160ms linear;
+}
+
+/* ==========================================================================
+   Workspace Topology (Focus 1-Column vs Telemetry 2-Pane Studio)
+   ========================================================================== */
+.typingWorkspace {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.typingStageColumn {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Hide live analysis during active/idle Focus Mode; reveal on finish */
+.focusMode:not(.sessionFinished) .challengeAnalysis {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .telemetryMode .typingWorkspace {
+    grid-template-columns: minmax(0, 1fr) 348px;
+    align-items: start;
+    gap: 22px;
+  }
+
+  .telemetryMode .typingStageColumn {
+    grid-column: 1;
+  }
+
+  .telemetryMode .challengeAnalysis {
+    grid-column: 2;
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+
+  .telemetryMode .correctnessTiles {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .telemetryMode .resultShare,
+  .telemetryMode .sessionFinishedTip,
+  .telemetryMode .typingWorkspace > .challengeTip,
+  .telemetryMode .typingWorkspace > .errorLine {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   Target Text Stage (Preserving All User Typography & Scroll Contracts)
+   ========================================================================== */
 .targetView {
-  min-height: 202px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 22px 0;
+  min-height: 214px;
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+  padding: 28px 4px;
+}
+
+.focusMode .targetView {
+  padding: 36px 8px;
 }
 
 .targetView.englishTargetView {
   min-height: 0;
-  padding: 10px 0 12px;
+  padding: 18px 4px 20px;
 }
 
 .targetView p {
@@ -334,7 +436,7 @@
 }
 
 .targetView .kanjiMarkerPending {
-  color: #6f695b;
+  color: var(--soft);
 }
 
 .targetView .furiganaMarkerCurrent {
@@ -350,7 +452,7 @@
 }
 
 .targetView .furiganaMarkerPending {
-  color: #6f695b;
+  color: var(--soft);
 }
 
 .targetView .readingText {
@@ -400,11 +502,7 @@
   min-width: 0;
 }
 
-.productionDirectLayout {
-  display: grid;
-  gap: 14px;
-}
-
+.productionDirectLayout,
 .productionImeLayout {
   display: grid;
   gap: 14px;
@@ -426,7 +524,7 @@
   left: 0;
   height: calc(var(--target-kanji-font-size, 32px) * var(--target-kanji-line-height, 1.45) * 1.25);
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(18 24 32 / 0), var(--panel) 88%);
+  background: linear-gradient(180deg, transparent, var(--panel) 88%);
 }
 
 .productionLongBody .displayText {
@@ -466,7 +564,7 @@
 }
 
 .challengePreviewLane.nextLane {
-  opacity: 0.68;
+  opacity: 0.56;
 }
 
 .challengePreviewLane.nextLane .nextChallengePreview {
@@ -515,6 +613,7 @@
   text-overflow: clip;
   transition: none;
   white-space: nowrap;
+  transform: translateX(var(--center-marker-translate, 0px));
 }
 
 .centerScroll .displayText {
@@ -535,13 +634,6 @@
 
 .centerScroll .hiraganaInputProgressText {
   min-height: calc(var(--target-hiragana-input-progress-font-size, 20px) * var(--target-hiragana-input-progress-line-height, 1.3));
-}
-
-.centerScroll .displayText,
-.centerScroll .readingText,
-.centerScroll .inputTarget,
-.centerScroll .inputProgressText {
-  transform: translateX(var(--center-marker-translate, 0px));
 }
 
 .centerScrollNextText {
@@ -584,11 +676,12 @@
 
 .nextChallengePreview span {
   flex: 0 0 auto;
-  border-left: 2px solid var(--accent);
-  padding-left: 8px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  padding: 2px 7px;
   color: var(--accent);
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .nextChallengePreview strong {
@@ -596,13 +689,13 @@
   overflow: hidden;
   color: var(--soft);
   font-size: inherit;
-  font-weight: 900;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .char {
-  color: #6f695b;
+  color: var(--soft);
   border-bottom: 2px solid transparent;
 }
 
@@ -611,7 +704,8 @@
 }
 
 .char.wrong {
-  background: rgba(255, 103, 95, 0.22);
+  border-radius: 2px;
+  background: var(--warn-soft);
   color: var(--warn);
 }
 
@@ -660,7 +754,7 @@
 @keyframes challenge-slide-up {
   from {
     opacity: 0.72;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
 
   to {
@@ -671,14 +765,12 @@
 
 @keyframes mistake-character-flash {
   0% {
-    background: rgba(255, 103, 95, 0.36);
-    box-shadow: 0 0 0 1px rgba(255, 103, 95, 0.16);
+    background: color-mix(in srgb, var(--warn) 34%, transparent);
     color: var(--warn);
   }
 
   100% {
     background: transparent;
-    box-shadow: 0 0 0 0 rgba(255, 103, 95, 0);
     color: var(--text);
   }
 }
@@ -695,19 +787,32 @@
   }
 }
 
+/* ==========================================================================
+   IME Input, Mistake Lock & Tips
+   ========================================================================== */
 .typingInput {
   display: block;
   width: 100%;
-  min-height: 138px;
-  margin-top: 18px;
+  min-height: 132px;
+  margin-top: 8px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   outline: none;
   resize: vertical;
   background: var(--surface-deep);
   color: var(--text);
-  padding: 16px;
+  padding: 14px 16px;
   font-size: 18px;
   line-height: 1.7;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.typingInput:focus {
+  border-color: var(--accent);
+}
+
+.typingInput::placeholder {
+  color: var(--soft);
 }
 
 .productionImeInputShell {
@@ -724,10 +829,10 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  height: calc(3lh + 32px);
-  margin-top: 18px;
+  height: calc(3lh + 30px);
+  margin-top: 6px;
   min-height: 0;
-  max-height: calc(3lh + 32px);
+  max-height: calc(3lh + 30px);
   overflow: hidden;
   resize: none;
 }
@@ -747,33 +852,97 @@
   position: absolute;
   right: 5px;
   bottom: 5px;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-right: 2px solid var(--soft);
   border-bottom: 2px solid var(--soft);
   content: "";
 }
 
+.correctionDebt {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, var(--warn) 48%, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--warn-soft);
+  padding: 10px 14px;
+  color: var(--warn);
+}
+
+.keycap {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, currentColor 55%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  box-shadow: 0 2px 0 color-mix(in srgb, currentColor 35%, transparent);
+  padding: 5px 10px;
+  color: var(--text);
+  font-family: var(--font-numeric);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.debtCount {
+  flex: 0 0 auto;
+  font-family: var(--font-numeric);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.debtDots {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.debtDots span {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-xs);
+  background: currentColor;
+}
+
+.debtDots em {
+  color: var(--muted);
+  font-family: var(--font-numeric);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 800;
+}
+
 .challengeTip {
   display: flex;
-  min-height: 42px;
+  min-height: 36px;
   align-items: center;
   gap: 10px;
-  margin: 12px 0 0;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  padding: 10px 12px;
+  margin: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 8px 12px;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .challengeTip strong {
   flex: 0 0 auto;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  padding: 2px 7px;
   color: var(--accent);
+  font-family: var(--font-numeric);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -786,75 +955,87 @@
   pointer-events: none;
 }
 
+/* ==========================================================================
+   Live Telemetry / Post-Session Analysis
+   ========================================================================== */
 .challengeAnalysis {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 4px;
 }
 
 .challengeAnalysisTitle {
   grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 900;
+  color: var(--soft);
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .analysisColumn {
   display: grid;
-  min-height: 178px;
+  min-height: 162px;
   align-content: start;
-  gap: 10px;
+  gap: 12px;
   border: 1px solid var(--line);
-  background: var(--surface-2);
-  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 14px;
 }
 
 .analysisHeading {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 6px 10px;
+  gap: 4px 10px;
   align-items: baseline;
 }
 
 .analysisHeading span {
   color: var(--muted);
   font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .analysisHeading strong {
   color: var(--text);
-  font-size: 30px;
+  font-family: var(--font-numeric);
+  font-size: 26px;
+  font-weight: 800;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .analysisHeading small {
   grid-column: 1 / -1;
-  color: var(--muted);
+  color: var(--soft);
+  font-family: var(--font-numeric);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .correctnessTiles {
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
-  gap: 4px;
-  min-height: 62px;
+  gap: 3px;
+  min-height: 56px;
 }
 
 .correctnessTile {
   display: grid;
   min-width: 0;
-  height: 28px;
+  height: 25px;
   place-items: center;
   overflow: hidden;
+  border-radius: var(--radius-xs);
   background: var(--soft);
   color: var(--ink);
-  font-size: 11px;
-  font-weight: 900;
+  font-family: var(--font-numeric);
+  font-size: 10px;
+  font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -884,40 +1065,46 @@
 
 .analysisMetrics div {
   min-width: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
   background: var(--surface-deep);
-  padding: 9px;
+  padding: 8px 10px;
 }
 
 .analysisMetrics span {
   display: block;
-  color: var(--muted);
+  color: var(--soft);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .analysisMetrics strong {
   display: block;
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--text);
-  font-size: 18px;
-  line-height: 1;
+  font-family: var(--font-numeric);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .stabilityMiniChart {
   display: flex;
-  height: 58px;
+  height: 56px;
   align-items: end;
   gap: 3px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
   background: var(--surface-deep);
-  padding: 8px;
+  padding: 7px;
 }
 
 .stabilityMiniBar {
   min-width: 3px;
   flex: 1 1 3px;
+  border-radius: 1px;
   background: var(--soft);
 }
 
@@ -943,19 +1130,22 @@
 
 .analysisEmpty {
   display: grid;
-  min-height: 48px;
+  min-height: 44px;
   place-items: center;
   grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 900;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 700;
 }
 
+/* ==========================================================================
+   Result Share Card
+   ========================================================================== */
 .resultShare {
-  margin-top: 16px;
   border: 1px solid var(--line);
-  background: var(--surface-2);
-  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 16px;
 }
 
 .resultShareHeading {
@@ -968,24 +1158,27 @@
 
 .resultShareHeading div {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 
 .resultShareHeading span {
   color: var(--accent);
+  font-family: var(--font-numeric);
   font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .resultShareHeading strong {
   color: var(--text);
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .resultShareHeading small {
-  color: var(--muted);
+  color: var(--soft);
+  font-family: var(--font-numeric);
   font-size: 11px;
   font-weight: 700;
 }
@@ -994,15 +1187,8 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #11100d;
-}
-
-.resultShareCanvasShell::after {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(215, 255, 95, 0.12);
-  content: "";
-  pointer-events: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
 }
 
 .resultShareCanvas {
@@ -1016,41 +1202,37 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .shareAction {
   display: flex;
   min-width: 0;
-  min-height: 44px;
+  min-height: 42px;
   justify-content: center;
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  box-shadow: var(--shadow-control);
+  padding: 8px 10px;
   color: var(--text);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.15;
   text-align: center;
   text-decoration: none;
   transition:
-    border-color 120ms ease,
-    background 120ms ease,
-    color 120ms ease,
-    transform 120ms ease;
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo);
 }
 
 .shareAction:hover {
-  border-color: var(--soft);
-  background: var(--panel-strong);
+  border-color: var(--line-strong);
+  background: var(--surface-active);
   transform: translateY(-1px);
-}
-
-.shareAction:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .shareAction.primary {
@@ -1060,15 +1242,11 @@
 }
 
 .shareAction.misskey {
-  border-color: rgba(134, 179, 0, 0.55);
+  border-color: color-mix(in srgb, #95c500 50%, var(--line));
 }
 
 .shareAction.mastodon {
-  border-color: rgba(99, 100, 255, 0.65);
-}
-
-.shareAction.x {
-  border-color: var(--soft);
+  border-color: color-mix(in srgb, #6364ff 55%, var(--line));
 }
 
 .shareServiceMark {
@@ -1077,6 +1255,7 @@
   height: 22px;
   flex: 0 0 22px;
   place-items: center;
+  border-radius: var(--radius-xs);
   background: var(--text);
   color: var(--ink);
   font-family: "Quantico", "Inter", sans-serif;
@@ -1098,8 +1277,8 @@
 .resultShareHelp {
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -1108,18 +1287,13 @@
   margin: 4px 0 0;
   color: var(--accent-2);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.5;
 }
 
-.typingInput:focus {
-  border-color: var(--accent);
-}
-
-.typingInput::placeholder {
-  color: var(--soft);
-}
-
+/* ==========================================================================
+   Guards, Errors, Locked State & Result Band
+   ========================================================================== */
 .directInputGuard {
   position: fixed;
   inset: auto auto 0 0;
@@ -1139,7 +1313,7 @@
 }
 
 .errorLine {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   color: var(--warn);
   font-size: 14px;
   font-weight: 700;
@@ -1147,71 +1321,79 @@
 
 .lockedPanel {
   display: grid;
-  min-height: 360px;
+  min-height: 300px;
   place-items: center;
+  align-content: center;
+  gap: 10px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   color: var(--muted);
   text-align: center;
+  padding: 24px;
 }
 
 .lockedPanel p {
-  max-width: 360px;
-  margin: 12px 0 0;
+  max-width: 380px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .resultBand {
   display: flex;
   gap: 10px;
   align-items: center;
-  margin-top: 14px;
-  border: 1px solid rgba(86, 214, 164, 0.5);
-  background: rgba(86, 214, 164, 0.12);
-  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 48%, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--accent-2-soft);
+  padding: 11px 14px;
   color: var(--accent-2);
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .resultBand.retired {
-  border-color: rgba(255, 103, 95, 0.5);
-  background: rgba(255, 103, 95, 0.12);
+  border-color: color-mix(in srgb, var(--warn) 48%, var(--line));
+  background: var(--warn-soft);
   color: var(--warn);
 }
 
-@media (max-width: 1100px) {
-  .challengeAnalysis,
-  .meterRow {
-      grid-template-columns: repeat(2, 1fr);
-    }
+@media (max-width: 1079px) {
+  .challengeAnalysis {
+    grid-template-columns: 1fr;
+  }
 
   .resultShareActions {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
-  .meterRow {
-      grid-template-columns: 1fr;
-    }
-
-  .analysisMetrics {
-      grid-template-columns: 1fr;
-    }
-
-  .correctnessTiles {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
+  .practicePanel {
+    padding: 14px 16px 20px;
+  }
 
   .sessionHead {
-      display: grid;
-    }
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .analysisMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .correctnessTiles {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 
   .resultShareActions {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   .challengeTip {
-      align-items: start;
-      flex-direction: column;
-      gap: 4px;
-    }
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
 }

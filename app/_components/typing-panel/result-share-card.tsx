@@ -3,16 +3,22 @@
 import { Copy, Share2 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Metrics, TypingMode } from "@/src/lib/typing";
-import { drawRankBadge } from "../../_lib/rank-badge";
 import type { ResultChallengeTheme } from "../../_lib/result-challenge-theme";
-import type { AppLanguage, ChallengeLanguage, RuntimeStats } from "../../_lib/types";
+import type { AppLanguage, ChallengeLanguage, RuntimeStats, Theme, VisualStyle } from "../../_lib/types";
 import { css } from "../../_lib/css-module";
 import { translate, useI18n } from "../../_lib/i18n";
 import styles from "../TypingPanel.module.css";
-import { getResultShareHeading, getResultThemeFontSize } from "./result-share-heading";
+import { getResultShareHeading } from "./result-share-heading";
+import {
+  formatResultDate,
+  getResultCardMetrics,
+  getResultScoreFontSize,
+  paintShareResult,
+  resultShareImageHeight,
+  resultShareImageWidth,
+} from "./result-share-canvas";
 
-const imageWidth = 1200;
-const imageHeight = 630;
+export { formatResultDate, getResultCardMetrics, getResultScoreFontSize };
 
 export type ShareResult = {
   accuracy: number;
@@ -34,6 +40,8 @@ export function ResultShareCard({
   mode,
   rank,
   stats,
+  theme = "dark",
+  visualStyle = "chronograph",
 }: {
   challengeLanguage: ChallengeLanguage;
   challengeTheme?: ResultChallengeTheme;
@@ -42,6 +50,8 @@ export function ResultShareCard({
   mode: TypingMode;
   rank: string;
   stats: RuntimeStats;
+  theme?: Theme;
+  visualStyle?: VisualStyle;
 }) {
   const { language, t } = useI18n();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -67,12 +77,12 @@ export function ResultShareCard({
       return;
     }
 
-    paintShareResult(context, result, language);
+    paintShareResult(context, result, language, visualStyle, theme);
     imageBlobRef.current = null;
     canvas.toBlob((blob) => {
       imageBlobRef.current = blob;
     }, "image/png");
-  }, [challengeLanguage, challengeTheme, finishedAt, language, metrics, mode, rank, stats.correctCharacters]);
+  }, [challengeLanguage, challengeTheme, finishedAt, language, metrics, mode, rank, stats.correctCharacters, theme, visualStyle]);
 
   useEffect(() => {
     setPageUrl(window.location.href);
@@ -153,10 +163,10 @@ export function ResultShareCard({
             score: Math.round(metrics.score).toLocaleString(language),
           })}
           className={css(styles, "result-share-canvas")}
-          height={imageHeight}
+          height={resultShareImageHeight}
           ref={canvasRef}
           role="img"
-          width={imageWidth}
+          width={resultShareImageWidth}
         />
       </div>
 
@@ -260,157 +270,6 @@ export function getResultImageFilename(result: ShareResult) {
   return `ultitype-result-${result.mode.id}-${parts.slice(0, 3).join("")}-${parts.slice(3).join("")}.png`;
 }
 
-export function formatResultDate(finishedAt: number, language: AppLanguage = "ja") {
-  return new Intl.DateTimeFormat(language, {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(finishedAt));
-}
-
-export function getResultScoreFontSize(measuredWidth: number, maxWidth = 186) {
-  const baseSize = 48;
-  const minimumSize = 30;
-  if (measuredWidth <= maxWidth || measuredWidth <= 0) {
-    return baseSize;
-  }
-
-  return Math.max(minimumSize, Math.floor((baseSize * maxWidth) / measuredWidth));
-}
-
-export function getResultCardMetrics(result: ShareResult, language: AppLanguage = "ja") {
-  return [
-    { label: translate(language, "ACCURACY"), value: `${(result.accuracy * 100).toFixed(1)}%` },
-    { label: translate(language, "KEYS / SEC"), value: result.keysPerSecond.toFixed(2) },
-    { label: translate(language, "CORRECT CHARS"), value: result.correctCharacters.toLocaleString(language) },
-  ];
-}
-
-function paintShareResult(context: CanvasRenderingContext2D, result: ShareResult, language: AppLanguage) {
-  context.clearRect(0, 0, imageWidth, imageHeight);
-  context.fillStyle = "#11100d";
-  context.fillRect(0, 0, imageWidth, imageHeight);
-  paintGrid(context);
-
-  const accentGradient = context.createLinearGradient(0, 0, imageWidth, 0);
-  accentGradient.addColorStop(0, "#d7ff5f");
-  accentGradient.addColorStop(0.54, "#56d6a4");
-  accentGradient.addColorStop(1, "#f6c85f");
-  context.fillStyle = accentGradient;
-  context.fillRect(0, 0, imageWidth, 12);
-
-  context.fillStyle = "#d7ff5f";
-  context.font = '700 26px "Quantico", "Noto Sans JP", sans-serif';
-  context.fillText("ULTITYPE", 72, 76);
-  context.fillStyle = "#aaa394";
-  context.font = '700 17px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(translate(language, "Share Result"), 72, 108, 550);
-
-  context.textAlign = "right";
-  context.fillStyle = "#aaa394";
-  context.font = '700 19px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(formatResultDate(result.finishedAt, language), 1128, 78);
-  context.fillStyle = "#746d5f";
-  context.font = '700 15px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(`${translate(language, result.mode.label)} / ${result.language.toUpperCase()}`, 1128, 108);
-  context.textAlign = "left";
-
-  context.fillStyle = "#191814";
-  context.fillRect(72, 146, 1056, 150);
-  context.strokeStyle = "#39362c";
-  context.lineWidth = 2;
-  context.strokeRect(72, 146, 1056, 150);
-
-  const heading = getResultShareHeading(result.challengeTheme, result.language, language);
-  context.fillStyle = "#aaa394";
-  context.font = '700 17px "Noto Sans JP", "Inter", sans-serif';
-  context.fillText(heading.category, 104, 194, 584);
-  context.fillStyle = "#f2efe4";
-  context.font = '900 42px "Noto Sans JP", "Inter", sans-serif';
-  const themeFontSize = getResultThemeFontSize(context.measureText(heading.theme).width);
-  context.font = `900 ${themeFontSize}px "Noto Sans JP", "Inter", sans-serif`;
-  context.fillText(heading.theme, 104, 249, 584);
-
-  paintRankBadge(context, result.rank, 732, 168, 164, 106);
-  context.fillStyle = "#aaa394";
-  context.font = '700 16px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(translate(language, "Score"), 930, 190, 190);
-  const scoreText = Math.round(result.score).toLocaleString(language);
-  context.fillStyle = "#f2efe4";
-  context.font = '900 48px "Quantico", "Inter", sans-serif';
-  const scoreFontSize = getResultScoreFontSize(context.measureText(scoreText).width);
-  context.font = `900 ${scoreFontSize}px "Quantico", "Inter", sans-serif`;
-  context.fillText(scoreText, 930, 241);
-  context.fillStyle = "#aaa394";
-  context.font = '700 16px "Inter", sans-serif';
-  context.fillText("PTS", 930, 270);
-
-  const metrics = getResultCardMetrics(result, language);
-  metrics.forEach((metric, index) => {
-    const x = 72 + index * 360;
-    context.fillStyle = "#151410";
-    context.fillRect(x, 320, 336, 154);
-    context.strokeStyle = "#39362c";
-    context.strokeRect(x, 320, 336, 154);
-    context.fillStyle = index === 0 ? "#d7ff5f" : index === 1 ? "#56d6a4" : "#f6c85f";
-    context.fillRect(x, 320, 6, 154);
-    context.fillStyle = "#aaa394";
-    context.font = '700 16px "Inter", sans-serif';
-    context.fillText(metric.label, x + 30, 362, 276);
-    context.fillStyle = "#f2efe4";
-    context.font = '900 50px "Quantico", "Inter", sans-serif';
-    context.fillText(metric.value, x + 30, 428);
-  });
-
-  context.fillStyle = "#746d5f";
-  context.font = '700 16px "Inter", "Noto Sans JP", sans-serif';
-  context.fillText(translate(language, "速さだけじゃない。精度と安定性まで、次の一打へ。"), 72, 548, 890);
-  context.textAlign = "right";
-  context.fillStyle = "#d7ff5f";
-  context.fillText("ultitype", 1128, 548);
-  context.fillStyle = "#39362c";
-  context.fillRect(72, 580, 1056, 2);
-  context.textAlign = "left";
-}
-
-function paintGrid(context: CanvasRenderingContext2D) {
-  context.strokeStyle = "rgba(255, 255, 255, 0.035)";
-  context.lineWidth = 1;
-  for (let x = 0; x <= imageWidth; x += 48) {
-    context.beginPath();
-    context.moveTo(x, 0);
-    context.lineTo(x, imageHeight);
-    context.stroke();
-  }
-  for (let y = 0; y <= imageHeight; y += 48) {
-    context.beginPath();
-    context.moveTo(0, y);
-    context.lineTo(imageWidth, y);
-    context.stroke();
-  }
-}
-
-function paintRankBadge(
-  context: CanvasRenderingContext2D,
-  rank: string,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-) {
-  const badgeCanvas = document.createElement("canvas");
-  badgeCanvas.width = width;
-  badgeCanvas.height = height;
-  const badgeContext = badgeCanvas.getContext("2d");
-  if (!badgeContext) {
-    return;
-  }
-  drawRankBadge(badgeContext, rank, width, height);
-  context.drawImage(badgeCanvas, x, y, width, height);
-}
-
 export function getCanvasBlob(canvas: HTMLCanvasElement | null) {
   return new Promise<Blob | null>((resolve) => {
     if (!canvas) {
@@ -431,9 +290,7 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 function getShareTextWithUrl(result: ShareResult, pageUrl: string, language: AppLanguage = "ja") {
-  return pageUrl
-    ? `${getResultShareText(result, language)}\n${pageUrl}`
-    : getResultShareText(result, language);
+  return pageUrl ? `${getResultShareText(result, language)}\n${pageUrl}` : getResultShareText(result, language);
 }
 
 async function prepareImageForComposer(blob: Blob, filename: string) {

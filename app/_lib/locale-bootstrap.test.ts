@@ -13,10 +13,13 @@ function bootstrap(saved: string | null, blocked = false) {
 describe("locale before first paint", () => {
   test("sets every saved UI locale before hydration and gates differing static copy", () => {
     for (const language of appLanguageCodes) {
-      const root = bootstrap(JSON.stringify({ settings: { appLanguage: language, theme: "light" } }));
+      const root = bootstrap(
+        JSON.stringify({ settings: { appLanguage: language, theme: "light", visualStyle: "monolith" } }),
+      );
       expect(root.lang).toBe(language);
       expect(root.dir).toBe(language === "ar" ? "rtl" : "ltr");
       expect(root.dataset.theme).toBe("light");
+      expect(root.dataset.visualStyle).toBe("monolith");
       expect(root.dataset.localePending).toBe(language === "ja" ? undefined : "true");
     }
   });

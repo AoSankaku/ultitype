@@ -1,6 +1,6 @@
 "use client";
 
-import { Gauge, Lock } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { modes, type ModeId, type TypingMode } from "@/src/lib/typing";
 import { challengeLanguages } from "../_lib/constants";
@@ -78,48 +78,48 @@ export function ModeSelectScreen({
   return (
     <section className={css(styles, "mode-select-screen")} aria-label={t("mode selection")}>
       <div className={css(styles, "mode-select-intro")}>
-      <div className={css(styles, "mode-select-heading")}>
-        <div className={css(styles, "panel-heading")}>
-          <Gauge size={18} />
-          <span>{t("Modes")}</span>
+        <div className={css(styles, "mode-select-heading")}>
+          <h2>{t("Modes")}</h2>
+          <p>{t("練習モードまたは本番モードを選択してください。")}</p>
         </div>
-        <p>{t("練習モードまたは本番モードを選択してください。")}</p>
-      </div>
 
-      <div className={css(styles, "challenge-controls")}>
-        <label className={css(styles, "practice-language-label")}>
-          {t("練習言語")}
-          <select
-            aria-label={t("練習言語")}
-            className={css(styles, "practice-language-select")}
-            value={challengeLanguage}
-            onChange={(event) => {
-              const language = event.currentTarget.value;
-              if (language === "ja" || language === "en") handleLanguageChange(language);
-            }}
-          >
-            {challengeLanguages.map(({ id, label }) => (
-              <option key={id} value={id}>{label}</option>
-            ))}
-          </select>
-        </label>
-        <ChallengeThemeSelector
-          challengeLanguage={challengeLanguage}
-          isDevelopment={challengeThemeSelectorEnabled}
-          isThemeOverride={challengeThemeOverride}
-          selectedThemeId={selectedChallengeThemeId ?? "typing-tips"}
-          weeklyThemeId={weeklyChallengeThemeId ?? "typing-tips"}
-          onSelectTheme={onSelectChallengeTheme ?? (() => undefined)}
-        />
-      </div>
-
+        <div className={css(styles, "challenge-controls")}>
+          <label className={css(styles, "practice-language-label")}>
+            <span>{t("練習言語")}</span>
+            <select
+              aria-label={t("練習言語")}
+              className={css(styles, "practice-language-select")}
+              value={challengeLanguage}
+              onChange={(event) => {
+                const language = event.currentTarget.value;
+                if (language === "ja" || language === "en") handleLanguageChange(language);
+              }}
+            >
+              {challengeLanguages.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <ChallengeThemeSelector
+            challengeLanguage={challengeLanguage}
+            isDevelopment={challengeThemeSelectorEnabled}
+            isThemeOverride={challengeThemeOverride}
+            selectedThemeId={selectedChallengeThemeId ?? "typing-tips"}
+            weeklyThemeId={weeklyChallengeThemeId ?? "typing-tips"}
+            onSelectTheme={onSelectChallengeTheme ?? (() => undefined)}
+          />
+        </div>
       </div>
 
       <div className={css(styles, "mode-select-group")}>
-        <div className={css(styles, "mode-select-section")}>
-          <div className={css(styles, "mode-select-section-heading")}>
-            <span>{t("Practice")}</span>
-            <small>{t("練習モード")}</small>
+        <section className={css(styles, "mode-select-section")}>
+          <div className={css(styles, "mode-select-section-bar")}>
+            <div className={css(styles, "mode-select-section-heading")}>
+              <h3>{t("練習モード")}</h3>
+              <span>{t("Practice")}</span>
+            </div>
           </div>
           <div className={css(styles, "mode-select-grid practice-modes")}>
             {modes
@@ -135,32 +135,36 @@ export function ModeSelectScreen({
                 />
               ))}
           </div>
-        </div>
+        </section>
 
-        <div className={css(styles, "mode-select-section production-section")}>
-          <div className={css(styles, "mode-select-section-heading")}>
-            <span>{t("Rating")}</span>
-            <small>{t("本番モード")}</small>
+        <section className={css(styles, "mode-select-section production-section")}>
+          <div className={css(styles, "mode-select-section-bar")}>
+            <div className={css(styles, "mode-select-section-heading")}>
+              <h3>{t("本番モード")}</h3>
+              <span>{t("Rating")}</span>
+            </div>
+            <div className={css(styles, "duration-block mode-select-duration")}>
+              <div className={css(styles, "segmented")} role="group" aria-label={t("本番モード")}>
+                {productionDurations.map((duration) => (
+                  <button
+                    className={productionDuration === duration ? css(styles, "selected") : ""}
+                    disabled={!hasPlayableProductionMode}
+                    key={duration}
+                    onClick={() => onProductionDurationChange(duration)}
+                    title={!hasPlayableProductionMode ? t(ALPHA_PRODUCTION_LOCK_MESSAGE) : undefined}
+                    type="button"
+                  >
+                    {t("{minutes}分", { minutes: duration / 60 })}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
+
           {!hasPlayableProductionMode ? (
             <p className={css(styles, "alpha-lock-note")}>{t(ALPHA_PRODUCTION_LOCK_MESSAGE)}</p>
           ) : null}
-          <div className={css(styles, "duration-block mode-select-duration")}>
-            <div className={css(styles, "segmented")}>
-              {productionDurations.map((duration) => (
-                <button
-                  className={productionDuration === duration ? css(styles, "selected") : ""}
-                  disabled={!hasPlayableProductionMode}
-                  key={duration}
-                  onClick={() => onProductionDurationChange(duration)}
-                  title={!hasPlayableProductionMode ? t(ALPHA_PRODUCTION_LOCK_MESSAGE) : undefined}
-                  type="button"
-                >
-                  {t("{minutes}分", { minutes: duration / 60 })}
-                </button>
-              ))}
-            </div>
-          </div>
+
           <div className={css(styles, "mode-select-grid production-modes")}>
             {productionModes.map((item) => {
               const productionPlayable = productionPlayableModes[item.id];
@@ -183,7 +187,7 @@ export function ModeSelectScreen({
               );
             })}
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );
@@ -212,20 +216,26 @@ function ModeSelectCard({
     <>
       <div className={css(styles, "mode-card-top")}>
         <span className={css(styles, "mode-icon")} aria-hidden="true">
-          <ModeIcon size={26} strokeWidth={2.2} />
+          <ModeIcon size={22} strokeWidth={2} />
         </span>
-        {!locked ? <span className={css(styles, "mode-code")}>{t(mode.shortLabel)}</span> : null}
+        <div className={css(styles, "mode-card-meta")}>
+          {!locked ? (
+            <span className={css(styles, "mode-code")}>{t(mode.shortLabel)}</span>
+          ) : (
+            <span className={css(styles, "mode-lock")}>
+              <Lock size={13} />
+              {lockLabel}
+            </span>
+          )}
+          {!locked ? (
+            <ArrowUpRight size={16} className={css(styles, "mode-card-arrow")} aria-hidden="true" />
+          ) : null}
+        </div>
       </div>
       <div className={css(styles, "mode-card-copy")}>
         <strong>{t(mode.label)}</strong>
         <small>{t(mode.description)}</small>
       </div>
-      {locked ? (
-        <span className={css(styles, "mode-lock")}>
-          <Lock size={15} />
-          {lockLabel}
-        </span>
-      ) : null}
     </>
   );
 

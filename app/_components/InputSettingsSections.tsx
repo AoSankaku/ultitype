@@ -14,11 +14,16 @@ import { TopDisplaySettingsSection } from "./input-settings/top-display-settings
 
 
 type InputSettingsSectionsProps = {
+  activeCategory?: "all" | "top-display" | "input-method" | "input-screen";
   settings: AppSettings;
   onChange: (settings: Partial<AppSettings>) => void;
 };
 
-export function InputSettingsSections({ settings, onChange }: InputSettingsSectionsProps) {
+export function InputSettingsSections({
+  activeCategory = "all",
+  settings,
+  onChange,
+}: InputSettingsSectionsProps) {
   const [draggedDisplayOrderId, setDraggedDisplayOrderId] = useState<TargetDisplayElementId | null>(null);
   const showFuriganaDisplay = settings.showKanjiDisplay && settings.showFuriganaDisplay;
   const showKanjiMarker = settings.showKanjiDisplay && settings.showKanjiMarker;
@@ -290,9 +295,15 @@ export function InputSettingsSections({ settings, onChange }: InputSettingsSecti
 
   return (
     <>
-      <TopDisplaySettingsSection controller={controller} />
-      <InputMethodSettingsSection controller={controller} />
-      <InputScreenSettingsSection controller={controller} />
+      {activeCategory === "all" || activeCategory === "top-display" ? (
+        <TopDisplaySettingsSection controller={controller} />
+      ) : null}
+      {activeCategory === "all" || activeCategory === "input-method" ? (
+        <InputMethodSettingsSection controller={controller} />
+      ) : null}
+      {activeCategory === "all" || activeCategory === "input-screen" ? (
+        <InputScreenSettingsSection controller={controller} />
+      ) : null}
     </>
   );
 }

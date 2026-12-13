@@ -1,92 +1,85 @@
-.challengeControls {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  align-items: stretch;
-  gap: 12px;
-}
-
-.panelHeading {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
 .modeSelectScreen {
   display: grid;
-  min-height: calc(100vh - 150px);
-  align-content: center;
-  gap: 26px;
-  padding: 22px 0 42px;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  gap: 32px;
+  padding: 12px 0 40px;
 }
 
 .modeSelectIntro {
   display: grid;
-  width: min(1040px, 100%);
-  gap: 14px;
-  margin: 0 auto;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  gap: 18px;
 }
 
 .modeSelectHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.modeSelectHeading h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.modeSelectHeading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.challengeControls {
   display: grid;
-  gap: 7px;
-  text-align: start;
+  grid-template-columns: 188px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
 }
 
 .practiceLanguageLabel {
   display: grid;
-  align-content: start;
+  align-content: center;
   min-width: 0;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface);
-  padding: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 11px 14px;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .practiceLanguageSelect {
   width: 100%;
   min-width: 0;
-  min-height: 38px;
+  min-height: 36px;
   border: 1px solid var(--line);
-  background: var(--panel-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-deep);
   color: var(--text);
-  padding: 7px 10px;
+  padding: 6px 10px;
   font: inherit;
   font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.practiceLanguageSelect:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.modeSelectHeading .panelHeading {
-  justify-content: flex-start;
-  margin-bottom: 0;
-}
-
-.modeSelectHeading p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 700;
+.practiceLanguageSelect:hover {
+  border-color: var(--line-strong);
 }
 
 .modeSelectGroup {
   display: grid;
-  width: min(1040px, 100%);
-  gap: 30px;
-  margin: 0 auto;
+  gap: 28px;
 }
 
 .modeSelectSection {
@@ -95,47 +88,56 @@
 }
 
 .productionSection {
-  padding-top: 18px;
+  border-top: 1px solid var(--line-subtle);
+  padding-top: 26px;
+}
+
+.modeSelectSectionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .modeSelectSectionHeading {
   display: flex;
-  justify-content: flex-start;
-  gap: 10px;
   align-items: baseline;
-  color: var(--muted);
-  border-inline-start: 3px solid var(--accent);
-  padding-inline-start: 10px;
-  text-align: start;
+  gap: 10px;
+}
+
+.modeSelectSectionHeading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
 .modeSelectSectionHeading span {
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0;
+  color: var(--soft);
+  font-family: var(--font-numeric);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-
-.modeSelectSectionHeading small {
-  font-size: 13px;
-  font-weight: 800;
 }
 
 .alphaLockNote {
   margin: 0;
-  border: 1px solid color-mix(in srgb, var(--warn) 42%, var(--line));
-  background: color-mix(in srgb, var(--warn) 10%, transparent);
-  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--warn-soft);
+  padding: 10px 14px;
   color: var(--text);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1.5;
 }
 
 .modeSelectGrid {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .practiceModes {
@@ -143,207 +145,193 @@
 }
 
 .productionModes {
-  width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
 }
 
 .modeSelectCard {
   position: relative;
   display: flex;
-  min-height: 164px;
+  min-height: 158px;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 18px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   background: var(--surface-2);
+  box-shadow: var(--shadow-card);
   color: var(--text);
-  overflow: hidden;
-  padding: 18px;
-  text-align: center;
+  padding: 20px;
+  text-align: start;
   text-decoration: none;
   transition:
-    border-color 160ms ease,
-    background 160ms ease;
-}
-
-.modeSelectCard::before {
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: transparent;
-  content: "";
-  transform: scaleX(0);
-  transform-origin: center;
-  transition:
-    background 160ms ease,
-    transform 220ms ease;
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-base) var(--ease-out-expo);
 }
 
 .modeSelectCard:hover:not(:disabled),
 .modeSelectCard:focus-visible {
   border-color: var(--accent);
   background: var(--surface-active);
+  transform: translateY(var(--card-hover-y));
   outline: none;
 }
 
-.modeSelectCard:hover:not(:disabled)::before,
-.modeSelectCard:focus-visible::before {
-  background: var(--accent);
-  transform: scaleX(1);
+.modeSelectCard:disabled {
+  opacity: 0.56;
+  background: var(--surface-deep);
 }
 
-.modeSelectCard:disabled {
-  opacity: 0.5;
+.modeCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .modeIcon {
   display: grid;
-  width: 76px;
-  height: 76px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border: 1px solid rgba(215, 255, 95, 0.24);
-  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   color: var(--accent);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
-.modeIcon svg {
-  width: 42px;
-  height: 42px;
+.modeSelectCard:hover:not(:disabled) .modeIcon,
+.modeSelectCard:focus-visible .modeIcon {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--accent-soft);
 }
 
-.modeCardTop {
-  display: grid;
-  width: 100%;
-  min-width: 0;
-  place-items: center;
+.modeCardMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.modeSelectCard .modeCode {
-  position: absolute;
-  top: 14px;
-  inset-inline-end: 14px;
-  width: auto;
-  min-width: 46px;
-  height: auto;
-  padding: 4px 8px;
-  background: var(--surface-deep);
+.modeCode {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent-2-soft);
   color: var(--accent-2);
-  font-size: 12px;
-  text-align: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.modeCardArrow {
+  color: var(--soft);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) ease;
+}
+
+.modeSelectCard:hover:not(:disabled) .modeCardArrow,
+.modeSelectCard:focus-visible .modeCardArrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.modeLock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  padding: 4px 10px;
+  color: var(--muted);
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .modeCardCopy {
   display: grid;
-  gap: 7px;
-  justify-items: center;
+  gap: 6px;
 }
 
 .modeSelectCard strong {
-  font-size: 22px;
-  line-height: 1.2;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 .modeSelectCard small {
   color: var(--muted);
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.55;
 }
 
-.modeLock {
-  position: absolute;
-  top: 12px;
-  inset-inline-end: 12px;
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.modeSelectDuration {
-  width: min(360px, 100%);
-  margin: 0 0 4px;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.modeCode {
-  display: grid;
-  width: 52px;
-  height: 52px;
-  place-items: center;
-  background: var(--panel-strong);
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 900;
-}
-
 .durationBlock {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin: 0;
 }
 
 .modeSelectDuration {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.durationBlock>span {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
+  min-width: 196px;
 }
 
 .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+  padding: 3px;
 }
 
 .segmented button {
-  border: 1px solid var(--line);
-  background: var(--surface);
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.segmented button:hover:not(:disabled):not(.selected) {
   color: var(--text);
-  padding: 10px 12px;
 }
 
 .segmented .selected {
-  border-color: var(--accent-2);
-  color: var(--accent-2);
+  border-color: var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-control);
+  color: var(--accent);
 }
 
-@media (max-width: 1100px) {
-  .modeSelectIntro {
-      width: 100%;
-    }
-
-  .modeSelectScreen {
-      min-height: auto;
-      align-content: start;
-      padding-top: 20px;
-    }
-
+@media (max-width: 960px) {
   .practiceModes,
-    .productionModes {
-      width: 100%;
-      grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-  .challengeControls {
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: 8px;
+  .productionModes {
+    grid-template-columns: 1fr;
   }
 
-  .practiceLanguageLabel {
-    padding: 9px;
+  .modeSelectCard {
+    min-height: 124px;
+  }
+}
+
+@media (max-width: 640px) {
+  .challengeControls {
+    grid-template-columns: 1fr;
   }
 }

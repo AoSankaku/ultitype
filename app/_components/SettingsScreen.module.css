@@ -1,9 +1,13 @@
+/* ==========================================================================
+   Settings & Input Screen Studio
+   ========================================================================== */
+
 .settingsScreen {
   display: grid;
-  width: min(920px, 100%);
-  gap: 18px;
+  width: min(1040px, 100%);
+  gap: 24px;
   margin: 0 auto;
-  padding: 28px 0 42px;
+  padding: 12px 0 48px;
 }
 
 .inputScreenSettingsScreen {
@@ -14,52 +18,88 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  align-items: start;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  align-items: center;
+  border-bottom: 1px solid var(--line-subtle);
+  padding-bottom: 16px;
+}
+
+.settingsHead h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .panelHeading {
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .iconButton {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface);
-  color: var(--text);
+  box-shadow: var(--shadow-control);
+  color: var(--muted);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
-.settingsHead h2 {
-  font-size: clamp(36px, 7vw, 72px);
+.iconButton:hover,
+.iconButton:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--surface-active);
+  color: var(--text);
+  outline: none;
 }
 
 .settingsList {
   display: grid;
-  gap: 22px;
+  gap: 32px;
 }
 
-.settingsCategory {
+/* 2-column desktop category layout on /settings */
+.settingsScreen:not(.inputScreenSettingsScreen) .settingsCategory {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
+  border-bottom: 1px solid var(--line-subtle);
+  padding-bottom: 28px;
+}
+
+.settingsScreen:not(.inputScreenSettingsScreen) .settingsCategory:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.inputScreenSettingsScreen .settingsCategory {
+  display: grid;
+  gap: 12px;
 }
 
 .settingsCategoryTitle {
   margin: 0;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0;
+  padding-top: 6px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .settingsCategoryList {
@@ -68,20 +108,21 @@
 }
 
 .inputScreenCategoryList {
-  gap: 16px;
+  gap: 18px;
 }
 
 .settingsSubcategory {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .settingsSubcategoryTitle {
-  margin: 0;
-  color: var(--soft);
+  margin: 4px 0 0;
+  color: var(--accent);
   font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .settingsSubcategoryList {
@@ -91,75 +132,146 @@
 
 .settingsRow {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
   align-items: center;
   border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
 }
 
 .settingsRow h4 {
   margin: 0;
   color: var(--text);
-  font-size: 17px;
-  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .settingsRow p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .settingsLinkRow {
   align-items: center;
 }
 
-.appLanguageSelect select {
-  min-width: 220px;
-  min-height: 42px;
+/* Visual Style Swatch Picker */
+.visualStyleRow {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.visualStyleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.visualStyleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface);
+  padding: 12px 14px;
   color: var(--text);
-  padding: 8px 12px;
-  font: inherit;
+  text-align: start;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.visualStyleCard:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-active);
+}
+
+.visualStyleCard.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.visualStyleSwatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.visualStyleSwatches span {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: var(--radius-pill);
+}
+
+.visualStyleCard strong {
+  font-size: 13px;
   font-weight: 800;
 }
 
-.appLanguageSelect select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Selects & Links */
+.appLanguageSelect select,
+.fontFamilySelect select {
+  min-width: 220px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-deep);
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fontFamilySelect {
+  min-width: 220px;
+}
+
+.fontFamilySelect select {
+  width: 100%;
 }
 
 .settingsRowLink {
   display: inline-flex;
-  min-width: 220px;
-  min-height: 42px;
+  min-width: 180px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   gap: 7px;
   border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--ink);
-  padding: 9px 14px;
-  font-weight: 900;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 800;
   text-decoration: none;
+  transition: filter var(--duration-fast) ease;
 }
 
 .settingsRowLink:hover,
 .settingsRowLink:focus-visible {
-  border-color: var(--accent-2);
-  background: var(--accent-2);
+  filter: brightness(1.06);
   outline: none;
 }
 
+/* Toggles */
 .toggleControl {
   position: relative;
   display: inline-flex;
-  width: 58px;
-  height: 34px;
+  width: 50px;
+  height: 28px;
   align-items: center;
 }
 
@@ -167,43 +279,50 @@
   position: absolute;
   inset: 0;
   opacity: 0;
+  cursor: pointer;
 }
 
 .toggleControl span {
   width: 100%;
   height: 100%;
   border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   background: var(--surface-deep);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
 .toggleControl span::after {
   display: block;
-  width: 24px;
-  height: 24px;
-  margin: 4px;
+  width: 20px;
+  height: 20px;
+  margin: 3px;
+  border-radius: var(--radius-pill);
   background: var(--muted);
   content: "";
   transition:
-    transform 140ms ease,
-    background 140ms ease;
+    transform var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) ease;
 }
 
-.toggleControl input:checked+span {
+.toggleControl input:checked + span {
   border-color: var(--accent-2);
+  background: var(--accent-2-soft);
 }
 
-.toggleControl input:checked+span::after {
+.toggleControl input:checked + span::after {
   background: var(--accent-2);
-  transform: translateX(24px);
+  transform: translateX(22px);
 }
 
-.toggleControl input:focus-visible+span {
+.toggleControl input:focus-visible + span {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .toggleControl.locked span {
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
 .toggleLockIcon {
@@ -211,34 +330,40 @@
   top: 50%;
   left: 50%;
   display: grid;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--surface) 70%, var(--line));
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
   color: var(--muted);
   pointer-events: none;
   transform: translate(-50%, -50%);
 }
 
+/* Number Inputs & Steppers */
 .numberControl {
   position: relative;
   display: flex;
-  min-width: 166px;
+  min-width: 164px;
   align-items: center;
   border: 1px solid var(--line);
-  background: var(--surface);
+  border-radius: var(--radius-sm);
+  background: var(--surface-deep);
+  overflow: hidden;
 }
 
 .numberControl input {
-  width: 82px;
+  width: 78px;
   border: 0;
   outline: none;
   background: transparent;
   color: var(--text);
-  padding: 10px 6px 10px 12px;
-  font: inherit;
-  font-weight: 900;
+  padding: 9px 6px 9px 12px;
+  font-family: var(--font-numeric);
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   appearance: textfield;
 }
 
@@ -248,13 +373,8 @@
   appearance: none;
 }
 
-.numberControl input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .numberControl.locked {
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
 .numberControl input:disabled {
@@ -264,13 +384,14 @@
 .numberLockIcon {
   position: absolute;
   top: 50%;
-  inset-inline-end: 76px;
+  inset-inline-end: 74px;
   display: grid;
   width: 20px;
   height: 20px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--surface) 70%, var(--line));
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
   color: var(--muted);
   pointer-events: none;
   transform: translateY(-50%);
@@ -283,8 +404,8 @@
 .numberControl span {
   padding-inline-end: 8px;
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .numberResetButton {
@@ -295,7 +416,7 @@
   border: 0;
   border-inline-start: 1px solid var(--line);
   background: var(--surface);
-  color: var(--text);
+  color: var(--muted);
   padding: 0;
 }
 
@@ -308,7 +429,7 @@
 
 .numberResetButton:disabled {
   color: var(--soft);
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
 .numberStepper {
@@ -320,11 +441,11 @@
 
 .numberStepper button {
   display: grid;
-  min-height: 21px;
+  min-height: 20px;
   place-items: center;
   border: 0;
-  background: var(--surface-deep);
-  color: var(--text);
+  background: var(--surface);
+  color: var(--muted);
   padding: 0;
 }
 
@@ -341,82 +462,118 @@
 
 .numberStepper button:disabled {
   color: var(--soft);
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
-.fontFamilySelect {
-  min-width: 220px;
-}
-
-.fontFamilySelect select {
-  width: 100%;
-  min-height: 42px;
+/* Segmented Controls */
+.themeSegmented,
+.romajiPresetSegmented,
+.markerModeSegmented,
+.previewModeSegmented,
+.rankCalculationSegmented {
+  display: grid;
+  gap: 4px;
   border: 1px solid var(--line);
-  outline: none;
-  background: var(--surface);
-  color: var(--text);
-  padding: 9px 12px;
-  font: inherit;
-  font-weight: 900;
-}
-
-.fontFamilySelect select:focus-visible {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+  padding: 3px;
 }
 
 .themeSegmented {
-  display: grid;
-  min-width: 220px;
+  min-width: 224px;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
 }
 
-.themeSegmented button {
-  display: flex;
-  min-height: 42px;
+.romajiPresetSegmented {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.markerModeSegmented {
+  min-width: 220px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.previewModeSegmented {
+  min-width: 460px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rankCalculationSegmented {
+  min-width: 340px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.themeSegmented button,
+.romajiPresetSegmented button,
+.markerModeSegmented button,
+.previewModeSegmented button,
+.rankCalculationSegmented button {
+  display: inline-flex;
+  min-height: 36px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  padding: 9px 12px;
-  font-weight: 900;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
 }
 
-.themeSegmented button.selected {
-  border-color: var(--accent);
+.themeSegmented button:hover:not(.selected),
+.romajiPresetSegmented button:hover:not(.selected),
+.markerModeSegmented button:hover:not(.selected),
+.previewModeSegmented button:hover:not(.selected),
+.rankCalculationSegmented button:hover:not(.selected) {
+  color: var(--text);
+}
+
+.themeSegmented button.selected,
+.romajiPresetSegmented button.selected,
+.markerModeSegmented button.selected,
+.previewModeSegmented button.selected,
+.rankCalculationSegmented button.selected {
+  border-color: var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-control);
   color: var(--accent);
 }
 
+/* Sound Controls */
 .soundSettingsRow {
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
 .soundSettingsControls {
   display: grid;
-  width: min(520px, 46vw);
-  gap: 12px;
+  width: 100%;
+  gap: 10px;
 }
 
 .soundVolumeControl {
   display: grid;
-  grid-template-columns: auto minmax(160px, 1fr) 52px;
+  grid-template-columns: auto minmax(140px, 1fr) 48px;
   gap: 12px;
   align-items: center;
-  min-height: 44px;
+  min-height: 42px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   padding: 8px 12px;
 }
 
 .soundVolumeControl span,
-.soundToggleItem>span:first-child {
+.soundToggleItem > span:first-child {
   color: var(--text);
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .soundVolumeControl input {
@@ -424,15 +581,13 @@
   accent-color: var(--accent-2);
 }
 
-.soundVolumeControl input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
 .soundVolumeControl strong {
   color: var(--accent-2);
-  font-size: 14px;
+  font-family: var(--font-numeric);
+  font-size: 13px;
+  font-weight: 800;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .soundToggleList {
@@ -443,17 +598,21 @@
 
 .soundToggleItem {
   display: flex;
-  min-height: 46px;
+  min-height: 42px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  padding: 6px 8px 6px 12px;
+  padding: 6px 10px 6px 12px;
 }
 
+/* Danger Zone */
 .dangerRow {
-  border-color: rgba(255, 103, 95, 0.42);
+  grid-template-columns: 1fr;
+  gap: 14px;
+  border-color: color-mix(in srgb, var(--warn) 42%, var(--line));
 }
 
 .dangerRow h4 {
@@ -462,27 +621,30 @@
 
 .dangerActions {
   display: flex;
-  max-width: 520px;
   flex-wrap: wrap;
-  justify-content: end;
   gap: 8px;
 }
 
 .dangerButton {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 38px;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border: 1px solid rgba(255, 103, 95, 0.62);
-  background: rgba(255, 103, 95, 0.1);
+  border: 1px solid color-mix(in srgb, var(--warn) 56%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--warn-soft);
   color: var(--warn);
-  padding: 9px 14px;
-  font-weight: 900;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .secondaryDangerButton {
-  border-color: color-mix(in srgb, var(--warn) 48%, var(--line));
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
   background: transparent;
 }
 
@@ -493,7 +655,11 @@
   outline: none;
 }
 
-.romajiMethodRow {
+/* Input Screen Studio Specific Controls */
+.romajiMethodRow,
+.sokuonMethodRow,
+.topDisplaySettingsRow,
+.targetDisplayOrderRow {
   align-items: start;
 }
 
@@ -506,24 +672,11 @@
   vertical-align: -0.04em;
 }
 
-.sokuonMethodRow {
-  align-items: start;
-}
-
-.topDisplaySettingsRow {
-  align-items: start;
-}
-
-.romajiMethodControls {
-  display: grid;
-  width: min(560px, 48vw);
-  gap: 12px;
-}
-
+.romajiMethodControls,
 .sokuonSettingControls {
   display: grid;
   width: min(560px, 48vw);
-  gap: 10px;
+  gap: 12px;
 }
 
 .topDisplaySettingControls {
@@ -535,15 +688,16 @@
 
 .topDisplayOption {
   display: flex;
-  min-height: 42px;
+  min-height: 40px;
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   padding: 8px 10px;
   color: var(--text);
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .topDisplayOption input {
@@ -551,10 +705,6 @@
   height: 16px;
   margin: 0;
   accent-color: var(--accent-2);
-}
-
-.targetDisplayOrderRow {
-  align-items: start;
 }
 
 .targetDisplayOrderList {
@@ -565,42 +715,43 @@
 
 .targetDisplayOrderItem {
   display: grid;
-  min-height: 46px;
-  grid-template-columns: 28px minmax(120px, 1fr) auto auto;
+  min-height: 44px;
+  grid-template-columns: 24px minmax(120px, 1fr) auto auto;
   align-items: center;
   gap: 10px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  padding: 7px 8px;
+  padding: 6px 10px;
   color: var(--text);
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .targetDisplayOrderItem.hiddenItem {
   color: var(--muted);
-  opacity: 0.72;
+  opacity: 0.68;
 }
 
 .targetDisplayOrderItem.dragging {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--accent-soft);
 }
 
 .targetDisplayDragHandle {
   cursor: grab;
-  color: var(--muted);
-  font-size: 16px;
-  letter-spacing: 0;
+  color: var(--soft);
+  font-size: 15px;
   line-height: 1;
 }
 
 .targetDisplayOrderItem small {
   border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   color: var(--muted);
-  padding: 4px 7px;
-  font-size: 12px;
-  font-weight: 900;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .targetDisplayOrderButtons {
@@ -610,137 +761,53 @@
 
 .targetDisplayOrderButtons button {
   display: inline-grid;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
   background: var(--surface-deep);
   color: var(--text);
 }
 
 .targetDisplayOrderButtons button:disabled {
   cursor: not-allowed;
-  opacity: 0.36;
+  opacity: 0.35;
 }
 
 .sokuonSplitToggle {
   display: flex;
-  min-height: 42px;
+  min-height: 40px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  padding: 5px 8px 5px 12px;
+  padding: 5px 10px 5px 12px;
 }
 
-.sokuonSplitToggle>span:first-child {
+.sokuonSplitToggle > span:first-child {
   color: var(--text);
   font-size: 13px;
-  font-weight: 900;
-}
-
-.romajiPresetSegmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.romajiPresetSegmented button {
-  min-height: 42px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 900;
-}
-
-.romajiPresetSegmented button.selected {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.markerModeSegmented {
-  display: grid;
-  min-width: 220px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.markerModeSegmented button {
-  min-height: 42px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 900;
-}
-
-.markerModeSegmented button.selected {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.previewModeSegmented {
-  display: grid;
-  min-width: 520px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.previewModeSegmented button {
-  min-height: 42px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 900;
-}
-
-.previewModeSegmented button.selected {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.rankCalculationSegmented {
-  display: grid;
-  min-width: 360px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.rankCalculationSegmented button {
-  min-height: 42px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 900;
-}
-
-.rankCalculationSegmented button.selected {
-  border-color: var(--accent);
-  color: var(--accent);
+  font-weight: 700;
 }
 
 .romajiCustomList {
   display: grid;
-  max-height: 420px;
+  max-height: 400px;
   overflow: auto;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface-deep);
 }
 
 .romajiCustomItem {
   display: grid;
-  grid-template-columns: minmax(92px, 0.5fr) minmax(190px, 1.4fr) minmax(118px, 0.7fr);
+  grid-template-columns: minmax(90px, 0.5fr) minmax(180px, 1.4fr) minmax(118px, 0.7fr);
   gap: 10px;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-subtle);
   padding: 10px;
 }
 
@@ -748,11 +815,13 @@
   border-bottom: 0;
 }
 
-.romajiCustomItem>span,
+.romajiCustomItem > span,
 .romajiPreferredSelect span {
+  flex: 0 0 auto;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .romajiChoiceList {
@@ -764,15 +833,17 @@
 
 .romajiChoiceList label {
   display: inline-flex;
-  min-height: 32px;
+  min-height: 30px;
   align-items: center;
   gap: 5px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
   background: var(--surface);
-  padding: 6px 8px;
+  padding: 4px 8px;
   color: var(--text);
-  font-size: 13px;
-  font-weight: 800;
+  font-family: var(--font-numeric);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .romajiChoiceList input {
@@ -790,20 +861,26 @@
   min-width: 0;
   width: 100%;
   border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
   background: var(--surface);
   color: var(--text);
-  padding: 7px 8px;
-  font-weight: 900;
+  padding: 6px 8px;
+  font-family: var(--font-numeric);
+  font-size: 12px;
+  font-weight: 700;
 }
 
+/* Sticky Studio Preview & Category Tabs */
 .inputScreenSettingsPreview {
   position: sticky;
-  top: 12px;
-  z-index: 5;
+  top: 10px;
+  z-index: 6;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 86%, transparent)),
-    var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-stage);
+  padding: 10px 12px 12px;
 }
 
 .inputScreenSettingsPreviewControls {
@@ -811,26 +888,22 @@
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
-  padding: 0 12px 8px;
+  padding: 0 4px 10px;
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .inputScreenSettingsPreviewControls select {
-  min-height: 36px;
+  min-height: 32px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
-  padding: 6px 10px;
+  padding: 4px 10px;
   font: inherit;
-  font-weight: 900;
-}
-
-.inputScreenSettingsPreviewControls select:focus-visible {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .inputScreenSettingsPreviewSticky {
@@ -846,64 +919,88 @@
   will-change: transform;
 }
 
+.studioCategoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line-subtle);
+  padding-top: 10px;
+}
+
+.studioTab {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.studioTab:hover:not(.selected) {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.studioTab.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .settingsScreen:not(.inputScreenSettingsScreen) .settingsCategory {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .visualStyleGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
   .settingsRow {
-      grid-template-columns: 1fr;
-    }
-
-  .dangerActions {
-      justify-content: stretch;
-    }
+    grid-template-columns: 1fr;
+  }
 
   .dangerButton {
-      width: 100%;
-    }
+    width: 100%;
+  }
 
-  .romajiMethodControls {
-      width: 100%;
-    }
+  .romajiMethodControls,
+  .sokuonSettingControls,
+  .topDisplaySettingControls,
+  .targetDisplayOrderList {
+    width: 100%;
+  }
 
-  .sokuonSettingControls {
-      width: 100%;
-    }
-
-  .topDisplaySettingControls {
-      width: 100%;
-      grid-template-columns: 1fr;
-    }
-
-  .soundSettingsControls {
-      width: 100%;
-    }
-
-  .fontFamilySelect {
-      width: 100%;
-      min-width: 0;
-    }
-
-  .soundToggleList {
-      grid-template-columns: 1fr;
-    }
-
-  .soundVolumeControl {
-      grid-template-columns: 1fr;
-    }
+  .topDisplaySettingControls,
+  .soundToggleList,
+  .soundVolumeControl,
+  .romajiPresetSegmented,
+  .previewModeSegmented,
+  .rankCalculationSegmented,
+  .romajiCustomItem {
+    grid-template-columns: 1fr;
+  }
 
   .soundVolumeControl strong {
-      text-align: start;
-    }
+    text-align: start;
+  }
 
-  .romajiPresetSegmented,
-    .previewModeSegmented,
-    .rankCalculationSegmented,
-    .romajiCustomItem {
-      grid-template-columns: 1fr;
-    }
-
+  .fontFamilySelect,
   .themeSegmented,
-    .markerModeSegmented,
-    .previewModeSegmented,
-    .rankCalculationSegmented {
-      min-width: 0;
-    }
+  .markerModeSegmented,
+  .previewModeSegmented,
+  .rankCalculationSegmented {
+    min-width: 0;
+    width: 100%;
+  }
 }

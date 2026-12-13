@@ -4,21 +4,15 @@ import {
   ArrowLeft,
   ChevronDown,
   ChevronUp,
-  MonitorCog,
-  Moon,
   RotateCcw,
-  Settings,
-  Sun,
   Trash2,
 } from "lucide-react";
 import { clampInteger } from "../_lib/challenge-utils-core";
-import { appLanguages } from "../_lib/locale-catalogs";
-import { isAppLanguage } from "../_lib/locale-codes";
 import { css } from "../_lib/css-module";
 import { useI18n } from "../_lib/i18n";
 import { useChromeActiveTabMuted, useTypingSounds } from "../_lib/typing-sounds";
 import type { AppSettings, LocalDataClearScope } from "../_lib/types";
-import { SelectSoundLink } from "./SelectSoundLink";
+import { ScreenSettingsCategory } from "./ScreenSettingsCategory";
 import styles from "./SettingsScreen.module.css";
 
 type SettingsScreenProps = {
@@ -92,10 +86,6 @@ export function SettingsScreen({
     <section className={css(styles, "settings-screen")} aria-label={t("settings")}>
       <div className={css(styles, "settings-head")}>
         <div>
-          <div className={css(styles, "panel-heading")}>
-            <Settings size={18} />
-            <span>{t("Settings")}</span>
-          </div>
           <h2>{t("設定")}</h2>
         </div>
         <button className={css(styles, "icon-button")} onClick={handleBack} title={t("戻る")} type="button">
@@ -104,76 +94,7 @@ export function SettingsScreen({
       </div>
 
       <div className={css(styles, "settings-list")}>
-        <section className={css(styles, "settings-category")} aria-labelledby="screen-settings">
-          <h3 className={css(styles, "settings-category-title")} id="screen-settings">
-            {t("画面")}
-          </h3>
-          <div className={css(styles, "settings-category-list")}>
-            <section className={css(styles, "settings-row")} aria-labelledby="theme-setting">
-              <div>
-                <h4 id="theme-setting">{t("テーマ")}</h4>
-                <p>{t("表示テーマを切り替える")}</p>
-              </div>
-              <div className={css(styles, "theme-segmented")} role="group" aria-label={t("theme")}>
-                <button
-                  aria-pressed={settings.theme === "dark"}
-                  className={settings.theme === "dark" ? css(styles, "selected") : ""}
-                  onClick={() => onChange({ theme: "dark" })}
-                  type="button"
-                >
-                  <Moon size={17} />
-                  {t("Dark")}
-                </button>
-                <button
-                  aria-pressed={settings.theme === "light"}
-                  className={settings.theme === "light" ? css(styles, "selected") : ""}
-                  onClick={() => onChange({ theme: "light" })}
-                  type="button"
-                >
-                  <Sun size={17} />
-                  {t("Light")}
-                </button>
-              </div>
-            </section>
-
-            <section className={css(styles, "settings-row")} aria-labelledby="app-language-setting">
-              <div>
-                <h4 id="app-language-setting">{t("アプリの表示言語")}</h4>
-                <p>{t("画面に表示する言語を選択します。練習する言語はモード選択画面で変更できます。")}</p>
-              </div>
-              <label className={css(styles, "appLanguageSelect")}>
-                <select
-                  aria-label={t("アプリの表示言語")}
-                  onChange={(event) => {
-                    const value = event.currentTarget.value;
-                    if (isAppLanguage(value)) onChange({ appLanguage: value });
-                  }}
-                  value={settings.appLanguage}
-                >
-                  {appLanguages.map(({ code, name }) => (
-                    <option key={code} value={code} lang={code} dir="auto">{name}</option>
-                  ))}
-                </select>
-              </label>
-            </section>
-
-            <section className={css(styles, "settings-row settings-link-row")} aria-labelledby="screen-preview-setting">
-              <div>
-                <h4 id="screen-preview-setting">{t("入力画面と入力方式")}</h4>
-                <p>{t("練習画面のモックを見ながら入力方式と表示を調整する")}</p>
-              </div>
-              <SelectSoundLink
-                aria-label={t("入力画面と入力方式")}
-                className={css(styles, "settings-row-link")}
-                href="/settings/screen"
-                soundSettings={settings}
-              >
-                <MonitorCog size={18} />
-                {t("開く")}
-              </SelectSoundLink>
-            </section>
-          </div>
-        </section>
+        <ScreenSettingsCategory settings={settings} onChange={onChange} />
 
         <section className={css(styles, "settings-category")} aria-labelledby="sound-settings">
           <h3 className={css(styles, "settings-category-title")} id="sound-settings">
@@ -408,7 +329,7 @@ export function SettingsScreen({
                   onClick={() => handleClearLocalData("user-data")}
                   type="button"
                 >
-                  <Trash2 size={17} />
+                  <Trash2 size={16} />
                   {t("ユーザーデータ")}
                 </button>
                 <button
@@ -417,7 +338,7 @@ export function SettingsScreen({
                   onClick={() => handleClearLocalData("settings")}
                   type="button"
                 >
-                  <RotateCcw size={17} />
+                  <RotateCcw size={16} />
                   {t("設定を初期化")}
                 </button>
                 <button
@@ -426,7 +347,7 @@ export function SettingsScreen({
                   onClick={() => handleClearLocalData("all")}
                   type="button"
                 >
-                  <Trash2 size={17} />
+                  <Trash2 size={16} />
                   {t("両方")}
                 </button>
               </div>

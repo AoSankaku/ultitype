@@ -62,14 +62,18 @@ messages:
   ダーク: Tối
   ライト: Sáng
   この画面幅はサポート対象外です: Độ rộng màn hình này không được hỗ trợ
-  UltiType は 520px 以上のデスクトップ画面向けです。現在の表示ではデスクトップ向けレイアウトを維持します。: UltiType được thiết kế cho màn hình máy tính rộng từ 520 px. Đang hiển thị bố cục máy tính.
+  UltiType は 520px 以上のデスクトップ画面向けです。現在の表示ではデスクトップ向けレイアウトを維持します。:
+    UltiType được thiết kế cho màn hình máy tính rộng từ 520 px. Đang hiển thị
+    bố cục máy tính.
   以後表示しない: Đừng hiển thị lại
   警告を閉じる: Đóng cảnh báo
   ランク到達状況: Tiến trình xếp hạng
   スコア計算式: Công thức tính điểm
   基本のスコア計算式: Công thức tính điểm cơ bản
   打鍵/秒 × 1000 × 正確率^モード係数 × 補正: Lần gõ/giây × 1000 × độ chính xác^hệ số chế độ × hệ số điều chỉnh
-  正確率は正しく入力した文字数 ÷ 入力を試みた文字数です。均等モードのみ、打鍵間隔の安定度が補正として加わります。: Độ chính xác bằng số ký tự nhập đúng chia cho số ký tự đã thử. Chỉ chế độ Flow mới dùng độ ổn định nhịp gõ làm hệ số điều chỉnh.
+  正確率は正しく入力した文字数 ÷ 入力を試みた文字数です。均等モードのみ、打鍵間隔の安定度が補正として加わります。: Độ chính xác bằng số
+    ký tự nhập đúng chia cho số ký tự đã thử. Chỉ chế độ Flow mới dùng độ ổn
+    định nhịp gõ làm hệ số điều chỉnh.
   正確率係数: Hệ số chính xác
   補正: Hệ số điều chỉnh
   安定度: Độ ổn định
@@ -104,7 +108,8 @@ messages:
   まだ保存されたセッションはありません。: Chưa có phiên nào được lưu.
   Recent Sessions: Phiên gần đây
   ランク: Hạng
-  500点未満はランクなし、500点から G0 が始まり、基準スコアはランクごとに90点ずつ上がります。: Dưới 500 điểm là chưa xếp hạng. G0 bắt đầu ở 500 điểm và mỗi hạng tiếp theo cần thêm 90 điểm.
+  500点未満はランクなし、500点から G0 が始まり、基準スコアはランクごとに90点ずつ上がります。: Dưới 500 điểm là chưa xếp
+    hạng. G0 bắt đầu ở 500 điểm và mỗi hạng tiếp theo cần thêm 90 điểm.
   入力待ち: Đang chờ nhập
   課題終了まで非表示: Ẩn đến khi hết câu
   正誤率: Độ chính xác
@@ -151,7 +156,8 @@ messages:
   画像を準備できませんでした。もう一度お試しください。: Không thể chuẩn bị ảnh. Vui lòng thử lại.
   共有メニューにリザルト画像を送りました。: Đã gửi ảnh kết quả đến menu chia sẻ.
   共有を完了できませんでした。画像保存をお試しください。: Chia sẻ thất bại. Hãy thử lưu ảnh.
-  Share APIが使えないため、画像を保存して投稿文をコピーしました。: API chia sẻ không khả dụng. Ảnh đã được lưu và nội dung bài đăng đã được sao chép.
+  Share APIが使えないため、画像を保存して投稿文をコピーしました。: API chia sẻ không khả dụng. Ảnh đã được
+    lưu và nội dung bài đăng đã được sao chép.
   "{service}を開きます。画像はPNG保存から添付してください。": Đang mở {service}. Hãy lưu PNG rồi đính kèm vào bài đăng.
   "{service}を開きました。投稿画面にリザルト画像を貼り付けてください。": Đã mở {service}. Hãy dán ảnh kết quả vào bài đăng.
   "{service}を開き、リザルト画像を保存しました。投稿画面で添付してください。": Đã mở {service} và lưu ảnh kết quả. Hãy đính kèm vào bài đăng.
@@ -160,25 +166,32 @@ messages:
   SNS用リザルト画像: Ảnh kết quả cho mạng xã hội
   share.imageDescription: "Ảnh kết quả {theme}: hạng {rank}, {score} điểm"
   文言をコピー: Sao chép văn bản
-  各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Mẫu bài đăng đã sẵn sàng trong từng ứng dụng mạng xã hội. Hãy dán ảnh hoặc lưu rồi đính kèm nếu trình duyệt không hỗ trợ chia sẻ ảnh.
+  各SNSの投稿画面にはテンプレート文を入力済みです。画像は貼り付け、未対応ブラウザでは保存して添付できます。: Mẫu bài đăng đã sẵn sàng
+    trong từng ứng dụng mạng xã hội. Hãy dán ảnh hoặc lưu rồi đính kèm nếu trình
+    duyệt không hỗ trợ chia sẻ ảnh.
   pre-session tip: Mẹo trước phiên
   post-session tip: Mẹo sau phiên
   本番モードは開始後の入力だけを採点します。: Phiên xếp hạng chỉ chấm phần bạn nhập sau khi bắt đầu.
   本番モードは仮レーティング A0 以上で解放されます。: Chế độ xếp hạng mở khóa khi đạt hạng luyện tập A0 trở lên.
   IMEあり本番では行を課題と一致させてから Enter で提出します。: Ở chế độ xếp hạng dùng IME, hãy nhập khớp dòng đề bài rồi nhấn Enter để gửi.
-  500点未満は NR、500点以上は G0、以降は90点ごとにランクが上がります。: Dưới 500 điểm là NR. G0 bắt đầu từ 500 và mỗi hạng tiếp theo cần thêm 90 điểm.
+  500点未満は NR、500点以上は G0、以降は90点ごとにランクが上がります。: Dưới 500 điểm là NR. G0 bắt đầu từ
+    500 và mỗi hạng tiếp theo cần thêm 90 điểm.
   練習モードの仮レーティングは、本番モード解放の条件として使われます。: Hạng luyện tập quyết định khi nào mở chế độ xếp hạng.
   次の課題プレビューは設定画面で表示方式と長さを変更できます。: Đổi kiểu và độ dài xem trước câu tiếp theo trong Cài đặt.
-  正確無比とIMEあり本番では、ミスをBackspaceで戻すまで先に進めません。: Trong chế độ Chính xác và chế độ xếp hạng dùng IME, hãy sửa lỗi bằng Backspace trước khi tiếp tục.
+  正確無比とIMEあり本番では、ミスをBackspaceで戻すまで先に進めません。: Trong chế độ Chính xác và chế độ xếp
+    hạng dùng IME, hãy sửa lỗi bằng Backspace trước khi tiếp tục.
   自動リタイアは、設定から有効にできます。: Bạn có thể bật tự động kết thúc trong Cài đặt.
   自分の「つまづきパターン」を理解するのが、成長に不可欠です。: Hiểu kiểu mắc lỗi của bản thân rất quan trọng để tiến bộ.
-  たいてい、他人より自分自身と競争するほうが良い結果が出ます。: Cạnh tranh với chính mình thường đem lại kết quả tốt hơn cạnh tranh với người khác.
+  たいてい、他人より自分自身と競争するほうが良い結果が出ます。: Cạnh tranh với chính mình thường đem lại kết quả
+    tốt hơn cạnh tranh với người khác.
   楽だからといって「エンジニア座り」をしていると、腰を壊すので気をつけましょう。: Ngồi khom lưng thoải mái có thể làm đau lưng, hãy chú ý tư thế.
-  最高のパフォーマンスを出したいときは、まず机から離れ、爪の長さを確認するといいかも。: Muốn đạt hiệu suất tốt nhất, hãy rời bàn nghỉ một chút và kiểm tra độ dài móng tay.
+  最高のパフォーマンスを出したいときは、まず机から離れ、爪の長さを確認するといいかも。: Muốn đạt hiệu suất tốt nhất, hãy rời
+    bàn nghỉ một chút và kiểm tra độ dài móng tay.
   肩と手首の力を抜き、キーを押す力を必要最小限にすると次の入力が軽くなります。: Thả lỏng vai và cổ tay, chỉ dùng lực vừa đủ khi nhấn phím.
   焦るより、遅くても正確にやるほうがすべてのモードでスコアが伸びます。: Độ chính xác giúp tăng điểm ở mọi chế độ, kể cả khi bạn gõ chậm hơn.
   1日に長時間練習しすぎないようにしましょう。腱鞘炎になります。: Tránh luyện tập quá lâu trong ngày để giảm nguy cơ căng gân.
-  英文はだいぶ日本語文と感覚が違います。分けて練習しましょう。: Gõ tiếng Anh và tiếng Nhật có cảm giác khá khác nhau. Hãy luyện riêng từng thứ.
+  英文はだいぶ日本語文と感覚が違います。分けて練習しましょう。: Gõ tiếng Anh và tiếng Nhật có cảm giác khá khác
+    nhau. Hãy luyện riêng từng thứ.
   一瞬一瞬のブーストよりも、安定してスラスラ打てるほうがスコアが伸びます。: Nhịp gõ đều và trôi chảy giúp tăng điểm hơn những lúc tăng tốc đột ngột.
   単語で反射神経を競わず、長文で実力を磨くのがオススメ。: Hãy nâng cao kỹ năng bằng đoạn văn dài thay vì thi tốc độ từng từ.
   文字をうったら、すぐにホームポジションに戻しましょう。: Sau mỗi lần gõ, hãy đưa tay về hàng phím cơ sở.
@@ -206,7 +219,8 @@ messages:
   ローマ字・英語課題文に使うGoogle Fonts: Google Fonts dùng cho romaji và bài luyện tiếng Anh
   英語フォント: Phông chữ tiếng Anh
   入力画面の表示順: Thứ tự hiển thị trên màn hình nhập
-  ドラッグで入力画面の行順を変更する。非表示中の項目も順序を保持する: Kéo để sắp xếp lại các hàng trên màn hình nhập. Mục bị ẩn vẫn giữ vị trí trong thứ tự.
+  ドラッグで入力画面の行順を変更する。非表示中の項目も順序を保持する: Kéo để sắp xếp lại các hàng trên màn hình
+    nhập. Mục bị ẩn vẫn giữ vị trí trong thứ tự.
   表示中: Hiển thị
   非表示中: Ẩn
   上部表示情報: Thông tin phía trên
@@ -369,7 +383,8 @@ messages:
   正確率の重みを軽くし、速度の限界を測る練習。: Thử giới hạn tốc độ gõ với trọng số độ chính xác thấp hơn.
   本番 IMEなし: Đánh giá · Tắt IME
   本番: Đánh giá
-  時間を決めて行う本番測定。変換なしで長文を連続処理する。: Phiên đánh giá có giới hạn thời gian. Gõ liên tục các đoạn dài mà không chuyển đổi bằng IME.
+  時間を決めて行う本番測定。変換なしで長文を連続処理する。: Phiên đánh giá có giới hạn thời gian. Gõ liên tục
+    các đoạn dài mà không chuyển đổi bằng IME.
   本番 IMEあり: Đánh giá · Bật IME
   行単位で課題と一致させて Enter で提出する。: Dùng IME nhập khớp với đoạn văn rồi nhấn Enter để gửi.
   英語学習: Học tiếng Anh
@@ -453,3 +468,18 @@ messages:
   challengeLoading: "Đang tải nội dung thử thách."
   challengeLoadFailed: "Không thể tải nội dung thử thách."
   challengeLoadRetry: "Thử lại"
+  外観スタイル: Phong cách giao diện
+  配色と質感のスタイルを切り替える: Chuyển đổi bảng màu và phong cách bề mặt.
+  クロノグラフ: Đồng hồ bấm giờ
+  インク＆ペーパー: Mực & Giấy
+  ソフト・モノリス: Khối mịn
+  タイピング表示モード: Chế độ hiển thị khi gõ
+  入力中は集中表示を基本とし、配信・分析用にライブ計測の常時表示へ切り替えられます。: Mặc định dùng chế độ tập trung khi gõ, hoặc chuyển sang chế độ đo trực tiếp
+    cho phát sóng và phân tích.
+  フォーカス: Tập trung
+  配信・計測: Đo trực tiếp
+  フォーカスモード: Chế độ tập trung
+  配信・計測モード: Chế độ đo trực tiếp
+  フォーカスモードへ切替: Chuyển sang chế độ tập trung
+  配信・計測モードへ切替: Chuyển sang chế độ đo trực tiếp
+  すべて: Tất cả

@@ -1,146 +1,191 @@
-.brandBlock h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: 26px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
 .appHeader {
   display: flex;
-  min-height: 72px;
+  min-height: 56px;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 14px;
+  gap: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line-subtle);
+  padding: 4px 0 12px;
+  transition: opacity var(--duration-zen) var(--ease-out-expo);
+}
+
+.appHeader.zenDimmed {
+  opacity: 0.22;
+}
+
+.appHeader.zenDimmed:hover,
+.appHeader.zenDimmed:focus-within {
+  opacity: 1;
+}
+
+.brandBlock {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 4px 6px 4px 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.brandLink:hover {
+  opacity: 0.88;
+}
+
+.brandMark {
+  width: 9px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  flex: 0 0 auto;
 }
 
 .brandTitle {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
   gap: 8px;
 }
 
-.appVersion {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0;
+.brandBlock h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.brandBlock p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 13px;
+.appVersion {
+  color: var(--soft);
+  font-family: var(--font-numeric);
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .headerStatus {
   display: flex;
-  gap: 14px;
-  align-items: center;
-}
-
-.rankStrip {
-  display: flex;
-  gap: 8px;
-}
-
-.rankBadge {
-  min-width: 92px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 8px 10px 9px;
-}
-
-.rankBadge span,
-.rankBadge small {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.rankBadgeCanvas,
-.rankLinkCanvas,
-.rankGuideCurrentCanvas,
-.rankGuideBandCanvas,
-.historyRankCanvas {
-  display: block;
-}
-
-.rankBadgeCanvas {
-  margin: 5px 0 4px;
-}
-
-.headerActions {
-  display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
 }
 
 .rankGuideLink {
-  display: flex;
-  min-width: 92px;
-  height: 42px;
+  display: inline-flex;
+  min-height: 40px;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
+  gap: 10px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface);
+  box-shadow: var(--shadow-control);
   color: var(--text);
-  padding: 0 12px;
-  font-weight: 900;
+  padding: 5px 12px 5px 10px;
   text-decoration: none;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
 .rankGuideLink:hover,
 .rankGuideLink:focus-visible {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  background: var(--surface-active);
   outline: none;
+}
+
+.rankStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rankDivider {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+}
+
+.rankBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rankBadgeLabel {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.rankBadge small {
+  color: var(--muted);
+  font-family: var(--font-numeric);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rankBadgeCanvas {
+  display: block;
+}
+
+.rankGuideStar {
+  color: var(--gold);
+  flex: 0 0 auto;
+}
+
+.headerActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
 }
 
 .settingsButton {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface);
-  color: var(--text);
+  box-shadow: var(--shadow-control);
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
-@media (max-width: 1100px) {
+.settingsButton:hover,
+.settingsButton:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--surface-active);
+  color: var(--text);
+  outline: none;
+}
+
+@media (max-width: 760px) {
   .appHeader {
-      align-items: flex-start;
-      flex-direction: column;
-    }
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 
   .headerStatus {
-      width: 100%;
-      align-items: stretch;
-      flex-direction: column-reverse;
-    }
+    width: 100%;
+    justify-content: space-between;
+  }
 
-  .headerActions {
-      justify-content: space-between;
-    }
-}
-
-@media (max-width: 720px) {
-  .rankStrip {
-      width: 100%;
-    }
-
-  .rankBadge {
-      flex: 1;
-    }
-
-  .rankGuideLink {
-      min-width: 64px;
-      padding: 0 9px;
-    }
+  .rankBadge small {
+    display: none;
+  }
 }
